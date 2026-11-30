@@ -147,10 +147,7 @@ export default function Home() {
 
           <div className="home-bio stack home-v2__wide">
             <p className="home-bio__lead">
-              I design human-in-the-loop interfaces for AI and data-dense tools.
-            </p>
-            <p className="home-bio__lead">
-              My work sits where probability, psychology, and code meet, making uncertainty legible and ownable.
+              I’m a Product Designer grounded in psychology, statistics, and code, working on human-in-the-loop interfaces for AI and data-dense tools. I make uncertainty legible and ownable.
             </p>
             <ul className="home-facts">
               {FACTS.map(({ label, text }) => (
@@ -164,31 +161,35 @@ export default function Home() {
           </div>
 
         </section>
-
         )}
 
-        {view !== "intro" && (
-        <section className="home-v2__work" aria-label={view === "work" ? "Work" : "Gallery"}>
-          {view === "work"
-            ? <>
-                {list.map(({ id, title, meta, tucked }) => (
-                  <Item key={id} id={id} title={title} meta={meta} tucked={tucked} />
-                ))}
-                <div className="home-v2__right">
-                  <button
-                    type="button"
-                    className="home-more"
-                    aria-expanded={more}
-                    onClick={() => setMore((m) => !m)}
-                  >
-                    {more ? "Less" : "More"}
-                  </button>
-                </div>
-                {more && MORE.map(({ id, title }) => (
-                  <Item key={id} id={id} title={title} meta={projectSummaries[id].headline} />
-                ))}
-              </>
-            : <GalleryList />}
+        {/* The intro scrolls on into Work, then Gallery, then the footer. */}
+        {(view === "intro" || view === "work") && (
+        <section className="home-v2__work" aria-label="Work">
+          {view === "intro" && <h2 className="home-v2__right home-v2__label">Work</h2>}
+          {list.map(({ id, title, meta, tucked }) => (
+            <Item key={id} id={id} title={title} meta={meta} tucked={tucked} />
+          ))}
+          <div className="home-v2__right">
+            <button
+              type="button"
+              className="home-more"
+              aria-expanded={more}
+              onClick={() => setMore((m) => !m)}
+            >
+              {more ? "Less" : "More"}
+            </button>
+          </div>
+          {more && MORE.map(({ id, title }) => (
+            <Item key={id} id={id} title={title} meta={projectSummaries[id].headline} />
+          ))}
+        </section>
+        )}
+
+        {(view === "intro" || view === "gallery") && (
+        <section className="home-v2__work" aria-label="Gallery">
+          {view === "intro" && <h2 className="home-v2__right home-v2__label">Gallery</h2>}
+          <GalleryList />
         </section>
         )}
 

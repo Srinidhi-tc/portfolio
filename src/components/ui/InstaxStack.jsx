@@ -19,10 +19,11 @@ const CARDS = [
 ];
 
 // Per slot (0 = top). Under cards sit up and to the right so they peek out.
-const REST = [{ x: 0, y: 0, r: -4 }, { x: 18, y: -22, r: 2.5 }, { x: 34, y: -42, r: -1.5 }];
-const FAN = [{ x: -26, y: 6, r: -9 }, { x: 16, y: -12, r: 2 }, { x: 58, y: -8, r: 12 }];
+const REST = [{ x: 0, y: 0, r: -4 }, { x: 12, y: -24, r: 2.5 }, { x: 22, y: -44, r: -1.5 }];
+const FAN = [{ x: -14, y: 4, r: -6 }, { x: 10, y: -16, r: 1.5 }, { x: 34, y: -12, r: 7 }];
 
-const K = 280, D = 24;
+// Close to critically damped: smooth, no visible bounce.
+const K = 200, D = 27;
 const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const canHover = () => window.matchMedia("(hover: hover)").matches;
 
@@ -84,7 +85,7 @@ export default function InstaxStack() {
   useEffect(() => () => { cancelAnimationFrame(raf.current); raf.current = 0; }, []);
 
   // Send the top card out in a direction, then to the back of the deck.
-  const cycle = (dx = 1, dy = -0.3) => {
+  const cycle = (dx = 1, dy = -0.15) => {
     if (busy.current) return;
     busy.current = true;
     const top = order[0];
@@ -92,14 +93,14 @@ export default function InstaxStack() {
     const len = Math.hypot(dx, dy) || 1;
     const w = els.current[top]?.offsetWidth || 200;
     s.flying = true;
-    s.tx = (dx / len) * w * 1.05; s.ty = (dy / len) * w * 0.6; s.tr = (dx >= 0 ? 1 : -1) * 16;
+    s.tx = (dx / len) * w * 0.55; s.ty = (dy / len) * w * 0.2; s.tr = (dx >= 0 ? 1 : -1) * 6;
     kick();
     window.setTimeout(() => {
       s.flying = false;
       setOrder((o) => [...o.slice(1), o[0]]);
       setDev((d) => d.map((v, i) => (i === order[1] ? v + 1 : v)));
       busy.current = false;
-    }, reduced() ? 0 : 170);
+    }, reduced() ? 0 : 220);
   };
 
   const onDown = (e, i) => {
@@ -128,7 +129,7 @@ export default function InstaxStack() {
     if (Math.hypot(dx, dy) > 5) d.moved = true;
     const s = sim.current[d.i];
     s.x = d.ox + dx; s.y = d.oy + dy;
-    s.r = REST[0].r + dx * 0.04 + Math.max(-12, Math.min(12, d.vx * 8));
+    s.r = REST[0].r + dx * 0.025 + Math.max(-6, Math.min(6, d.vx * 5));
     paint(d.i);
   };
 
@@ -141,7 +142,7 @@ export default function InstaxStack() {
     if (!d.moved) return cycle();
     const dx = s.x - d.ox, dy = s.y - d.oy;
     if (Math.hypot(dx, dy) > 90 || Math.hypot(d.vx, d.vy) > 0.7) {
-      s.vx = d.vx * 1000; s.vy = d.vy * 1000;
+      s.vx = d.vx * 400; s.vy = d.vy * 400;
       cycle(dx || d.vx, dy || d.vy);
     } else kick();
   };

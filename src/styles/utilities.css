@@ -1992,3 +1992,25 @@ body::before {
   line-height: var(--space-l);
   color: var(--text-primary);
 }
+
+/* Instax, pass 4: everything inside the card on its 8px grid.
+   Desktop 208 x 384: index 8/16, photo 144 x 256 at 24/16, side text in
+   the 40px right margin, bottom text 32 up, mirrored index 8/8.
+   Mobile 168 x 288: photo 108 x 192, same margins. */
+.instax { --pw: 144px; --chin: 112px; }
+.instax__index { left: 8px; top: 16px; }
+.instax__index--br { left: auto; top: auto; right: 8px; bottom: 8px; }
+.instax__photo { left: 24px; right: auto; top: 16px; width: var(--pw); aspect-ratio: 9 / 16; }
+.instax__bottom { left: 24px; bottom: 32px; line-height: 16px; }
+.instax__side { right: 16px; bottom: var(--chin); line-height: 16px; }
+.instax__card { background-position: 0 0; }
+@media (max-width: 720px) {
+  .instax { --pw: 108px; --chin: 80px; }
+  .instax__bottom { bottom: 24px; }
+}
+
+/* Intro: section labels for Work and Gallery as the page scrolls on. */
+.home-v2__label {
+  margin: 0; font-size: var(--type-display); font-weight: var(--weight-bold);
+  line-height: var(--space-l);
+}

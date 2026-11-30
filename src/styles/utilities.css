@@ -1985,3 +1985,10 @@ body::before {
 :root[data-theme="dark"] .instax { --rim: rgba(255, 255, 255, 0.15); }
 .instax__card::before { background: linear-gradient(135deg, rgba(255,255,255,0.8), rgba(255,255,255,0.25) 50%, rgba(255,255,255,0.45)); }
 :root[data-theme="dark"] .instax__card::before { background: linear-gradient(135deg, rgba(255,255,255,0.35), rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.18)); }
+
+/* Intro lead: display size, bold, two guide lines per line of text. */
+.home-bio .home-bio__lead {
+  font-size: var(--type-display); font-weight: var(--weight-bold);
+  line-height: var(--space-l);
+  color: var(--text-primary);
+}

@@ -16,7 +16,6 @@ import { workSectionProjects } from "../data/workSectionProjects";
 import { projectSummaries } from "../data/projectSummaries";
 import { projectObjects } from "../data/projectObjects";
 import { DESIGN_SYSTEM_URL, RESUME_URL } from "../data/links";
-import FadeWords from "../components/ui/FadeWords";
 import IconLinks from "../components/ui/IconLinks";
 import { SriMark } from "../components/layout/PageShell";
 import GithubStack from "../components/ui/GithubStack";
@@ -33,16 +32,6 @@ import InstaxStack from "../components/ui/InstaxStack";
 const CONTACT = [
   { label: "Resume", href: RESUME_URL },
   { label: "Design System", href: DESIGN_SYSTEM_URL },
-];
-
-// Paragraph 1: one phrase at a time, fading into the next.
-const BIO_PHRASES = [
-  "ships and builds.",
-  "vibe-codes.",
-  "works in AI and data-dense workflows.",
-  "tests with ANOVA in Python and SPSS.",
-  "does field research and interviews.",
-  "takes pride in understanding niche users.",
 ];
 
 // Paragraph 2: facts, the label in bold.
@@ -156,9 +145,8 @@ export default function Home() {
         <section className="home-v2__fold" aria-label="About">
 
           <div className="home-bio stack home-v2__wide">
-            <p>
-              I’m a product designer who
-              <FadeWords phrases={BIO_PHRASES} />
+            <p className="home-bio__lead">
+              I design human-in-the-loop interfaces for data-dense and emerging tech like alert triage, eval harnesses, and cost-aware AI UX. I make uncertainty legible and actionable, and I own the system end-to-end. I am grounded in psychology, statistics and code. I’m the designer who makes sure the person actually using the product is in the room.
             </p>
             <ul className="home-facts">
               {FACTS.map(({ label, text }) => (

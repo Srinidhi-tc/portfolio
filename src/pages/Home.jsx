@@ -36,9 +36,10 @@ const CONTACT = [
 
 // Paragraph 2: facts, the label in bold.
 const FACTS = [
-  { label: "Prev.", text: "Founding designer at Metasquare Inc." },
-  { label: "Recently", text: "MS in HCI, Purdue University." },
-  { label: "Hustled hard:", text: "grad TA, and product design for Microsoft Azure, SGX3, TAPD INTO-STEM and StraboSpot GIS." },
+  { label: "Recently", text: "MS-UX, Purdue University." },
+  { label: "Shipped Across:", text: "Microsoft Azure, SGX3 (TACC), StraboSpot GIS, TAPD-into-STEM." },
+  { label: "Previously", text: "founding designer at Metasquare Inc." },
+  { label: "Believes", text: "in data-literacy." },
   { label: "Loves", text: "cheese, hikes and long drives." },
 ];
 
@@ -146,7 +147,10 @@ export default function Home() {
 
           <div className="home-bio stack home-v2__wide">
             <p className="home-bio__lead">
-              I design human-in-the-loop interfaces for data-dense and emerging tech like alert triage, eval harnesses, and cost-aware AI UX. I make uncertainty legible and actionable, and I own the system end-to-end. I am grounded in psychology, statistics and code. I’m the designer who makes sure the person actually using the product is in the room.
+              I design human-in-the-loop interfaces for AI and data-dense tools.
+            </p>
+            <p className="home-bio__lead">
+              My work sits where probability, psychology, and code meet, making uncertainty legible and ownable.
             </p>
             <ul className="home-facts">
               {FACTS.map(({ label, text }) => (

@@ -1,20 +1,68 @@
-// SlideDeck: a project's images and captions as one square deck at the
-// bottom of the case study. Slides scroll sideways (swipe, trackpad or the
-// two small triangles); each slide snaps into place. Any slide can be text,
-// e.g. the credits on slide two.
-import { useEffect, useRef, useState } from "react";
+// SlideDeck: a project's images and captions as one deck at the bottom of
+// the case study. It spans columns 2, 3 and 4 on desktop (column 4 is
+// borrowed on purpose here), the full width on mobile. Each image fills the
+// deck's width. Slides scroll sideways (swipe, trackpad, arrow keys or the
+// two small triangles) and snap into place. While the deck moves, the
+// triangle on the side it is moving towards turns blue.
+// Any slide can be text, e.g. the credits on slide two.
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 export default function SlideDeck({ label, slides }) {
+  const root = useRef(null);
   const track = useRef(null);
-  const [i, setI] = useState(0);
   const anim = useRef(null);
+  const last = useRef(0);
+  const idle = useRef(0);
+  const [i, setI] = useState(0);
+  const [dir, setDir] = useState(0);          // -1 left, 1 right, 0 still
   const n = slides.length;
+
+  // Stretch across column 4: from the deck's left edge to column 4's right edge.
+  useLayoutEffect(() => {
+    const el = root.current;
+    const fit = () => {
+      el.style.width = "";
+      const c4 = el.closest(".cs-grid")?.querySelector(".stacks-col--4");
+      const r4 = c4?.getBoundingClientRect();
+      if (!r4 || r4.width < 1) return;           // mobile: column 4 collapses
+      el.style.width = `${Math.round(r4.right - el.getBoundingClientRect().left)}px`;
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(document.documentElement);
+    return () => ro.disconnect();
+  }, []);
+
+  // The deck is as tall as the slide on screen, not the tallest slide.
+  useEffect(() => {
+    const el = track.current;
+    const fit = () => {
+      const s = el.children[i];
+      if (s) el.style.height = `${s.scrollHeight}px`;
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    if (el.children[i]) ro.observe(el.children[i]);
+    return () => ro.disconnect();
+  }, [i]);
+
+  const moving = (d) => {
+    setDir(d);
+    clearTimeout(idle.current);
+    idle.current = window.setTimeout(() => setDir(0), 420);
+  };
 
   useEffect(() => {
     const el = track.current;
-    const on = () => { if (!anim.current) setI(Math.round(el.scrollLeft / el.clientWidth)); };
+    last.current = el.scrollLeft;
+    const on = () => {
+      const x = el.scrollLeft;
+      if (Math.abs(x - last.current) > 0.5) moving(x > last.current ? 1 : -1);
+      last.current = x;
+      if (!anim.current) setI(Math.round(x / el.clientWidth));
+    };
     el.addEventListener("scroll", on, { passive: true });
-    return () => el.removeEventListener("scroll", on);
+    return () => { el.removeEventListener("scroll", on); clearTimeout(idle.current); };
   }, []);
 
   const go = (d) => {
@@ -22,7 +70,9 @@ export default function SlideDeck({ label, slides }) {
     // Step from the slide we are heading to, so quick clicks queue up.
     const from = anim.current ? anim.current.to : Math.round(el.scrollLeft / el.clientWidth);
     const to = Math.max(0, Math.min(n - 1, from + d));
+    if (to === from) return;
     setI(to);
+    moving(d);
     cancelAnimationFrame(anim.current?.raf);
     const target = to * el.clientWidth;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { el.scrollLeft = target; anim.current = null; return; }
@@ -40,8 +90,8 @@ export default function SlideDeck({ label, slides }) {
   };
 
   return (
-    <div className="deck" role="region" aria-roledescription="carousel" aria-label={label}>
-      <button type="button" className="deck__arrow deck__arrow--prev" onClick={() => go(-1)} disabled={i === 0} aria-label="Previous slide">
+    <div className="deck" ref={root} role="region" aria-roledescription="carousel" aria-label={label}>
+      <button type="button" className={"deck__arrow deck__arrow--prev" + (dir < 0 ? " deck__arrow--on" : "")} onClick={() => go(-1)} disabled={i === 0} aria-label="Previous slide">
         <span aria-hidden="true">◂</span>
       </button>
       <div
@@ -56,13 +106,13 @@ export default function SlideDeck({ label, slides }) {
         {slides.map((s, k) => (
           <figure key={k} className="deck__slide" aria-roledescription="slide" aria-label={`${k + 1} of ${n}`}>
             {s.src
-              ? <div className="deck__media"><img src={s.src} alt={s.alt || s.caption || ""} loading="lazy" /></div>
+              ? <img className="deck__img" src={s.src} alt={s.alt || (typeof s.caption === "string" ? s.caption : "")} loading="lazy" />
               : <div className="deck__body">{s.content}</div>}
             {s.caption && <figcaption className="deck__caption">{s.caption}</figcaption>}
           </figure>
         ))}
       </div>
-      <button type="button" className="deck__arrow deck__arrow--next" onClick={() => go(1)} disabled={i === n - 1} aria-label="Next slide">
+      <button type="button" className={"deck__arrow deck__arrow--next" + (dir > 0 ? " deck__arrow--on" : "")} onClick={() => go(1)} disabled={i === n - 1} aria-label="Next slide">
         <span aria-hidden="true">▸</span>
       </button>
       <p className="deck__count" aria-live="polite">{i + 1} / {n}</p>

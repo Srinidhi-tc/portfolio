@@ -2070,3 +2070,18 @@ body::before {
   margin: var(--space-m) 0 0; text-align: right;
   font-size: var(--type-caption); line-height: var(--space-m); color: var(--text-secondary);
 }
+
+/* Slide deck, pass 2: columns 2 to 4 (width set in JS), each image the
+   deck's full width, the deck as tall as its tallest slide. The triangle on
+   the side the deck is moving towards turns blue. */
+.deck { box-sizing: border-box; max-width: none; }
+.deck__track { aspect-ratio: auto; align-items: flex-start; }
+.deck__slide { padding: 0; }
+.deck__img { display: block; width: 100%; height: auto; }
+.deck__body { padding: var(--space-m); overflow: visible; }
+.deck__caption { margin: var(--space-m) var(--space-m) var(--space-m); }
+.deck__arrow { transition: color 150ms ease; }
+.deck__arrow--on, .deck__arrow--on:disabled { color: var(--link-blue); opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .deck__arrow { transition: none; } }
+.deck__track { transition: height 300ms ease; }
+@media (prefers-reduced-motion: reduce) { .deck__track { transition: none; } }

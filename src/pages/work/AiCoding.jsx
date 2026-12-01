@@ -1,7 +1,8 @@
 import React from "react";
 import Sgx3Toggle from "../../components/work/Sgx3Toggle";
 import { ProjectHeader } from "../../components/work/ProjectSummary";
-import CaseStudyGrid, { Ledger, Prose, Stacks, ImagePair } from "../../components/layout/CaseStudyGrid";
+import SlideDeck from "../../components/work/SlideDeck";
+import CaseStudyGrid, { Ledger, Prose, Stacks } from "../../components/layout/CaseStudyGrid";
 
 import tacc3 from "../../assets/tacc3.jpg";
 import tacc6 from "../../assets/tacc6.jpg";
@@ -46,6 +47,7 @@ const CHAPTERS = [
   { id: "tradeoff", label: "Tradeoff" },
   { id: "solution", label: "Solution" },
   { id: "impact",   label: "Impact" },
+  { id: "deck",     label: "Client deck" },
 ];
 
 
@@ -59,20 +61,31 @@ function Hero() {
   );
 }
 
-function RoleAtTop() {
-  const items = [
+const CREDITS = [
     ["Role", "UX Consultant (Conversation Design), SGX3 Science Gateways"],
     ["Context", "Timeline: Aug 2025 – Dec 2025. TACC chat-based analytics and coding tutor assistant."],
     ["Client", "Bobby Hodgkinson, Texas Advanced Computing Center. Faculty advisor: Paul Parsons, Purdue."],
     ["Team", "Linh Pham, Strim Claire"],
     ["Tools", "Figma, prompt-design frameworks, heuristic evaluation protocols, trust-and-safety review checklists"],
-  ];
-  return (
-    <section style={{ marginBottom: "var(--padding-big)" }}>
-      <Ledger items={items} />
-    </section>
-  );
-}
+];
+
+const DECK = [
+  { content: <><h3 className="deck__title">Credits</h3><Ledger items={CREDITS} /></> },
+  { src: tacc8, alt: "TACC client deck slide 8", caption: "Current onboarding, a cold start into the tutor without context, prompts, or expectations. The model's institutional voice was undefined." },
+  { src: tacc11, alt: "TACC client deck slide 11", caption: "Current conversation experience, turn-by-turn exchange with no structure, no scaffold, and no visible refusal path. The model's authority was implicit, which is where institutional risk lives." },
+  { src: tacc14, alt: "TACC client deck slide 14", caption: "Current grading and feedback, binary correctness, no learning artifact left behind. The chat transcript was the only trace of the session." },
+  { src: tacc16, alt: "TACC client deck slide 16", caption: "Current branding, undifferentiated, inherited from the engineering stack. The tutor had no voice to carry institutional trust." },
+  { src: tacc18, alt: "TACC client deck slide 18", caption: "Current progress visibility, the student cannot see where they are in a session or across sessions. The tutor had no memory of its own prior turns." },
+  { src: tacc3, alt: "TACC client deck slide 3", caption: "Scope and sequence, audit, interviews, pattern recommendations. The sequence that let legal, institutional, and engineering reviewers land in a single packet." },
+  { src: tacc6, alt: "TACC client deck slide 6", caption: "Findings grouped by severity, the prioritization lives in the artifact. Legal and institutional reviewers scored directly from the same ranking." },
+  { src: tacc9, alt: "TACC client deck slide 9", caption: "Proposed first interaction, the model announces its scope, authority, and refusal boundaries before the student asks the first question. Trust is set in the opening turn." },
+  { src: tacc10, alt: "TACC client deck slide 10", caption: "Suggested prompts, guidance, and expectations, scaffolding that teaches the student how to use the tutor as well as the subject. Pedagogy as interface." },
+  { src: tacc12, alt: "TACC client deck slide 12", caption: "Guided questions, the model prompts the student toward the next move. Model authority deferred to student decision-making at every scaffold." },
+  { src: tacc13, alt: "TACC client deck slide 13", caption: "Clearer structure and next steps, every turn ends with a visible path forward, reducing session drop-off and formalizing where the tutor's authority ends." },
+  { src: tacc15, alt: "TACC client deck slide 15", caption: "Proposed feedback model, concepts, attempts, and actionable next steps as the durable artifact. The artifact of the session is the learning." },
+  { src: tacc17, alt: "TACC client deck slide 17", caption: "Recommended product personality, a voice that signals institutional authority, matched to the pedagogical ask. Conversation design as institutional voice." },
+  { src: tacc19, alt: "TACC client deck slide 19", caption: "Recommended progress model, a thin header bar legible without expanding the chat, carried across sessions. The tutor remembers so the student doesn't have to." },
+];
 
 function Section({ id, title, children }) {
   return (
@@ -115,8 +128,7 @@ export default function TACC() {
     <CaseStudyGrid chapters={CHAPTERS}>
       <Sgx3Toggle active="ai-coding" />
       <Hero />
-      <RoleAtTop />
-
+      
       <main style={{ display: "flex", flexDirection: "column", gap: "var(--padding-big)" }}>
 
         <Section id="context" title="Context">
@@ -139,13 +151,6 @@ export default function TACC() {
             ["No pedagogical scaffold", "long tutor sessions left students with a chat transcript but no learning artifact. Session value depended on the student's ability to extract their own takeaways."],
             ["No institutional continuity", "the tutor had no awareness of where a student had been across sessions, no visible progress model, and no sense of its own authority within the institution's teaching mission."],
           ]} />
-          <Slides>
-            <Slide src={tacc8} number={8} caption="Current onboarding, a cold start into the tutor without context, prompts, or expectations. The model's institutional voice was undefined." />
-            <Slide src={tacc11} number={11} caption="Current conversation experience, turn-by-turn exchange with no structure, no scaffold, and no visible refusal path. The model's authority was implicit, which is where institutional risk lives." />
-            <Slide src={tacc14} number={14} caption="Current grading and feedback, binary correctness, no learning artifact left behind. The chat transcript was the only trace of the session." />
-            <Slide src={tacc16} number={16} caption="Current branding, undifferentiated, inherited from the engineering stack. The tutor had no voice to carry institutional trust." />
-            <Slide src={tacc18} number={18} caption="Current progress visibility, the student cannot see where they are in a session or across sessions. The tutor had no memory of its own prior turns." />
-          </Slides>
         </Section>
 
         <Section id="tradeoff" title="Tradeoff">
@@ -161,10 +166,6 @@ export default function TACC() {
             The resulting interaction model treats trust-and-safety as an architecture, pedagogy as an interaction pattern, and institutional voice as a conversation design decision. I built all three in from the start.
           </P>
           </Prose>
-          <Slides>
-            <Slide src={tacc3} number={3} caption="Scope and sequence, audit, interviews, pattern recommendations. The sequence that let legal, institutional, and engineering reviewers land in a single packet." />
-            <Slide src={tacc6} number={6} caption="Findings grouped by severity, the prioritization lives in the artifact. Legal and institutional reviewers scored directly from the same ranking." />
-          </Slides>
         </Section>
 
         <Section id="solution" title="Solution">
@@ -176,15 +177,6 @@ export default function TACC() {
             ["Session summarisation", "the model generates a session recap on demand, persisted to the student's progress view. What the student keeps is the learning."],
             ["Progress tracker", "a thin header bar legible without expanding the chat, carried across sessions. The tutor remembers; the student does not have to."],
           ]} />
-          <Slides>
-            <Slide src={tacc9} number={9} caption="Proposed first interaction, the model announces its scope, authority, and refusal boundaries before the student asks the first question. Trust is set in the opening turn." />
-            <Slide src={tacc10} number={10} caption="Suggested prompts, guidance, and expectations, scaffolding that teaches the student how to use the tutor as well as the subject. Pedagogy as interface." />
-            <Slide src={tacc12} number={12} caption="Guided questions, the model prompts the student toward the next move. Model authority deferred to student decision-making at every scaffold." />
-            <Slide src={tacc13} number={13} caption="Clearer structure and next steps, every turn ends with a visible path forward, reducing session drop-off and formalizing where the tutor's authority ends." />
-            <Slide src={tacc15} number={15} caption="Proposed feedback model, concepts, attempts, and actionable next steps as the durable artifact. The artifact of the session is the learning." />
-            <Slide src={tacc17} number={17} caption="Recommended product personality, a voice that signals institutional authority, matched to the pedagogical ask. Conversation design as institutional voice." />
-            <Slide src={tacc19} number={19} caption="Recommended progress model, a thin header bar legible without expanding the chat, carried across sessions. The tutor remembers so the student doesn't have to." />
-          </Slides>
           <div style={{ marginTop: "var(--padding-small)" }}>
             <a href="https://www.figma.com/design/JwsjQAq1Q5UnJpDNrTqkks/AI-Coder-final-recommendation?node-id=0-1"
                target="_blank" rel="noopener noreferrer"
@@ -206,6 +198,10 @@ export default function TACC() {
             Educational AI is a trust problem before it is a product problem. The brief was institutional voice, measured in sessions a student returned for because they trusted what the tutor said it was going to do.
           </P>
           </Prose>
+        </Section>
+
+        <Section id="deck" title="Client deck">
+          <SlideDeck label="TACC client deck" slides={DECK} />
         </Section>
 
       </main>

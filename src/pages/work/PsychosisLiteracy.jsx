@@ -4,7 +4,8 @@
 
 import CodeSnippet from "../../components/work/CodeSnippet";
 import { ProjectHeader } from "../../components/work/ProjectSummary";
-import CaseStudyGrid, { Ledger, Prose, Stacks, ImagePair } from "../../components/layout/CaseStudyGrid";
+import SlideDeck from "../../components/work/SlideDeck";
+import CaseStudyGrid, { Ledger, Prose, Stacks } from "../../components/layout/CaseStudyGrid";
 import cap2  from "../../assets/cap2.jpg";
 import cap9  from "../../assets/cap9.jpg";
 import cap14 from "../../assets/cap14.jpg";
@@ -83,6 +84,30 @@ const CHAPTERS = [
   { id: "tradeoff", label: "Tradeoff" },
   { id: "solution", label: "Solution" },
   { id: "impact",   label: "Impact" },
+  { id: "deck",     label: "Stakeholder deck" },
+];
+
+const CREDITS = [
+            ["Role", "Capstone Lead ▴ Product Design, Research, Shipped Prototype (Base44), Expert Validation"],
+            ["Context", "Timeline: Jan 2026 – May 2026. Purdue MS UX Capstone. Youth psychosis education, ages 15–25."],
+            ["Client", "Purdue CGT Faculty Review Board. Clinical reviewers: Purdue Psychological Sciences and Purdue CAPS."],
+            ["Team", "Solo capstone. Partner, Brianna (research)."],
+            ["Tools", "Figma, Base44 (shipped prototype), medical case-study review protocol, Nielsen's ten heuristics, expert validation sessions"],];
+
+const DECK = [
+  { src: cap25, alt: "Percepta, the shipped educational experience. Cover artifact for clinical review at Purdue Psychological Sciences and CAPS." },
+  { content: <><h3 className="deck__title">Credits</h3><Ledger items={CREDITS} /></> },
+  { src: cap2, caption: "The ground problem, 48% of U.S. public schools cannot effectively provide mental health services (Institute of Educational Sciences, May 2024). The gap the capstone was scoped to address." },
+  { src: cap9, caption: "Customer journey map, Mr. KP's day from waking through night. Emotional hallucinations peak at work; night is most frightening. This is ethnographic input." },
+  { src: cap22, caption: "Hallucination image architecture, ten visual categories validated against medical case studies: neutral, shadows, hands, fireworks, smoke, shaky/blurred, animals, slight distortions, colours, random patterns. The taxonomy underneath the product." },
+  { src: cap31, caption: "Trade-offs and challenges, competitor analysis, paper prototypes, wireframes, initial mockups, and secondary research. Access documentation separately." },
+  { src: cap14, caption: "Percepta onboarding, \"100,000+ teenagers experience psychosis each year for the first time. This experience simulates mild perceptual changes to build empathy and understanding. You can exit at any time.\" Scope and consent declared in the opening screen; the safety architecture begins here." },
+  { src: cap19, caption: "Five visual hallucination types, colours, blur, smoke, bubbles, shadows, faces and hands. Each validated against medical case studies before being surfaced to the student." },
+  { src: cap20, caption: "Five auditory hallucination types, whispers, self-talk, two voices, footsteps, commands. The same validation protocol applied to the auditory channel." },
+  { src: cap18, caption: "Filter selection, UX heuristic: match between system and real world. Filters work like gallery filters, a mental model youth already carry. \"Did anything feel off?\" reflection prompt after the experience." },
+  { src: cap21, caption: "\"3 Ways to Ask for Help\", trusted person, counselor, professional support. 988 Suicide & Crisis Lifeline persistent in the frame. UX heuristic: help users recognize, diagnose, and recover from errors, applied to crisis safety." },
+  { src: cap27, caption: "Shipped product on Base44, reviewable, usable, extensible. I delivered a working product. https://app.base44.com/apps/69c1a0c9aa1a1e3081429008/editor/preview" },
+  { src: cap23, alt: "Expert validation sessions with Purdue Psychological Sciences and CAPS. Door signs blurred for privacy.", caption: <>Expert validation session, Purdue Psychological Sciences and CAPS. Clinical reviewers validated voice, content, and safety architecture together. Room <Redact>0000</Redact>: <Redact>X.</Redact> Gomez, <Redact>X.</Redact> Rodriguez, <Redact>X.</Redact> Rubi. Room <Redact>0000</Redact>: <Redact>X.</Redact> Haskett. Room <Redact>0000</Redact>: <Redact>X.</Redact> Lim-Kessler.</> },
 ];
 
 export default function PsychosisLiteracy() {
@@ -92,30 +117,13 @@ export default function PsychosisLiteracy() {
       {/* DISCLAIMER */}
       {/* HERO */}
       <header style={{ marginBottom: "var(--padding-big)" }}>
-        <ProjectHeader id="psychosis-literacy">
+        <ProjectHeader id="psychosis-literacy" live="https://app.base44.com/apps/69c1a0c9aa1a1e3081429008/editor/preview">
           Shipped an educational hallucination-simulation tool for ages 15–25, validated by Purdue Psychological Sciences and Purdue CAPS
         </ProjectHeader>
       </header>
 
       <div style={{ background: "var(--text)", color: "var(--surface-2)", borderRadius: "var(--radius)", padding: "var(--padding-small) var(--padding-small)", marginBottom: "var(--padding-big)", fontSize: "var(--type-base)", lineHeight: "var(--leading-body)" }}>
         <strong>Disclaimer:</strong> This project contains psychoeducation content and simulated visual imagery of hallucinations. Designed for educational purposes only.
-      </div>
-
-      {/* HERO SLIDE, the one full-width image */}
-      <div style={{ marginBottom: "var(--padding-big)" }}>
-        <img src={cap25} alt="Percepta, the shipped educational experience. Cover artifact for clinical review at Purdue Psychological Sciences and CAPS."
-             style={{ width: "100%", borderRadius: "var(--radius)", display: "block" }} />
-      </div>
-
-      {/* ROLE */}
-      <div style={{ marginBottom: "var(--padding-big)" }}>
-        <Ledger items={[
-            ["Role", "Capstone Lead ▴ Product Design, Research, Shipped Prototype (Base44), Expert Validation"],
-            ["Context", "Timeline: Jan 2026 – May 2026. Purdue MS UX Capstone. Youth psychosis education, ages 15–25."],
-            ["Client", "Purdue CGT Faculty Review Board. Clinical reviewers: Purdue Psychological Sciences and Purdue CAPS."],
-            ["Team", "Solo capstone. Partner, Brianna (research)."],
-            ["Tools", "Figma, Base44 (shipped prototype), medical case-study review protocol, Nielsen's ten heuristics, expert validation sessions"],
-          ]} />
       </div>
 
       {/* CONTEXT */}
@@ -128,7 +136,6 @@ export default function PsychosisLiteracy() {
           I didn't try to treat psychosis. That belongs to clinicians. What I set out to do was design an empathy tool that teaches 15- to 25-year-olds what psychosis actually feels like, without medicalizing the experience, triggering vulnerable users, or overstepping into clinical territory a designer has no business entering.
         </P>
         </Prose>
-        <Slide src={cap2} caption="The ground problem, 48% of U.S. public schools cannot effectively provide mental health services (Institute of Educational Sciences, May 2024). The gap the capstone was scoped to address." />
       </Section>
 
       {/* PROBLEM */}
@@ -141,7 +148,6 @@ export default function PsychosisLiteracy() {
           ["Safety-by-design is non-negotiable", "the primary audience includes users at elevated risk. Any interactive experience must assume someone in distress will encounter it and must not harm them."],
           ["Educational framing versus simulation fidelity", "too clinical and students disengage; too realistic and the experience can trigger students. The design had to carry authority without triggering."],
         ]} />
-        <Slide src={cap9} caption="Customer journey map, Mr. KP's day from waking through night. Emotional hallucinations peak at work; night is most frightening. This is ethnographic input." />
       </Section>
 
       {/* TRADEOFF */}
@@ -156,8 +162,6 @@ export default function PsychosisLiteracy() {
         <Prose>
         <P>I made safety and education one architecture from the start.</P>
         </Prose>
-        <Slide src={cap22} caption="Hallucination image architecture, ten visual categories validated against medical case studies: neutral, shadows, hands, fireworks, smoke, shaky/blurred, animals, slight distortions, colours, random patterns. The taxonomy underneath the product." />
-        <Slide src={cap31} caption="Trade-offs and challenges, competitor analysis, paper prototypes, wireframes, initial mockups, and secondary research. Access documentation separately." />
       </Section>
 
       {/* SOLUTION */}
@@ -187,12 +191,6 @@ sections.forEach((s) => wrap(s, safety));  // one pattern, five surfaces
 `}
           caption="The safety architecture written as data: the same layer wraps all five sections. I wrote this as a summary of the design for this page."
         />
-        <Slide src={cap14} caption={"Percepta onboarding, \"100,000+ teenagers experience psychosis each year for the first time. This experience simulates mild perceptual changes to build empathy and understanding. You can exit at any time.\" Scope and consent declared in the opening screen; the safety architecture begins here."} />
-        <Slide src={cap19} caption="Five visual hallucination types, colours, blur, smoke, bubbles, shadows, faces and hands. Each validated against medical case studies before being surfaced to the student." />
-        <Slide src={cap20} caption="Five auditory hallucination types, whispers, self-talk, two voices, footsteps, commands. The same validation protocol applied to the auditory channel." />
-        <Slide src={cap18} caption={"Filter selection, UX heuristic: match between system and real world. Filters work like gallery filters, a mental model youth already carry. \"Did anything feel off?\" reflection prompt after the experience."} />
-        <Slide src={cap21} caption={"\"3 Ways to Ask for Help\", trusted person, counselor, professional support. 988 Suicide & Crisis Lifeline persistent in the frame. UX heuristic: help users recognize, diagnose, and recover from errors, applied to crisis safety."} />
-        <Slide src={cap27} caption="Shipped product on Base44, reviewable, usable, extensible. I delivered a working product. https://app.base44.com/apps/69c1a0c9aa1a1e3081429008/editor/preview" />
       </Section>
 
       {/* IMPACT */}
@@ -208,11 +206,10 @@ sections.forEach((s) => wrap(s, safety));  // one pattern, five surfaces
           In healthcare-adjacent design, I treated the design system as the architecture that governs who the product can and cannot harm. The brief was educational empathy, measured in clinical review acceptance and the number of surfaces a vulnerable user could safely interact with without a designer in the room.
         </P>
         </Prose>
-        <Slide
-          src={cap23}
-          alt="Expert validation sessions with Purdue Psychological Sciences and CAPS. Door signs blurred for privacy."
-          caption={<>Expert validation session, Purdue Psychological Sciences and CAPS. Clinical reviewers validated voice, content, and safety architecture together. Room <Redact>0000</Redact>: <Redact>X.</Redact> Gomez, <Redact>X.</Redact> Rodriguez, <Redact>X.</Redact> Rubi. Room <Redact>0000</Redact>: <Redact>X.</Redact> Haskett. Room <Redact>0000</Redact>: <Redact>X.</Redact> Lim-Kessler.</>}
-        />
+      </Section>
+
+      <Section id="deck" title="Stakeholder deck">
+        <SlideDeck label="Percepta stakeholder deck" slides={DECK} />
       </Section>
 
       <style>{`

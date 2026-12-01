@@ -113,6 +113,93 @@ const DECK = [
   { src: cap23, alt: "Expert validation sessions with Purdue Psychological Sciences and CAPS. Door signs blurred for privacy.", caption: <>Expert validation session, Purdue Psychological Sciences and CAPS. Clinical reviewers validated voice, content, and safety architecture together. Room <Redact>0000</Redact>: <Redact>X.</Redact> Gomez, <Redact>X.</Redact> Rodriguez, <Redact>X.</Redact> Rubi. Room <Redact>0000</Redact>: <Redact>X.</Redact> Haskett. Room <Redact>0000</Redact>: <Redact>X.</Redact> Lim-Kessler.</> },
 ];
 
+const STORY = [
+  { id: "problem", content: <div className="deck__text">
+    <h3 className="deck__title">Problem</h3>
+    <Prose>
+        <P>Three structural issues shaped every design decision:</P>
+        </Prose>
+    <Bullets items={[
+      ["No consumer-grade empathy tool for psychosis education", "existing resources are either clinical (DSM-5, patient brochures) or sensationalized (horror media, misinformation). Nothing sat between."],
+      ["Safety-by-design is non-negotiable", "the primary audience includes users at elevated risk. Any interactive experience must assume someone in distress will encounter it and must not harm them."],
+    ]} />
+  </div> },
+  { content: <div className="deck__text">
+    <h3 className="deck__title">Problem</h3>
+    <Bullets items={[
+      ["Educational framing versus simulation fidelity", "too clinical and students disengage; too realistic and the experience can trigger students. The design had to carry authority without triggering."],
+    ]} />
+  </div> },
+  { id: "tradeoff", content: <div className="deck__text">
+    <h3 className="deck__title">Tradeoff</h3>
+    <Prose>
+        <P>Every decision in this project traded educational authenticity against safety and ethical restraint.</P>
+        </Prose>
+    <Bullets items={[
+      ["Simulation fidelity versus trigger risk", "authentic hallucination experiences validated against medical literature were essential for credibility; those same experiences, delivered without framing, risked harm. The resolution: a hallucination taxonomy of 10 categories was validated against clinical case studies, then wrapped in opt-in framing, exit controls, and context on every screen."],
+      ["Education versus intervention", "the tool had to teach without ever presenting itself as treatment. Every surface declares its scope: \"Designed for ages 15–25 ▴ Educational purposes only.\""],
+    ]} />
+    <Prose>
+        <P>I made safety and education one architecture from the start.</P>
+        </Prose>
+  </div> },
+  { id: "solution", content: <div className="deck__text">
+    <h3 className="deck__title">Solution</h3>
+    <Prose>
+        <P>Three shipped patterns inside a Base44 prototype:</P>
+        </Prose>
+    <Bullets items={[
+      ["Hallucination taxonomy", "10 visual categories (neutral, shadows, hands, fireworks, smoke, shaky/blurred, animals, slight distortions, colours, random patterns) and 5 auditory categories (whispers, self-talk, two voices, footsteps, commands), each validated against medical case studies, each delivered through a gallery-filter metaphor that leverages existing youth mental models."],
+      ["Safety architecture woven into the interaction", "opt-in framing on entry, exit controls visible at all times, reflection prompts after the experience, and a persistent crisis-help pathway. The 988 Lifeline is one tap from every screen, with three progressive support options (trusted person → counselor → professional care)."],
+    ]} />
+  </div> },
+  { content: <div className="deck__text">
+    <h3 className="deck__title">Solution</h3>
+    <Bullets items={[
+      ["Shipped once, consumed everywhere", "the same hallucination taxonomy and safety architecture is applied across all five sections of the Percepta experience: onboarding, visual simulation, auditory simulation, reflection, and help. One pattern, five surfaces, one clinical review packet for Purdue Psychological Sciences and CAPS."],
+    ]} />
+  </div> },
+  { content: <div className="deck__text">
+    <h3 className="deck__title">Solution</h3>
+    <CodeSnippet
+          label="Percepta safety layer written as data"
+          code={`
+// Percepta: one safety layer wraps every screen
+const safety = {
+  entry: "opt-in",                  // scope and consent on screen one
+  exit: "always-visible",           // leave at any moment
+  after: "Did anything feel off?",  // reflection prompt
+  help: ["trusted person", "counselor", "professional care"],
+  crisisLine: "988",                // one tap from every screen
+};
+
+const sections = ["onboarding", "visual", "auditory", "reflection", "help"];
+sections.forEach((s) => wrap(s, safety));  // one pattern, five surfaces
+`}
+          caption="The safety architecture written as data: the same layer wraps all five sections. I wrote this as a summary of the design for this page."
+        />
+  </div> },
+  { id: "impact", content: <div className="deck__text">
+    <h3 className="deck__title">Impact</h3>
+    <Bullets items={[
+      [null, <><strong>100% approval</strong> from clinical reviewers at Purdue Psychological Sciences and Purdue CAPS on first validation session</>],
+      [null, <><strong>Shipped as a working prototype</strong> on Base44, reviewable, usable, and extensible without further engineering investment</>],
+    ]} />
+  </div> },
+  { content: <div className="deck__text">
+    <h3 className="deck__title">Impact</h3>
+    <Bullets items={[
+      [null, "Hallucination taxonomy is reusable across adjacent mental-health education contexts, the same architecture could carry anxiety, depression, or neurodivergence education with the same safety wrapper"],
+      [null, "Framework for safety-by-design in sensitive-topic consumer design is documented for Purdue CGT program use"],
+    ]} />
+    <Prose>
+        <P>
+          In healthcare-adjacent design, I treated the design system as the architecture that governs who the product can and cannot harm. The brief was educational empathy, measured in clinical review acceptance and the number of surfaces a vulnerable user could safely interact with without a designer in the room.
+        </P>
+        </Prose>
+  </div> },
+];
+
 export default function PsychosisLiteracy() {
   return (
     <CaseStudyGrid chapters={CHAPTERS}>
@@ -141,78 +228,12 @@ export default function PsychosisLiteracy() {
         </Prose>
       </Section>
 
-      {/* PROBLEM */}
-      <Section id="problem" title="Problem">
-        <Prose>
-        <P>Three structural issues shaped every design decision:</P>
-        </Prose>
-        <Bullets items={[
-          ["No consumer-grade empathy tool for psychosis education", "existing resources are either clinical (DSM-5, patient brochures) or sensationalized (horror media, misinformation). Nothing sat between."],
-          ["Safety-by-design is non-negotiable", "the primary audience includes users at elevated risk. Any interactive experience must assume someone in distress will encounter it and must not harm them."],
-          ["Educational framing versus simulation fidelity", "too clinical and students disengage; too realistic and the experience can trigger students. The design had to carry authority without triggering."],
-        ]} />
-      </Section>
 
-      {/* TRADEOFF */}
-      <Section id="tradeoff" title="Tradeoff">
-        <Prose>
-        <P>Every decision in this project traded educational authenticity against safety and ethical restraint.</P>
-        </Prose>
-        <Bullets items={[
-          ["Simulation fidelity versus trigger risk", "authentic hallucination experiences validated against medical literature were essential for credibility; those same experiences, delivered without framing, risked harm. The resolution: a hallucination taxonomy of 10 categories was validated against clinical case studies, then wrapped in opt-in framing, exit controls, and context on every screen."],
-          ["Education versus intervention", "the tool had to teach without ever presenting itself as treatment. Every surface declares its scope: \"Designed for ages 15–25 ▴ Educational purposes only.\""],
-        ]} />
-        <Prose>
-        <P>I made safety and education one architecture from the start.</P>
-        </Prose>
-      </Section>
 
-      {/* SOLUTION */}
-      <Section id="solution" title="Solution">
-        <Prose>
-        <P>Three shipped patterns inside a Base44 prototype:</P>
-        </Prose>
-        <Bullets items={[
-          ["Hallucination taxonomy", "10 visual categories (neutral, shadows, hands, fireworks, smoke, shaky/blurred, animals, slight distortions, colours, random patterns) and 5 auditory categories (whispers, self-talk, two voices, footsteps, commands), each validated against medical case studies, each delivered through a gallery-filter metaphor that leverages existing youth mental models."],
-          ["Safety architecture woven into the interaction", "opt-in framing on entry, exit controls visible at all times, reflection prompts after the experience, and a persistent crisis-help pathway. The 988 Lifeline is one tap from every screen, with three progressive support options (trusted person → counselor → professional care)."],
-          ["Shipped once, consumed everywhere", "the same hallucination taxonomy and safety architecture is applied across all five sections of the Percepta experience: onboarding, visual simulation, auditory simulation, reflection, and help. One pattern, five surfaces, one clinical review packet for Purdue Psychological Sciences and CAPS."],
-        ]} />
-        <CodeSnippet
-          label="Percepta safety layer written as data"
-          code={`
-// Percepta: one safety layer wraps every screen
-const safety = {
-  entry: "opt-in",                  // scope and consent on screen one
-  exit: "always-visible",           // leave at any moment
-  after: "Did anything feel off?",  // reflection prompt
-  help: ["trusted person", "counselor", "professional care"],
-  crisisLine: "988",                // one tap from every screen
-};
 
-const sections = ["onboarding", "visual", "auditory", "reflection", "help"];
-sections.forEach((s) => wrap(s, safety));  // one pattern, five surfaces
-`}
-          caption="The safety architecture written as data: the same layer wraps all five sections. I wrote this as a summary of the design for this page."
-        />
-      </Section>
-
-      {/* IMPACT */}
-      <Section id="impact" title="Impact">
-        <Bullets items={[
-          [null, <><strong>100% approval</strong> from clinical reviewers at Purdue Psychological Sciences and Purdue CAPS on first validation session</>],
-          [null, <><strong>Shipped as a working prototype</strong> on Base44, reviewable, usable, and extensible without further engineering investment</>],
-          [null, "Hallucination taxonomy is reusable across adjacent mental-health education contexts, the same architecture could carry anxiety, depression, or neurodivergence education with the same safety wrapper"],
-          [null, "Framework for safety-by-design in sensitive-topic consumer design is documented for Purdue CGT program use"],
-        ]} />
-        <Prose>
-        <P>
-          In healthcare-adjacent design, I treated the design system as the architecture that governs who the product can and cannot harm. The brief was educational empathy, measured in clinical review acceptance and the number of surfaces a vulnerable user could safely interact with without a designer in the room.
-        </P>
-        </Prose>
-      </Section>
 
       <Section id="deck" title="Stakeholder deck">
-        <SlideDeck label="Percepta stakeholder deck" slides={DECK} />
+        <SlideDeck label="Percepta stakeholder deck" slides={[...DECK.slice(0, 2), ...STORY, ...DECK.slice(2)]} />
       </Section>
 
       <style>{`

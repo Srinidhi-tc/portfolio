@@ -33,6 +33,34 @@ export default function SlideDeck({ label, slides }) {
     return () => ro.disconnect();
   }, []);
 
+  // Tell the chapter toggle which chapter the slide on screen belongs to
+  // (the last slide id at or before it; plain image slides count as the deck).
+  const chapterOf = (k) => {
+    let id = null;
+    for (let m = k; m >= 0; m--) if (slides[m].id) { id = slides[m].id; break; }
+    return slides[k].id || (slides[k].content && id) || root.current?.closest("section")?.id;
+  };
+  const iRef = useRef(0);
+  iRef.current = i;
+  // Scrolling the page onto the deck also reports the chapter on screen.
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) {
+        const ch = chapterOf(iRef.current);
+        if (ch) window.dispatchEvent(new CustomEvent("deck:chapter", { detail: ch }));
+      }
+    }, { rootMargin: "-35% 0px -55% 0px" });
+    io.observe(root.current);
+    return () => io.disconnect();
+  }, [slides]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    let id = null;
+    for (let k = i; k >= 0; k--) if (slides[k].id) { id = slides[k].id; break; }
+    const ch = slides[i].id || (slides[i].content && id) || root.current.closest("section")?.id;
+    if (ch) window.dispatchEvent(new CustomEvent("deck:chapter", { detail: ch }));
+  }, [i, slides]);
+
   const moving = (d) => {
     setDir(d);
     clearTimeout(idle.current);
@@ -52,19 +80,18 @@ export default function SlideDeck({ label, slides }) {
     return () => { el.removeEventListener("scroll", on); clearTimeout(idle.current); };
   }, []);
 
-  const go = (d) => {
+  // Slide to an absolute index with our own ease (snapping paused meanwhile).
+  const goTo = (to) => {
     const el = track.current;
-    // Step from the slide we are heading to, so quick clicks queue up.
     const from = anim.current ? anim.current.to : Math.round(el.scrollLeft / el.clientWidth);
-    const to = Math.max(0, Math.min(n - 1, from + d));
+    to = Math.max(0, Math.min(n - 1, to));
     if (to === from) return;
     setI(to);
-    moving(d);
+    moving(to > from ? 1 : -1);
     cancelAnimationFrame(anim.current?.raf);
     const target = to * el.clientWidth;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { el.scrollLeft = target; anim.current = null; return; }
-    // Our own ease, with snapping paused so it can't pull the slide back.
-    const start = el.scrollLeft, t0 = performance.now(), dur = 380;
+    const start = el.scrollLeft, t0 = performance.now(), dur = Math.min(900, 380 + 60 * Math.abs(to - from));
     el.style.scrollSnapType = "none";
     const step = (now) => {
       const p = Math.min(1, (now - t0) / dur);
@@ -75,6 +102,27 @@ export default function SlideDeck({ label, slides }) {
     };
     anim.current = { to, raf: requestAnimationFrame(step) };
   };
+  // Step from the slide we are heading to, so quick clicks queue up.
+  const go = (d) => {
+    const el = track.current;
+    const from = anim.current ? anim.current.to : Math.round(el.scrollLeft / el.clientWidth);
+    goTo(from + d);
+  };
+
+  // The chapter toggle asks for a chapter: bring the deck into view, then slide to it.
+  const goToRef = useRef(goTo);
+  goToRef.current = goTo;
+  useEffect(() => {
+    const on = (e) => {
+      const k = slides.findIndex((s) => s.id === e.detail);
+      if (k < 0) return;
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      root.current.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      goToRef.current(k);
+    };
+    window.addEventListener("deck:goto", on);
+    return () => window.removeEventListener("deck:goto", on);
+  }, [slides]);
 
   return (
     <div className="deck" ref={root} role="region" aria-roledescription="carousel" aria-label={label}>
@@ -91,7 +139,7 @@ export default function SlideDeck({ label, slides }) {
         }}
       >
         {slides.map((s, k) => (
-          <figure key={k} className="deck__slide" aria-roledescription="slide" aria-label={`${k + 1} of ${n}`}>
+          <figure key={k} id={s.id} className="deck__slide" aria-roledescription="slide" aria-label={`${k + 1} of ${n}`}>
             {s.src
               ? <img className="deck__img" src={s.src} alt={s.alt || (typeof s.caption === "string" ? s.caption : "")} loading="lazy" />
               : <div className="deck__body">{s.content}</div>}

@@ -36,7 +36,8 @@ export default function ChapterToggle({ chapters = DEFAULT_CHAPTERS, variant = "
         const visible = entries
           .filter((entry) => entry.isIntersecting)
           .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (visible[0]) setActive(visible[0].target.id);
+        const top = visible.find((v) => !v.target.querySelector?.(".deck") && !v.target.classList.contains("deck__slide"));
+        if (top) setActive(top.target.id);
       },
       { rootMargin: "-35% 0px -55% 0px", threshold: [0, 1] },
     );
@@ -45,11 +46,23 @@ export default function ChapterToggle({ chapters = DEFAULT_CHAPTERS, variant = "
     return () => observer.disconnect();
   }, [present]);
 
+  // The slide deck reports the chapter of the slide on screen.
+  useEffect(() => {
+    const on = (e) => { if (present.some((c) => c.id === e.detail)) setActive(e.detail); };
+    window.addEventListener("deck:chapter", on);
+    return () => window.removeEventListener("deck:chapter", on);
+  }, [present]);
+
   const handleClick = (e, id) => {
     const el = document.getElementById(id);
     if (!el) return;
     e.preventDefault();
     setActive(id);
+    // A chapter that lives inside the slide deck: the deck handles the move.
+    if (el.classList.contains("deck__slide")) {
+      window.dispatchEvent(new CustomEvent("deck:goto", { detail: id }));
+      return;
+    }
     el.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 

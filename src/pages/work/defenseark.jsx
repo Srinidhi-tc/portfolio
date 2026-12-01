@@ -80,6 +80,87 @@ const DECK = [
   { content: <><h3 className="deck__title">Credits</h3><Ledger items={CREDITS} /></> },
 ];
 
+const STORY = [
+  { id: "problem", content: <div className="deck__text">
+    <h3 className="deck__title">Problem</h3>
+    <Prose>
+        <P>The absence of a coherent brand surfaced across the company:</P>
+        </Prose>
+    <Bullets items={[
+      ["Inconsistent visual language", "across the three products and the marketing site"],
+      ["Fragmented messaging", "that obscured what DefenseARK did and why clients should trust it"],
+    ]} />
+  </div> },
+  { content: <div className="deck__text">
+    <h3 className="deck__title">Problem</h3>
+    <Bullets items={[
+      ["Misalignment between product reality and presentation", "the marketing surface promised sophistication the UI didn't deliver"],
+      ["No governance", "for how identity, typography, or motion would scale as new features shipped"],
+    ]} />
+  </div> },
+  { id: "approach", content: <div className="deck__text">
+    <h3 className="deck__title">Approach</h3>
+    <Prose>
+        <P>I didn't treat this as a visual refresh. I approached it as product alignment and leadership.</P>
+        </Prose>
+    <Bullets items={[
+      ["Credibility over decoration", "in a trust-sensitive domain, visual restraint signals seriousness more than ornament"],
+      ["Brand as system", "identity, typography, components, and motion defined once at the token layer, then applied across the three products and the marketing site"],
+      ["Governance by convenience", "make the system easier to use than to work around, so engineers adopt it without being asked"],
+      ["Ship with engineering", "I committed Vue, React, and CSS directly so the system existed in code as well as Figma"],
+    ]} />
+    <Prose>
+        <P>
+          I led working sessions with the CEO and CTO to clarify DefenseARK's positioning across the security landscape, analyzed adjacent cybersecurity platforms to understand where seriousness and credibility had to be signaled visually, and worked with engineers to migrate each product onto the shared system one component at a time.
+        </P>
+        </Prose>
+  </div> },
+  { id: "solution", content: <div className="deck__text">
+    <h3 className="deck__title">Solution</h3>
+    <Prose>
+        <P>
+          Enigma, Brightscan, Torus, and the public site shipped under one brand: identity, typography, components, and motion drawn from the same source. Brand guidelines established consistency in color, type, and iconography while remaining flexible enough to accommodate each product's data-density needs. Motion patterns in CSS gave the three products a shared behavioral identity across hover, state change, and transition.
+        </P>
+        <P>
+          Alongside the system work, I designed a client-intake pipeline and CEO-escalation playbook that routed security-urgent files directly into the right workflow, resolving the one place where product and brand still fell apart.
+        </P>
+        </Prose>
+  </div> },
+  { content: <div className="deck__text">
+    <h3 className="deck__title">Solution</h3>
+    <Bullets items={[
+      [null, <><strong>Shipped once, consumed everywhere</strong>, one token layer applied across three products and the marketing site. The client-intake pathway consumed the same system for CEO escalation, sales handoff, and support. The system outlasted my tenure and the next hire adopted it without rebuilding.</>],
+    ]} />
+  </div> },
+  { id: "impact", content: <div className="deck__text">
+    <h3 className="deck__title">Business impact</h3>
+    <Prose>
+        <P>
+          Enterprise clients in cybersecurity evaluate trust in seconds. Fragmented presentation loses pipeline. CEO time on manual client intake was the second most expensive hour in the company; routing it to a self-service pathway freed leadership capacity for sales calls. The brief was credibility, measured in inbound leads.
+        </P>
+        </Prose>
+  </div> },
+  { content: <div className="deck__text">
+    <h3 className="deck__title">Impact</h3>
+    <Bullets items={[
+      [null, <>Enterprise inbound leads increased <strong>~30%</strong> (year 1 vs. year 0, source: company CRM)</>],
+      [null, "Three products shipped on a shared design system; it survived my departure and the hire that followed"],
+    ]} />
+  </div> },
+  { content: <div className="deck__text">
+    <h3 className="deck__title">Impact</h3>
+    <Bullets items={[
+      [null, "Client intake moved from manual CEO email triage to a documented self-service pathway with a defined escalation ladder"],
+      [null, "Brand presentation moved from three vendor voices to one, measured against competitor benchmarks in the leadership workshops"],
+    ]} />
+    <Prose>
+        <P>
+          In a 0→1 context, I treated brand as the system that lets a small company present as a single credible voice. My job was mostly to decide what the company would look and sound like consistently as it scaled.
+        </P>
+        </Prose>
+  </div> },
+];
+
 export default function DefenseArk() {
   return (
     <CaseStudyGrid chapters={CHAPTERS}>
@@ -113,75 +194,9 @@ export default function DefenseArk() {
         </Prose>
       </Section>
 
-      {/* PROBLEM */}
-      <Section id="problem" title="Problem">
-        <Prose>
-        <P>The absence of a coherent brand surfaced across the company:</P>
-        </Prose>
-        <Bullets items={[
-          ["Inconsistent visual language", "across the three products and the marketing site"],
-          ["Fragmented messaging", "that obscured what DefenseARK did and why clients should trust it"],
-          ["Misalignment between product reality and presentation", "the marketing surface promised sophistication the UI didn't deliver"],
-          ["No governance", "for how identity, typography, or motion would scale as new features shipped"],
-        ]} />
-      </Section>
 
-      {/* APPROACH */}
-      <Section id="approach" title="Approach">
-        <Prose>
-        <P>I didn't treat this as a visual refresh. I approached it as product alignment and leadership.</P>
-        </Prose>
-        <Bullets items={[
-          ["Credibility over decoration", "in a trust-sensitive domain, visual restraint signals seriousness more than ornament"],
-          ["Brand as system", "identity, typography, components, and motion defined once at the token layer, then applied across the three products and the marketing site"],
-          ["Governance by convenience", "make the system easier to use than to work around, so engineers adopt it without being asked"],
-          ["Ship with engineering", "I committed Vue, React, and CSS directly so the system existed in code as well as Figma"],
-        ]} />
-        <Prose>
-        <P>
-          I led working sessions with the CEO and CTO to clarify DefenseARK's positioning across the security landscape, analyzed adjacent cybersecurity platforms to understand where seriousness and credibility had to be signaled visually, and worked with engineers to migrate each product onto the shared system one component at a time.
-        </P>
-        </Prose>
-      </Section>
 
-      {/* BUSINESS IMPACT */}
-      <Section title="Business impact">
-        <Prose>
-        <P>
-          Enterprise clients in cybersecurity evaluate trust in seconds. Fragmented presentation loses pipeline. CEO time on manual client intake was the second most expensive hour in the company; routing it to a self-service pathway freed leadership capacity for sales calls. The brief was credibility, measured in inbound leads.
-        </P>
-        </Prose>
-      </Section>
 
-      {/* SOLUTION */}
-      <Section id="solution" title="Solution">
-        <Prose>
-        <P>
-          Enigma, Brightscan, Torus, and the public site shipped under one brand: identity, typography, components, and motion drawn from the same source. Brand guidelines established consistency in color, type, and iconography while remaining flexible enough to accommodate each product's data-density needs. Motion patterns in CSS gave the three products a shared behavioral identity across hover, state change, and transition.
-        </P>
-        <P>
-          Alongside the system work, I designed a client-intake pipeline and CEO-escalation playbook that routed security-urgent files directly into the right workflow, resolving the one place where product and brand still fell apart.
-        </P>
-        </Prose>
-        <Bullets items={[
-          [null, <><strong>Shipped once, consumed everywhere</strong>, one token layer applied across three products and the marketing site. The client-intake pathway consumed the same system for CEO escalation, sales handoff, and support. The system outlasted my tenure and the next hire adopted it without rebuilding.</>],
-        ]} />
-      </Section>
-
-      {/* IMPACT */}
-      <Section id="impact" title="Impact">
-        <Bullets items={[
-          [null, <>Enterprise inbound leads increased <strong>~30%</strong> (year 1 vs. year 0, source: company CRM)</>],
-          [null, "Three products shipped on a shared design system; it survived my departure and the hire that followed"],
-          [null, "Client intake moved from manual CEO email triage to a documented self-service pathway with a defined escalation ladder"],
-          [null, "Brand presentation moved from three vendor voices to one, measured against competitor benchmarks in the leadership workshops"],
-        ]} />
-        <Prose>
-        <P>
-          In a 0→1 context, I treated brand as the system that lets a small company present as a single credible voice. My job was mostly to decide what the company would look and sound like consistently as it scaled.
-        </P>
-        </Prose>
-      </Section>
 
       {/* PRODUCTS */}
       <Section number="The products" title="See them live.">
@@ -199,7 +214,7 @@ export default function DefenseArk() {
       </Section>
 
       <Section id="deck" title="Stakeholder deck">
-        <SlideDeck label="DefenseARK stakeholder deck" slides={DECK} />
+        <SlideDeck label="DefenseARK stakeholder deck" slides={[...DECK.slice(0, 2), ...STORY, ...DECK.slice(2)]} />
       </Section>
 
       <style>{`

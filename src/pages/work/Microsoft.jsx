@@ -100,6 +100,93 @@ const DECK = [
   { src: mic78, caption: "Shipped solution: radial status rings (3/4, 4/4) on every entity card, with button order aligned across Add New, New Signal, Save. One visual language, legible from executive overview to engineer deep-dive." },
 ];
 
+const STORY = [
+  { id: "problem", content: <div className="deck__text">
+    <h3 className="deck__title">Problem</h3>
+    <Prose>
+        <P>The existing experience suffered from four related issues:</P>
+        </Prose>
+    <Bullets items={[
+      ["Fragmented visibility", "degraded services, cost anomalies, and root-cause context were legible per surface but not across the tool"],
+      ["Decision latency", "engineers walked through four or five screens to assemble meaning before acting"],
+    ]} />
+  </div> },
+  { content: <div className="deck__text">
+    <h3 className="deck__title">Problem</h3>
+    <Bullets items={[
+      ["Parallel design drift", "multiple designers owned adjacent flows without a shared review point"],
+      ["Compliance cycle friction", "4–12 week review windows meant uncoordinated changes compounded into inconsistency"],
+    ]} />
+  </div> },
+  { id: "approach", content: <div className="deck__text">
+    <h3 className="deck__title">Approach</h3>
+    <Prose>
+        <P>
+          I treated the Health Monitor as one decision surface. I made sure the designer group worked as one team with shared review.
+        </P>
+        </Prose>
+    <Bullets items={[
+      ["One decision surface", "collapse multi-screen enrichment into a single legible view"],
+      ["Flow ownership, system alignment", "each designer owned a product flow, but combined recommendations went into compliance together"],
+      ["Prompt as scaffolding", "the natural language layer resolved inline when the model was confident and fell back to structured query when it wasn't"],
+      ["Design for the compliance window", "group related changes so a single review cycle advanced multiple surfaces"],
+    ]} />
+    <Prose>
+        <P>
+          I didn't redesign the design system's primitives. I used them more consistently across neighbouring surfaces.
+        </P>
+        </Prose>
+  </div> },
+  { id: "solution", content: <div className="deck__text">
+    <h3 className="deck__title">Solution</h3>
+    <Prose>
+        <P>
+          The redesigned surface unified health, cost, and incident context on one page. Natural language queries resolved inline when the model was confident and surfaced structured fallbacks when it wasn't. Designer-level ownership of each product flow combined with a shared review cadence meant recommendations landed in compliance together, as one coherent set.
+        </P>
+        </Prose>
+  </div> },
+  { content: <div className="deck__text">
+    <h3 className="deck__title">Solution</h3>
+    <Bullets items={[
+      [null, <><strong>Shipped once, consumed everywhere</strong>, one component vocabulary applied across four adjacent product flows, with recommendations grouped into a single compliance review cycle. The design system was inherited; the coordination move was mine.</>],
+    ]} />
+  </div> },
+  { content: <div className="deck__text">
+    <h3 className="deck__title">Solution</h3>
+    <ConfidenceFlow />
+    <HealthOnEntity />
+  </div> },
+  { id: "collaboration", content: <div className="deck__text">
+    <h3 className="deck__title">Collaboration</h3>
+    <Prose>
+        <P>
+          I worked inside a group of designers running parallel streams, where every change had to clear 4–12 weeks of compliance review. I made sure we worked as one team: each designer owned a product flow, and we reviewed together on a shared cadence, so our recommendations reached compliance as one set. I handed off to engineering through Martin and Callum, with every change covered.
+        </P>
+        </Prose>
+  </div> },
+  { id: "impact", content: <div className="deck__text">
+    <h3 className="deck__title">Impact</h3>
+    <Bullets items={[
+      [null, <>Decision time dropped <strong>~45%</strong> on prompt-driven flows (n=5 engineer sessions)</>],
+      [null, <>Detection time dropped <strong>~25%</strong> across incident replays</>],
+      [null, <><strong>8 of 8 design changes</strong> accepted by compliance review on first submission</>],
+    ]} />
+  </div> },
+  { content: <div className="deck__text">
+    <h3 className="deck__title">Impact</h3>
+    <Bullets items={[
+      [null, <><strong>100% handoff coverage</strong> communicated to engineering through Martin and Callum</>],
+      [null, <><strong>75% component reuse</strong> across adjacent product flows after the alignment pass</>],
+      [null, "Cross-team alignment improved after moving from parallel ownership to combined recommendations across the enterprise tool"],
+    ]} />
+    <Prose>
+        <P>
+          Inside a mature system, the design work is less about primitives and more about coordination: getting adjacent designers to ship as if they were one designer with four hands.
+        </P>
+        </Prose>
+  </div> },
+];
+
 export default function Microsoft() {
   return (
     <CaseStudyGrid chapters={CHAPTERS}>
@@ -141,81 +228,13 @@ export default function Microsoft() {
         </Prose>
       </Section>
 
-      {/* PROBLEM */}
-      <Section id="problem" title="Problem">
-        <Prose>
-        <P>The existing experience suffered from four related issues:</P>
-        </Prose>
-        <Bullets items={[
-          ["Fragmented visibility", "degraded services, cost anomalies, and root-cause context were legible per surface but not across the tool"],
-          ["Decision latency", "engineers walked through four or five screens to assemble meaning before acting"],
-          ["Parallel design drift", "multiple designers owned adjacent flows without a shared review point"],
-          ["Compliance cycle friction", "4–12 week review windows meant uncoordinated changes compounded into inconsistency"],
-        ]} />
-      </Section>
 
-      {/* APPROACH */}
-      <Section id="approach" title="Approach">
-        <Prose>
-        <P>
-          I treated the Health Monitor as one decision surface. I made sure the designer group worked as one team with shared review.
-        </P>
-        </Prose>
-        <Bullets items={[
-          ["One decision surface", "collapse multi-screen enrichment into a single legible view"],
-          ["Flow ownership, system alignment", "each designer owned a product flow, but combined recommendations went into compliance together"],
-          ["Prompt as scaffolding", "the natural language layer resolved inline when the model was confident and fell back to structured query when it wasn't"],
-          ["Design for the compliance window", "group related changes so a single review cycle advanced multiple surfaces"],
-        ]} />
-        <Prose>
-        <P>
-          I didn't redesign the design system's primitives. I used them more consistently across neighbouring surfaces.
-        </P>
-        </Prose>
-      </Section>
 
-      {/* SOLUTION */}
-      <Section id="solution" title="Solution">
-        <Prose>
-        <P>
-          The redesigned surface unified health, cost, and incident context on one page. Natural language queries resolved inline when the model was confident and surfaced structured fallbacks when it wasn't. Designer-level ownership of each product flow combined with a shared review cadence meant recommendations landed in compliance together, as one coherent set.
-        </P>
-        </Prose>
-        <ConfidenceFlow />
-        <HealthOnEntity />
-        <Bullets items={[
-          [null, <><strong>Shipped once, consumed everywhere</strong>, one component vocabulary applied across four adjacent product flows, with recommendations grouped into a single compliance review cycle. The design system was inherited; the coordination move was mine.</>],
-        ]} />
-      </Section>
 
-      {/* COLLABORATION */}
-      <Section id="collaboration" title="Collaboration">
-        <Prose>
-        <P>
-          I worked inside a group of designers running parallel streams, where every change had to clear 4–12 weeks of compliance review. I made sure we worked as one team: each designer owned a product flow, and we reviewed together on a shared cadence, so our recommendations reached compliance as one set. I handed off to engineering through Martin and Callum, with every change covered.
-        </P>
-        </Prose>
-      </Section>
 
-      {/* IMPACT */}
-      <Section id="impact" title="Impact">
-        <Bullets items={[
-          [null, <>Decision time dropped <strong>~45%</strong> on prompt-driven flows (n=5 engineer sessions)</>],
-          [null, <>Detection time dropped <strong>~25%</strong> across incident replays</>],
-          [null, <><strong>8 of 8 design changes</strong> accepted by compliance review on first submission</>],
-          [null, <><strong>100% handoff coverage</strong> communicated to engineering through Martin and Callum</>],
-          [null, <><strong>75% component reuse</strong> across adjacent product flows after the alignment pass</>],
-          [null, "Cross-team alignment improved after moving from parallel ownership to combined recommendations across the enterprise tool"],
-        ]} />
-        <Prose>
-        <P>
-          Inside a mature system, the design work is less about primitives and more about coordination: getting adjacent designers to ship as if they were one designer with four hands.
-        </P>
-        </Prose>
-      </Section>
 
       <Section id="deck" title="Stakeholder deck">
-        <SlideDeck label="Azure stakeholder deck" slides={DECK} />
+        <SlideDeck label="Azure stakeholder deck" slides={[...DECK.slice(0, 2), ...STORY, ...DECK.slice(2)]} />
       </Section>
 
       <style>{`

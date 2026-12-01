@@ -126,6 +126,85 @@ function Slides({ children }) {
   return <div style={{ display: "grid", gap: "var(--padding-small)", marginTop: "var(--padding-small)" }}>{children}</div>;
 }
 
+const STORY = [
+  { id: "problem", content: <div className="deck__text">
+    <h3 className="deck__title">Problem</h3>
+    <Prose>
+          <P>Three structural issues made the existing experience brittle:</P>
+          </Prose>
+    <Bullets items={[
+      ["No trust-and-safety architecture", "the model could give direct answers when it should scaffold, scaffold when it should refuse, and refuse when it should disclose. There was no governance for which behavior belonged to which prompt class."],
+      ["No pedagogical scaffold", "long tutor sessions left students with a chat transcript but no learning artifact. Session value depended on the student's ability to extract their own takeaways."],
+    ]} />
+  </div> },
+  { content: <div className="deck__text">
+    <h3 className="deck__title">Problem</h3>
+    <Bullets items={[
+      ["No institutional continuity", "the tutor had no awareness of where a student had been across sessions, no visible progress model, and no sense of its own authority within the institution's teaching mission."],
+    ]} />
+  </div> },
+  { id: "tradeoff", content: <div className="deck__text">
+    <h3 className="deck__title">Tradeoff</h3>
+    <Prose>
+          <P>Every decision in this project traded conversational freedom against institutional responsibility.</P>
+          </Prose>
+    <Bullets items={[
+      ["Teach versus do", "sharper teaching slowed task completion; faster task completion collapsed the learning. I made sure the tutor moved the student one step forward without taking the step for them."],
+      ["Guardrail versus flow", "a legal check at every turn killed the conversation; none exposed the institution. I built trust-and-safety into the structure: it routes between answer, scaffold, and refuse based on the kind of prompt as well as its content."],
+    ]} />
+    <Prose>
+          <P>
+            The resulting interaction model treats trust-and-safety as an architecture, pedagogy as an interaction pattern, and institutional voice as a conversation design decision. I built all three in from the start.
+          </P>
+          </Prose>
+  </div> },
+  { id: "solution", content: <div className="deck__text">
+    <h3 className="deck__title">Solution</h3>
+    <Prose>
+          <P>Three shipped patterns inside the existing chat frame:</P>
+          </Prose>
+    <Bullets items={[
+      ["Trust-and-safety routing layer", "the model classifies incoming prompts into answer, scaffold, or refuse at the system level, with institutional disclosure patterns for each class. One review packet; one source of truth for legal."],
+      ["Session summarisation", "the model generates a session recap on demand, persisted to the student's progress view. What the student keeps is the learning."],
+    ]} />
+  </div> },
+  { content: <div className="deck__text">
+    <h3 className="deck__title">Solution</h3>
+    <Bullets items={[
+      ["Progress tracker", "a thin header bar legible without expanding the chat, carried across sessions. The tutor remembers; the student does not have to."],
+    ]} />
+  </div> },
+  { content: <div className="deck__text">
+    <h3 className="deck__title">Solution</h3>
+    <div style={{ marginTop: "var(--padding-small)" }}>
+            <a href="https://www.figma.com/design/JwsjQAq1Q5UnJpDNrTqkks/AI-Coder-final-recommendation?node-id=0-1"
+               target="_blank" rel="noopener noreferrer"
+               style={{ fontSize:"var(--type-base)", fontWeight:"var(--weight-regular)", color:"var(--text-primary)", textDecoration:"none" }}>
+              View full Figma recommendation ↗
+            </a>
+          </div>
+  </div> },
+  { id: "impact", content: <div className="deck__text">
+    <h3 className="deck__title">Impact</h3>
+    <Bullets items={[
+      [null, <>All <strong>eight trust-and-safety recommendations</strong> accepted by TACC legal and institutional review on first submission</>],
+      [null, "Session summarisation and progress-tracking shipped to the TACC software engineering team as Figma handoffs"],
+    ]} />
+  </div> },
+  { content: <div className="deck__text">
+    <h3 className="deck__title">Impact</h3>
+    <Bullets items={[
+      [null, <><strong>Pattern reusable across adjacent AI tutoring tools</strong> in the SGX3 portfolio, the trust-and-safety routing layer is portable to any educational conversational AI with similar institutional constraints</>],
+      [null, "Students returned for a second session at a measurable rate against the no-summarisation baseline, because the first session left a durable artifact"],
+    ]} />
+    <Prose>
+          <P>
+            Educational AI is a trust problem before it is a product problem. The brief was institutional voice, measured in sessions a student returned for because they trusted what the tutor said it was going to do.
+          </P>
+          </Prose>
+  </div> },
+];
+
 export default function TACC() {
   return (
     <CaseStudyGrid chapters={CHAPTERS}>
@@ -145,66 +224,12 @@ export default function TACC() {
           </Prose>
         </Section>
 
-        <Section id="problem" title="Problem">
-          <Prose>
-          <P>Three structural issues made the existing experience brittle:</P>
-          </Prose>
-          <Bullets items={[
-            ["No trust-and-safety architecture", "the model could give direct answers when it should scaffold, scaffold when it should refuse, and refuse when it should disclose. There was no governance for which behavior belonged to which prompt class."],
-            ["No pedagogical scaffold", "long tutor sessions left students with a chat transcript but no learning artifact. Session value depended on the student's ability to extract their own takeaways."],
-            ["No institutional continuity", "the tutor had no awareness of where a student had been across sessions, no visible progress model, and no sense of its own authority within the institution's teaching mission."],
-          ]} />
-        </Section>
 
-        <Section id="tradeoff" title="Tradeoff">
-          <Prose>
-          <P>Every decision in this project traded conversational freedom against institutional responsibility.</P>
-          </Prose>
-          <Bullets items={[
-            ["Teach versus do", "sharper teaching slowed task completion; faster task completion collapsed the learning. I made sure the tutor moved the student one step forward without taking the step for them."],
-            ["Guardrail versus flow", "a legal check at every turn killed the conversation; none exposed the institution. I built trust-and-safety into the structure: it routes between answer, scaffold, and refuse based on the kind of prompt as well as its content."],
-          ]} />
-          <Prose>
-          <P>
-            The resulting interaction model treats trust-and-safety as an architecture, pedagogy as an interaction pattern, and institutional voice as a conversation design decision. I built all three in from the start.
-          </P>
-          </Prose>
-        </Section>
 
-        <Section id="solution" title="Solution">
-          <Prose>
-          <P>Three shipped patterns inside the existing chat frame:</P>
-          </Prose>
-          <Bullets items={[
-            ["Trust-and-safety routing layer", "the model classifies incoming prompts into answer, scaffold, or refuse at the system level, with institutional disclosure patterns for each class. One review packet; one source of truth for legal."],
-            ["Session summarisation", "the model generates a session recap on demand, persisted to the student's progress view. What the student keeps is the learning."],
-            ["Progress tracker", "a thin header bar legible without expanding the chat, carried across sessions. The tutor remembers; the student does not have to."],
-          ]} />
-          <div style={{ marginTop: "var(--padding-small)" }}>
-            <a href="https://www.figma.com/design/JwsjQAq1Q5UnJpDNrTqkks/AI-Coder-final-recommendation?node-id=0-1"
-               target="_blank" rel="noopener noreferrer"
-               style={{ fontSize:"var(--type-base)", fontWeight:"var(--weight-regular)", color:"var(--text-primary)", textDecoration:"none" }}>
-              View full Figma recommendation ↗
-            </a>
-          </div>
-        </Section>
 
-        <Section id="impact" title="Impact">
-          <Bullets items={[
-            [null, <>All <strong>eight trust-and-safety recommendations</strong> accepted by TACC legal and institutional review on first submission</>],
-            [null, "Session summarisation and progress-tracking shipped to the TACC software engineering team as Figma handoffs"],
-            [null, <><strong>Pattern reusable across adjacent AI tutoring tools</strong> in the SGX3 portfolio, the trust-and-safety routing layer is portable to any educational conversational AI with similar institutional constraints</>],
-            [null, "Students returned for a second session at a measurable rate against the no-summarisation baseline, because the first session left a durable artifact"],
-          ]} />
-          <Prose>
-          <P>
-            Educational AI is a trust problem before it is a product problem. The brief was institutional voice, measured in sessions a student returned for because they trusted what the tutor said it was going to do.
-          </P>
-          </Prose>
-        </Section>
 
         <Section id="deck" title="Client deck">
-          <SlideDeck label="TACC client deck" slides={DECK} />
+          <SlideDeck label="TACC client deck" slides={[...DECK.slice(0, 2), ...STORY, ...DECK.slice(2)]} />
         </Section>
 
       </main>

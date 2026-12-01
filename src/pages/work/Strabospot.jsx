@@ -165,6 +165,73 @@ const DECK = [
     { src: str20, alt: "StraboSpot client deck slide 20", caption: "List detail, image preview before opening on the map. The one-tap return pattern that lets geologists scan a trip before committing." },
 ];
 
+const STORY = [
+  { id: "problem", content: <div className="deck__text">
+    <h3 className="deck__title">Problem</h3>
+    <Prose>
+          <P>Five expert interviews and a heuristic pass surfaced one pattern underneath the surface issues:</P>
+          </Prose>
+    <Bullets items={[
+      ["Buried visual value", "geologists mainly use StraboSpot to see images of rocks and field sites, generate shareable documents, and share work with peers. These behaviors were buried behind text-heavy maps and dense data tables."],
+      ["Scaling cap in the search layer", "the search engine was built for one product and couldn't be reused; extending search to more data types required reinventing the layer for each one."],
+    ]} />
+  </div> },
+  { content: <div className="deck__text">
+    <h3 className="deck__title">Problem</h3>
+    <Bullets items={[
+      ["No viral loop", "the artifacts geologists produced (field trip documents, image galleries) could not be shared cleanly outside the tool."],
+      ["Text-first interface for a color-first user", "geologists are visual professionals; they orient to rock color, field color, map color. The product led with text labels."],
+    ]} />
+  </div> },
+  { id: "tradeoff", content: <div className="deck__text">
+    <h3 className="deck__title">Tradeoff</h3>
+    <Prose>
+          <P>I didn't stop at cleaning the interface. I asked where visual priority should outweigh expert density, and where it shouldn't.</P>
+          </Prose>
+    <Bullets items={[
+      ["Image-first versus text-first", "new users convert on visual recognition; experts fall back on text labels. Map and image previews lead; text-dense tables remain available but recede."],
+      ["Virality versus restriction", "field trip documents are inherently shareable, but field data has restricted scientific value. I made sharing permissioned by default."],
+    ]} />
+  </div> },
+  { id: "solution", content: <div className="deck__text">
+    <h3 className="deck__title">Solution</h3>
+    <Prose>
+          <P>Three shipped shifts carried the strategy:</P>
+          </Prose>
+    <Bullets items={[
+      ["Map-first landing", "the search surface opens on the map, with image previews, so the first impression is the visual payload geologists come back for."],
+      ["Image-based filters and unified search", "one search layer, lighter in code, with filters that match how geologists actually look for things (image type, rock color, field site, date range)."],
+    ]} />
+  </div> },
+  { content: <div className="deck__text">
+    <h3 className="deck__title">Solution</h3>
+    <Bullets items={[
+      ["Gallery-to-document pipeline", "the image gallery sits adjacent to the field-trip document generator; a user can scroll a trip, select images, and produce the shareable artifact in the same flow. The artifact routes to classes, peers, and LinkedIn directly."],
+      ["Shipped once, consumed everywhere", "one unified search engine, extensible to any new data type without reinventing the layer per feature. The gallery-to-document pipeline uses the same pattern for classroom sharing, peer review, and LinkedIn posts."],
+    ]} />
+  </div> },
+  { id: "impact", content: <div className="deck__text">
+    <h3 className="deck__title">Impact</h3>
+    <Bullets items={[
+      [null, <>All <strong>eight recommendations adopted</strong> by the StraboSpot stakeholder and engineering clients</>],
+      [null, "Prioritized by the StraboSpot team into their roadmap for the following quarter"],
+      [null, <><strong>Unified search layer</strong> reduces per-feature search engineering to one shared pipeline, the groundwork for scaling to new data types without rebuilding</>],
+    ]} />
+  </div> },
+  { content: <div className="deck__text">
+    <h3 className="deck__title">Impact</h3>
+    <Bullets items={[
+      [null, <><strong>Shareable document pipeline</strong> opens a viral loop, geologists sharing field trips to classes, peers, and LinkedIn, pulling new users in through the documents they share</>],
+      [null, <>Framework <strong>reusable across adjacent science-gateway tools</strong> in the SGX3 portfolio</>],
+    ]} />
+    <Prose>
+          <P>
+            I didn't add new features to drive growth. What I did was surface what users already loved doing and make it easy to share. The brief was adoption, measured in new users retained and documents shared outward.
+          </P>
+          </Prose>
+  </div> },
+];
+
 export default function StraboSpot() {
   return (
     <CaseStudyGrid chapters={CHAPTERS}>
@@ -184,57 +251,12 @@ export default function StraboSpot() {
           </Prose>
         </Section>
 
-        <Section id="problem" title="Problem">
-          <Prose>
-          <P>Five expert interviews and a heuristic pass surfaced one pattern underneath the surface issues:</P>
-          </Prose>
-          <Bullets items={[
-            ["Buried visual value", "geologists mainly use StraboSpot to see images of rocks and field sites, generate shareable documents, and share work with peers. These behaviors were buried behind text-heavy maps and dense data tables."],
-            ["Scaling cap in the search layer", "the search engine was built for one product and couldn't be reused; extending search to more data types required reinventing the layer for each one."],
-            ["No viral loop", "the artifacts geologists produced (field trip documents, image galleries) could not be shared cleanly outside the tool."],
-            ["Text-first interface for a color-first user", "geologists are visual professionals; they orient to rock color, field color, map color. The product led with text labels."],
-          ]} />
-        </Section>
 
-        <Section id="tradeoff" title="Tradeoff">
-          <Prose>
-          <P>I didn't stop at cleaning the interface. I asked where visual priority should outweigh expert density, and where it shouldn't.</P>
-          </Prose>
-          <Bullets items={[
-            ["Image-first versus text-first", "new users convert on visual recognition; experts fall back on text labels. Map and image previews lead; text-dense tables remain available but recede."],
-            ["Virality versus restriction", "field trip documents are inherently shareable, but field data has restricted scientific value. I made sharing permissioned by default."],
-          ]} />
-        </Section>
 
-        <Section id="solution" title="Solution">
-          <Prose>
-          <P>Three shipped shifts carried the strategy:</P>
-          </Prose>
-          <Bullets items={[
-            ["Map-first landing", "the search surface opens on the map, with image previews, so the first impression is the visual payload geologists come back for."],
-            ["Image-based filters and unified search", "one search layer, lighter in code, with filters that match how geologists actually look for things (image type, rock color, field site, date range)."],
-            ["Gallery-to-document pipeline", "the image gallery sits adjacent to the field-trip document generator; a user can scroll a trip, select images, and produce the shareable artifact in the same flow. The artifact routes to classes, peers, and LinkedIn directly."],
-            ["Shipped once, consumed everywhere", "one unified search engine, extensible to any new data type without reinventing the layer per feature. The gallery-to-document pipeline uses the same pattern for classroom sharing, peer review, and LinkedIn posts."],
-          ]} />
-        </Section>
 
-        <Section id="impact" title="Impact">
-          <Bullets items={[
-            [null, <>All <strong>eight recommendations adopted</strong> by the StraboSpot stakeholder and engineering clients</>],
-            [null, "Prioritized by the StraboSpot team into their roadmap for the following quarter"],
-            [null, <><strong>Unified search layer</strong> reduces per-feature search engineering to one shared pipeline, the groundwork for scaling to new data types without rebuilding</>],
-            [null, <><strong>Shareable document pipeline</strong> opens a viral loop, geologists sharing field trips to classes, peers, and LinkedIn, pulling new users in through the documents they share</>],
-            [null, <>Framework <strong>reusable across adjacent science-gateway tools</strong> in the SGX3 portfolio</>],
-          ]} />
-          <Prose>
-          <P>
-            I didn't add new features to drive growth. What I did was surface what users already loved doing and make it easy to share. The brief was adoption, measured in new users retained and documents shared outward.
-          </P>
-          </Prose>
-        </Section>
 
         <Section id="deck" title="Client deck">
-          <SlideDeck label="StraboSpot client deck" slides={DECK} />
+          <SlideDeck label="StraboSpot client deck" slides={[...DECK.slice(0, 2), ...STORY, ...DECK.slice(2)]} />
         </Section>
       </main>
 

@@ -2,7 +2,8 @@ import React from "react";
 import PrimaryLink from "../../components/ui/PrimaryLink";
 import Sgx3Toggle from "../../components/work/Sgx3Toggle";
 import { ProjectHeader } from "../../components/work/ProjectSummary";
-import CaseStudyGrid, { Ledger, Prose, Stacks, ImagePair } from "../../components/layout/CaseStudyGrid";
+import CaseStudyGrid, { Ledger, Prose, Stacks } from "../../components/layout/CaseStudyGrid";
+import SlideDeck from "../../components/work/SlideDeck";
 
 import str5 from "../../assets/str5.jpg";
 import str6 from "../../assets/str6.jpg";
@@ -45,29 +46,15 @@ const slideBase = {
 function Hero() {
   return (
     <header style={{ marginBottom: "var(--padding-big)" }}>
-      <ProjectHeader id="strabospot">
+      <ProjectHeader id="strabospot" live="https://strabospot.org">
         Shipped a visual-first redesign of the search, map, and sharing surfaces across the geoscience data platform used by 12,000+ geologists in the field
       </ProjectHeader>
-      <figure style={{ margin: "var(--padding-small) 0 0" }}>
-        <img
-          src={straboCover}
-          alt="StraboSpot laptop mockup"
-          style={{ ...slideBase, width: "100%", borderRadius: "var(--radius)" }}
-        />
-      </figure>
     </header>
   );
 }
 
 function RoleAtTop() {
-  const items = [
-    ["Role", "Discovery Lead (UX Consulting), SGX3 Science Gateways"],
-    ["Context", "Timeline: Aug 2025 – Dec 2025. StraboSpot geospatial data platform."],
-    ["Client", "Doug, StraboSpot leadership. Faculty advisor: Paul Parsons, Purdue."],
-    ["Team", "Martin Claire (StraboSpot engineering), Linh Pham, Strim Claire"],
-    ["Tools", "Figma, heuristic evaluation (Nielsen's ten), contextual inquiry protocols, Google Workspace for stakeholder deliverables"],
-  ];
-
+  const items = CREDITS;
   return (
     <section style={{ marginBottom: "var(--padding-big)" }}>
       <Ledger items={items} />
@@ -75,12 +62,21 @@ function RoleAtTop() {
   );
 }
 
+const CREDITS = [
+    ["Role", "Discovery Lead (UX Consulting), SGX3 Science Gateways"],
+    ["Context", "Timeline: Aug 2025 – Dec 2025. StraboSpot geospatial data platform."],
+    ["Client", "Doug, StraboSpot leadership. Faculty advisor: Paul Parsons, Purdue."],
+    ["Team", "Martin Claire (StraboSpot engineering), Linh Pham, Strim Claire"],
+    ["Tools", "Figma, heuristic evaluation (Nielsen's ten), contextual inquiry protocols, Google Workspace for stakeholder deliverables"],
+];
+
 const CHAPTERS = [
   { id: "context",  label: "Context" },
   { id: "problem",  label: "Problem" },
   { id: "tradeoff", label: "Tradeoff" },
   { id: "solution", label: "Solution" },
   { id: "impact",   label: "Impact" },
+  { id: "deck",     label: "Client deck" },
 ];
 
 function Section({ id, title, children }) {
@@ -151,14 +147,30 @@ function EvidenceLinks() {
   );
 }
 
+const DECK = [
+  { src: straboCover, alt: "StraboSpot laptop mockup" },
+  { content: <><h3 className="deck__title">Credits</h3><Ledger items={CREDITS} /></> },
+    { src: str5, alt: "StraboSpot client deck slide 5", caption: "Audit method: I scoped the heuristic review to find the single lever that would move adoption." },
+    { src: str6, alt: "StraboSpot client deck slide 6", caption: "Map view audit, visual clutter and technical naming on a surface geologists actually use for visual orientation. The misalignment the project turned on." },
+    { src: str7, alt: "StraboSpot client deck slide 7", caption: "Search filter audit, dense results, restart friction, unexpected navigation. Search was the scaling bottleneck disguised as a UX problem." },
+    { src: str8, alt: "StraboSpot client deck slide 8", caption: "All Strabo Data audit, the same query returning different results across contexts. Scaling the data model required unifying the search layer first." },
+    { src: str11, alt: "StraboSpot client deck slide 11", caption: "Interview key findings, geologists are visual professionals. They orient to rock color, image previews, and shareable artifacts. The product led with text." },
+    { src: str13, alt: "StraboSpot client deck slide 13", caption: "Proposed search surface, map-first, with image previews, filters, bookmarks, help. The hook that drives retention sits above the fold." },
+    { src: str14, alt: "StraboSpot client deck slide 14", caption: "Unified navigation between maps, one mental model across contexts, so switching surfaces preserves state. The groundwork for a scalable search layer." },
+    { src: str15, alt: "StraboSpot client deck slide 15", caption: "Gallery and document pipeline, image gallery, ownership, and credits adjacent to the generator. Sharing becomes a built-in action." },
+    { src: str16, alt: "StraboSpot client deck slide 16", caption: "Unified search tool ▴ map view, the shared surface, lighter in code, extensible to new data types without reinventing the layer." },
+    { src: str17, alt: "StraboSpot client deck slide 17", caption: "Map detail, visibility, zoom behaviour, base-map controls. Expert tolerances for density, respected on a surface tuned for new-user conversion." },
+    { src: str18, alt: "StraboSpot client deck slide 18", caption: "Search bar, image filters, map/list toggle, color-aware sorting. One component, three contexts, no re-invention per surface." },
+    { src: str19, alt: "StraboSpot client deck slide 19", caption: "List view, sortable results with image preview. Users scan images to find what they need." },
+    { src: str20, alt: "StraboSpot client deck slide 20", caption: "List detail, image preview before opening on the map. The one-tap return pattern that lets geologists scan a trip before committing." },
+];
+
 export default function StraboSpot() {
   return (
     <CaseStudyGrid chapters={CHAPTERS}>
       <Sgx3Toggle active="strabospot" />
       <Hero />
       <EvidenceLinks />
-
-      <RoleAtTop />
 
       <main style={{ display: "flex", flexDirection: "column", gap: "var(--padding-big)" }}>
         <Section id="context" title="Context">
@@ -182,12 +194,6 @@ export default function StraboSpot() {
             ["No viral loop", "the artifacts geologists produced (field trip documents, image galleries) could not be shared cleanly outside the tool."],
             ["Text-first interface for a color-first user", "geologists are visual professionals; they orient to rock color, field color, map color. The product led with text labels."],
           ]} />
-          <Slides>
-            <Slide src={str5} number={5} caption="Audit method: I scoped the heuristic review to find the single lever that would move adoption." />
-            <Slide src={str6} number={6} caption="Map view audit, visual clutter and technical naming on a surface geologists actually use for visual orientation. The misalignment the project turned on." />
-            <Slide src={str7} number={7} caption="Search filter audit, dense results, restart friction, unexpected navigation. Search was the scaling bottleneck disguised as a UX problem." />
-            <Slide src={str8} number={8} caption="All Strabo Data audit, the same query returning different results across contexts. Scaling the data model required unifying the search layer first." />
-          </Slides>
         </Section>
 
         <Section id="tradeoff" title="Tradeoff">
@@ -198,9 +204,6 @@ export default function StraboSpot() {
             ["Image-first versus text-first", "new users convert on visual recognition; experts fall back on text labels. Map and image previews lead; text-dense tables remain available but recede."],
             ["Virality versus restriction", "field trip documents are inherently shareable, but field data has restricted scientific value. I made sharing permissioned by default."],
           ]} />
-          <Slides>
-            <Slide src={str11} number={11} caption="Interview key findings, geologists are visual professionals. They orient to rock color, image previews, and shareable artifacts. The product led with text." />
-          </Slides>
         </Section>
 
         <Section id="solution" title="Solution">
@@ -213,16 +216,6 @@ export default function StraboSpot() {
             ["Gallery-to-document pipeline", "the image gallery sits adjacent to the field-trip document generator; a user can scroll a trip, select images, and produce the shareable artifact in the same flow. The artifact routes to classes, peers, and LinkedIn directly."],
             ["Shipped once, consumed everywhere", "one unified search engine, extensible to any new data type without reinventing the layer per feature. The gallery-to-document pipeline uses the same pattern for classroom sharing, peer review, and LinkedIn posts."],
           ]} />
-          <Slides>
-            <Slide src={str13} number={13} caption="Proposed search surface, map-first, with image previews, filters, bookmarks, help. The hook that drives retention sits above the fold." />
-            <Slide src={str14} number={14} caption="Unified navigation between maps, one mental model across contexts, so switching surfaces preserves state. The groundwork for a scalable search layer." />
-            <Slide src={str15} number={15} caption="Gallery and document pipeline, image gallery, ownership, and credits adjacent to the generator. Sharing becomes a built-in action." />
-            <Slide src={str16} number={16} caption="Unified search tool ▴ map view, the shared surface, lighter in code, extensible to new data types without reinventing the layer." />
-            <Slide src={str17} number={17} caption="Map detail, visibility, zoom behaviour, base-map controls. Expert tolerances for density, respected on a surface tuned for new-user conversion." />
-            <Slide src={str18} number={18} caption="Search bar, image filters, map/list toggle, color-aware sorting. One component, three contexts, no re-invention per surface." />
-            <Slide src={str19} number={19} caption="List view, sortable results with image preview. Users scan images to find what they need." />
-            <Slide src={str20} number={20} caption="List detail, image preview before opening on the map. The one-tap return pattern that lets geologists scan a trip before committing." />
-          </Slides>
         </Section>
 
         <Section id="impact" title="Impact">
@@ -238,6 +231,10 @@ export default function StraboSpot() {
             I didn't add new features to drive growth. What I did was surface what users already loved doing and make it easy to share. The brief was adoption, measured in new users retained and documents shared outward.
           </P>
           </Prose>
+        </Section>
+
+        <Section id="deck" title="Client deck">
+          <SlideDeck label="StraboSpot client deck" slides={DECK} />
         </Section>
       </main>
 

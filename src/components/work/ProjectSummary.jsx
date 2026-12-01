@@ -6,7 +6,7 @@ import { projectObjects } from "../../data/projectObjects";
 // exact words used on the home page (headline bold black, org grey), then the
 // "shipped" line and the outcome. One stack, one gap, so line spacing is the
 // same on every project.
-export function ProjectHeader({ id, children }) {
+export function ProjectHeader({ id, live, children }) {
   const s = projectSummaries[id];
   return (
     <div className="project-header">
@@ -16,6 +16,9 @@ export function ProjectHeader({ id, children }) {
         )}
         <h1 className="project-header__headline">{s.headline}</h1>
         <p className="project-header__org">{s.org}</p>
+        {live && (
+          <a className="project-header__live" href={live} target="_blank" rel="noopener noreferrer">Check live</a>
+        )}
       </div>
       {children && <p className="project-header__line">{children}</p>}
       <p className="project-header__line">

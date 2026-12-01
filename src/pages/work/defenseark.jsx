@@ -8,7 +8,8 @@
 
 import { ProjectHeader } from "../../components/work/ProjectSummary";
 import Kicker from "../../components/ui/Kicker";
-import CaseStudyGrid, { Ledger, Prose, Stacks, ImagePair } from "../../components/layout/CaseStudyGrid";
+import CaseStudyGrid, { Ledger, Prose, Stacks } from "../../components/layout/CaseStudyGrid";
+import SlideDeck from "../../components/work/SlideDeck";
 import { workSectionProjects } from "../../data/workSectionProjects";
 
 const heroImage = workSectionProjects.find((p) => p.id === "defenseark")?.image;
@@ -43,6 +44,7 @@ const CHAPTERS = [
   { id: "approach", label: "Approach" },
   { id: "solution", label: "Solution" },
   { id: "impact",   label: "Impact" },
+  { id: "deck",     label: "Stakeholder deck" },
 ];
 
 const PRODUCTS = [
@@ -66,32 +68,29 @@ const PRODUCTS = [
   },
 ];
 
+const CREDITS = [
+          ["Dates",       "May 4, 2021 to June 30, 2023"],
+          ["Role",        "Founding design hire"],
+          ["Reported to", "Harish, Founder and Managing Director. Product Manager-Ashika"],
+          ["Team",        "A design team for my first six months, then an product designer | Individual contributor"],
+          ["Tools",       "Figma ▴ Figma Variables ▴ React/CSS Handoff"],];
+
+const DECK = [
+  ...(heroImage ? [{ src: heroImage, alt: "DefenseARK product work" }] : []),
+  { content: <><h3 className="deck__title">Credits</h3><Ledger items={CREDITS} /></> },
+];
+
 export default function DefenseArk() {
   return (
     <CaseStudyGrid chapters={CHAPTERS}>
 
       {/* HERO: object + title on top, picture below */}
       <header style={{ marginBottom:"var(--padding-big)" }}>
-        <ProjectHeader id="defenseark">
+        <ProjectHeader id="defenseark" live="https://www.defenseark.com">
           Founding design hire: unified identity, system, and client intake across Enigma, Brightscan, and Torus
         </ProjectHeader>
-        {heroImage && (
-        <img src={heroImage} alt="DefenseARK product work"
-             style={{ width:"100%", display:"block", borderRadius:"var(--radius)", background:"var(--surface-2)", marginTop:"var(--padding-small)" }} />
-      )}
       </header>
 
-
-      {/* FACTS */}
-      <div style={{ marginBottom: "var(--padding-big)" }}>
-        <Ledger items={[
-          ["Dates",       "May 4, 2021 to June 30, 2023"],
-          ["Role",        "Founding design hire"],
-          ["Reported to", "Harish, Founder and Managing Director. Product Manager-Ashika"],
-          ["Team",        "A design team for my first six months, then an product designer | Individual contributor"],
-          ["Tools",       "Figma ▴ Figma Variables ▴ React/CSS Handoff"],
-        ]} />
-      </div>
 
       {/* MY ROLE */}
       <Section title="My role">
@@ -197,6 +196,10 @@ export default function DefenseArk() {
             </a>
           ))}
         </div>
+      </Section>
+
+      <Section id="deck" title="Stakeholder deck">
+        <SlideDeck label="DefenseARK stakeholder deck" slides={DECK} />
       </Section>
 
       <style>{`

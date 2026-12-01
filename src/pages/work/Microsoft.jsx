@@ -12,7 +12,8 @@
 
 import { ConfidenceFlow, HealthOnEntity } from "../../components/work/AzureDiagrams";
 import { ProjectHeader } from "../../components/work/ProjectSummary";
-import CaseStudyGrid, { Ledger, Prose, Stacks, ImagePair } from "../../components/layout/CaseStudyGrid";
+import CaseStudyGrid, { Ledger, Prose, Stacks } from "../../components/layout/CaseStudyGrid";
+import SlideDeck from "../../components/work/SlideDeck";
 import mic6      from "../../assets/mic6.jpg";
 import mic7      from "../../assets/mic7.jpg";
 import mic74     from "../../assets/mic74.jpg";
@@ -56,6 +57,7 @@ const CHAPTERS = [
   { id: "solution", label: "Solution" },
   { id: "collaboration", label: "Collaboration" },
   { id: "impact",   label: "Impact" },
+  { id: "deck",     label: "Stakeholder deck" },
 ];
 
 function Section({ id, title, children }) {
@@ -71,6 +73,33 @@ function Section({ id, title, children }) {
   );
 }
 
+const CREDITS = [
+          ["Industry partners", <>Callum Collin<br />Martin Simecek<br />Microsoft Azure</>],
+          ["Project leads", <>Prof. Nancy Rasche<br />Prof. Shobhan Shah<br />Purdue University</>],
+          ["Tools", "Figma ▴ Azure Portal ▴ WCAG 2.1 Audit"],
+          ["Purdue UX team", <>Sri Chakravarthy ( everything shown in case study here ▴ Entity Visual Design, and AI Ops<br />
+            Alyssa Berger ▴ Accessibility <br />
+            Natalie Falzone ▴ Competitor Analysis<br />
+            Norah Miller ▴ Heuristics and Timestamps Visual<br />
+            Priscilla Tam ▴ Icons, and Hover States<br />
+            Ashmi Roy ▴ Health Status Graphs<br />
+            Ani Berry ▴ Drag and Select motion animation</>],];
+
+const DECK = [
+  { src: micTeam, alt: "The Purdue UX team presenting to Microsoft Azure" },
+  { content: <><h3 className="deck__title">Credits</h3><Ledger items={CREDITS} /></> },
+  { src: mic6, caption: "Azure Health Models: the enterprise surface SRE engineers monitor at scale, and the one where every change ran through a 4–12 week compliance review." },
+  { src: mic7, caption: "Azure Monitor baseline: the inherited surface showing error rates, resolution speed, log density, and real-time alerts. I didn't replace it. I made it easier to read." },
+  { src: mic74, caption: "Observed workflow: Joel clicks every box, holds signal counts and thresholds in memory, then prioritizes. The pattern across every SRE interviewed." },
+  { src: mic75, caption: "Pain point one: the signal panel opens without showing which entity is selected or what has been saved. Context dissolves as the engineer edits multiple boxes." },
+  { src: mic76, caption: "Pain point two: plain icons on every box. A healthy box and a failing box look identical. The system was passing information through text labels alone." },
+  { src: micEmail, caption: "Research outreach to Geoffrey Lentner, Purdue RCAC: five SRE sessions that grounded the pain-point taxonomy." },
+  { src: micCall, caption: "Remote interview with SRE engineers: the research input that identified where the compliance window and the alignment gap compounded." },
+  { src: mic77, caption: "Iteration: plain cards and double-click state (left) versus radial status indicators for root-cause entities (right). The right side introduces one visual token the whole surface can share." },
+  { src: micWcag, caption: "Accessibility pass. Contrast ratios against white, deuteranopia simulation, and the final proposal: status symbols plus number plus a darker orange (#B35900). I did this before compliance review, as a precondition." },
+  { src: mic78, caption: "Shipped solution: radial status rings (3/4, 4/4) on every entity card, with button order aligned across Add New, New Signal, Save. One visual language, legible from executive overview to engineer deep-dive." },
+];
+
 export default function Microsoft() {
   return (
     <CaseStudyGrid chapters={CHAPTERS}>
@@ -80,7 +109,6 @@ export default function Microsoft() {
         <ProjectHeader id="microsoft">
           Shipped visibility improvements and compliance-aligned patterns across the SRE Health Observability tool
         </ProjectHeader>
-        <img src={micTeam} alt="The Purdue UX team presenting to Microsoft Azure" style={{ width:"100%", display:"block", borderRadius:"var(--radius)", marginTop:"var(--padding-small)" }} />
       </header>
 
       {/* ROLE + BUSINESS IMPACT */}
@@ -101,22 +129,6 @@ export default function Microsoft() {
         </Prose>
       </section>
 
-      {/* LEDGER */}
-      <div style={{ marginBottom: "var(--padding-big)" }}>
-        <Ledger items={[
-          ["Industry partners", <>Callum Collin<br />Martin Simecek<br />Microsoft Azure</>],
-          ["Project leads", <>Prof. Nancy Rasche<br />Prof. Shobhan Shah<br />Purdue University</>],
-          ["Tools", "Figma ▴ Azure Portal ▴ WCAG 2.1 Audit"],
-          ["Purdue UX team", <>Sri Chakravarthy ( everything shown in case study here ▴ Entity Visual Design, and AI Ops<br />
-            Alyssa Berger ▴ Accessibility <br />
-            Natalie Falzone ▴ Competitor Analysis<br />
-            Norah Miller ▴ Heuristics and Timestamps Visual<br />
-            Priscilla Tam ▴ Icons, and Hover States<br />
-            Ashmi Roy ▴ Health Status Graphs<br />
-            Ani Berry ▴ Drag and Select motion animation</>],
-        ]} />
-      </div>
-
       {/* CONTEXT */}
       <Section id="context" title="Context">
         <Prose>
@@ -127,8 +139,6 @@ export default function Microsoft() {
           The product surfaced accurate telemetry across hundreds of distributed services. The problem was that each product-flow owner was improving their own slice without visibility into what other designers were changing nearby. Users saw inconsistency; the compliance cycle amplified it.
         </P>
         </Prose>
-          <Slide src={mic6} caption="Azure Health Models: the enterprise surface SRE engineers monitor at scale, and the one where every change ran through a 4–12 week compliance review." />
-          <Slide src={mic7} caption="Azure Monitor baseline: the inherited surface showing error rates, resolution speed, log density, and real-time alerts. I didn't replace it. I made it easier to read." />
       </Section>
 
       {/* PROBLEM */}
@@ -142,9 +152,6 @@ export default function Microsoft() {
           ["Parallel design drift", "multiple designers owned adjacent flows without a shared review point"],
           ["Compliance cycle friction", "4–12 week review windows meant uncoordinated changes compounded into inconsistency"],
         ]} />
-        <Slide src={mic74} caption="Observed workflow: Joel clicks every box, holds signal counts and thresholds in memory, then prioritizes. The pattern across every SRE interviewed." />
-        <Slide src={mic75} caption="Pain point one: the signal panel opens without showing which entity is selected or what has been saved. Context dissolves as the engineer edits multiple boxes." />
-        <Slide src={mic76} caption="Pain point two: plain icons on every box. A healthy box and a failing box look identical. The system was passing information through text labels alone." />
       </Section>
 
       {/* APPROACH */}
@@ -165,12 +172,6 @@ export default function Microsoft() {
           I didn't redesign the design system's primitives. I used them more consistently across neighbouring surfaces.
         </P>
         </Prose>
-        <ImagePair>
-          <Slide src={micEmail} caption="Research outreach to Geoffrey Lentner, Purdue RCAC: five SRE sessions that grounded the pain-point taxonomy." />
-          <Slide src={micCall}  caption="Remote interview with SRE engineers: the research input that identified where the compliance window and the alignment gap compounded." />
-        </ImagePair>
-        <Slide src={mic77} caption="Iteration: plain cards and double-click state (left) versus radial status indicators for root-cause entities (right). The right side introduces one visual token the whole surface can share." />
-        <Slide src={micWcag} caption="Accessibility pass. Contrast ratios against white, deuteranopia simulation, and the final proposal: status symbols plus number plus a darker orange (#B35900). I did this before compliance review, as a precondition." />
       </Section>
 
       {/* SOLUTION */}
@@ -182,7 +183,6 @@ export default function Microsoft() {
         </Prose>
         <ConfidenceFlow />
         <HealthOnEntity />
-        <Slide src={mic78} caption="Shipped solution: radial status rings (3/4, 4/4) on every entity card, with button order aligned across Add New, New Signal, Save. One visual language, legible from executive overview to engineer deep-dive." />
         <Bullets items={[
           [null, <><strong>Shipped once, consumed everywhere</strong>, one component vocabulary applied across four adjacent product flows, with recommendations grouped into a single compliance review cycle. The design system was inherited; the coordination move was mine.</>],
         ]} />
@@ -212,6 +212,10 @@ export default function Microsoft() {
           Inside a mature system, the design work is less about primitives and more about coordination: getting adjacent designers to ship as if they were one designer with four hands.
         </P>
         </Prose>
+      </Section>
+
+      <Section id="deck" title="Stakeholder deck">
+        <SlideDeck label="Azure stakeholder deck" slides={DECK} />
       </Section>
 
       <style>{`

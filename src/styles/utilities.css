@@ -2113,3 +2113,6 @@ body::before {
 .deck__text { gap: var(--space-m); }
 .deck__text .cs-stacks { row-gap: var(--space-m); }
 .deck__text .cs-prose p { break-inside: auto; }
+/* The project object on slide 1: small and centred, at its own size. */
+.deck__img--object { flex: 1 1 auto; width: 100%; max-width: none; object-fit: scale-down; object-position: center; padding: var(--space-l); box-sizing: border-box; }
+.deck__img--object { flex: 0 0 auto; align-self: center; width: auto; height: auto; max-width: min(50%, 320px); max-height: 60%; margin: auto; padding: 0; object-fit: contain; }

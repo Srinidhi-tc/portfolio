@@ -4,7 +4,7 @@
 
 import CodeSnippet from "../../components/work/CodeSnippet";
 import { ProjectHeader } from "../../components/work/ProjectSummary";
-import SlideDeck from "../../components/work/SlideDeck";
+import SlideDeck, { arrange } from "../../components/work/SlideDeck";
 import { projectObjects } from "../../data/projectObjects";
 import { projectSummaries } from "../../data/projectSummaries";
 import CaseStudyGrid, { Ledger, Prose, Stacks } from "../../components/layout/CaseStudyGrid";
@@ -97,7 +97,7 @@ const CREDITS = [
             ["Tools", "Figma, Base44 (shipped prototype), medical case-study review protocol, Nielsen's ten heuristics, expert validation sessions"],];
 
 const DECK = [
-  { src: projectObjects["psychosis-literacy"], alt: projectSummaries["psychosis-literacy"].headline, caption: projectSummaries["psychosis-literacy"].headline },
+  { object: true, src: projectObjects["psychosis-literacy"], alt: projectSummaries["psychosis-literacy"].headline, caption: projectSummaries["psychosis-literacy"].headline },
   { content: <><h3 className="deck__title">Credits</h3><Ledger items={CREDITS} /></> },
   { src: cap25, alt: "Percepta, the shipped educational experience. Cover artifact for clinical review at Purdue Psychological Sciences and CAPS." },
   { src: cap2, caption: "The ground problem, 48% of U.S. public schools cannot effectively provide mental health services (Institute of Educational Sciences, May 2024). The gap the capstone was scoped to address." },
@@ -233,7 +233,7 @@ export default function PsychosisLiteracy() {
 
 
       <Section id="deck" title="Stakeholder deck">
-        <SlideDeck label="Percepta stakeholder deck" slides={[...DECK.slice(0, 2), ...STORY, ...DECK.slice(2)]} />
+        <SlideDeck label="Percepta stakeholder deck" slides={arrange(DECK, STORY, [["context", [cap2]], ["problem", [cap9]], ["tradeoff", [cap22, cap31]], ["solution", [cap14, cap19, cap20, cap18, cap21, cap27]], ["impact", [cap23]]])} />
       </Section>
 
       <style>{`

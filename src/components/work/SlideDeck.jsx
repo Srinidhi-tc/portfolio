@@ -141,7 +141,7 @@ export default function SlideDeck({ label, slides }) {
         {slides.map((s, k) => (
           <figure key={k} id={s.id} className="deck__slide" aria-roledescription="slide" aria-label={`${k + 1} of ${n}`}>
             {s.src
-              ? <img className="deck__img" src={s.src} alt={s.alt || (typeof s.caption === "string" ? s.caption : "")} loading="lazy" />
+              ? <img className={"deck__img" + (s.object ? " deck__img--object" : "")} src={s.src} alt={s.alt || (typeof s.caption === "string" ? s.caption : "")} loading="lazy" />
               : <div className="deck__body">{s.content}</div>}
             {s.caption && <figcaption className="deck__caption">{s.caption}</figcaption>}
           </figure>
@@ -153,4 +153,29 @@ export default function SlideDeck({ label, slides }) {
       <p className="deck__count" aria-live="polite">{i + 1} / {n}</p>
     </div>
   );
+}
+
+// Order a case study's deck: the first two slides (cover, credits), any
+// images not tied to a chapter, the Context images, then each chapter's
+// text slides followed by that chapter's own images.
+// groups: [[chapterId, [imageSrc, ...]], ...]
+export function arrange(deck, story, groups) {
+  const head = deck.slice(0, 2);
+  const imgs = deck.slice(2);
+  const bySrc = new Map(imgs.map((s) => [s.src, s]));
+  const used = new Set();
+  const take = (id) => (groups.find(([g]) => g === id)?.[1] || [])
+    .map((src) => bySrc.get(src)).filter((s) => s && !used.has(s) && used.add(s));
+  const mapped = new Set(groups.flatMap(([, srcs]) => srcs));
+  const loose = imgs.filter((s) => !mapped.has(s.src));
+  loose.forEach((s) => used.add(s));
+  const out = [...head, ...loose, ...take("context")];
+  let chapter = null;
+  story.forEach((s, k) => {
+    if (s.id) chapter = s.id;
+    out.push(s);
+    const next = story[k + 1];
+    if (!next || next.id) out.push(...take(chapter));
+  });
+  return [...out, ...imgs.filter((s) => !used.has(s))];
 }

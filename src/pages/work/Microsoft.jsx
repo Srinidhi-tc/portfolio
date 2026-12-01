@@ -13,7 +13,7 @@
 import { ConfidenceFlow, HealthOnEntity } from "../../components/work/AzureDiagrams";
 import { ProjectHeader } from "../../components/work/ProjectSummary";
 import CaseStudyGrid, { Ledger, Prose, Stacks } from "../../components/layout/CaseStudyGrid";
-import SlideDeck from "../../components/work/SlideDeck";
+import SlideDeck, { arrange } from "../../components/work/SlideDeck";
 import mic6      from "../../assets/mic6.jpg";
 import mic7      from "../../assets/mic7.jpg";
 import mic74     from "../../assets/mic74.jpg";
@@ -234,7 +234,7 @@ export default function Microsoft() {
 
 
       <Section id="deck" title="Stakeholder deck">
-        <SlideDeck label="Azure stakeholder deck" slides={[...DECK.slice(0, 2), ...STORY, ...DECK.slice(2)]} />
+        <SlideDeck label="Azure stakeholder deck" slides={arrange(DECK, STORY, [["context", [mic6, mic7]], ["problem", [mic74, mic75, mic76]], ["approach", [micEmail, micCall, mic77, micWcag]], ["solution", [mic78]]])} />
       </Section>
 
       <style>{`

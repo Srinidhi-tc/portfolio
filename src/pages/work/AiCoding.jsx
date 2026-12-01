@@ -1,7 +1,7 @@
 import React from "react";
 import Sgx3Toggle from "../../components/work/Sgx3Toggle";
 import { ProjectHeader } from "../../components/work/ProjectSummary";
-import SlideDeck from "../../components/work/SlideDeck";
+import SlideDeck, { arrange } from "../../components/work/SlideDeck";
 import { projectObjects } from "../../data/projectObjects";
 import { projectSummaries } from "../../data/projectSummaries";
 import CaseStudyGrid, { Ledger, Prose, Stacks } from "../../components/layout/CaseStudyGrid";
@@ -72,7 +72,7 @@ const CREDITS = [
 ];
 
 const DECK = [
-  { src: projectObjects["ai-coding"], alt: projectSummaries["ai-coding"].headline, caption: projectSummaries["ai-coding"].headline },
+  { object: true, src: projectObjects["ai-coding"], alt: projectSummaries["ai-coding"].headline, caption: projectSummaries["ai-coding"].headline },
   { content: <><h3 className="deck__title">Credits</h3><Ledger items={CREDITS} /></> },
   { src: tacc8, alt: "TACC client deck slide 8", caption: "Current onboarding, a cold start into the tutor without context, prompts, or expectations. The model's institutional voice was undefined." },
   { src: tacc11, alt: "TACC client deck slide 11", caption: "Current conversation experience, turn-by-turn exchange with no structure, no scaffold, and no visible refusal path. The model's authority was implicit, which is where institutional risk lives." },
@@ -229,7 +229,7 @@ export default function TACC() {
 
 
         <Section id="deck" title="Client deck">
-          <SlideDeck label="TACC client deck" slides={[...DECK.slice(0, 2), ...STORY, ...DECK.slice(2)]} />
+          <SlideDeck label="TACC client deck" slides={arrange(DECK, STORY, [["problem", [tacc8, tacc11, tacc14, tacc16, tacc18]], ["tradeoff", [tacc3, tacc6]], ["solution", [tacc9, tacc10, tacc12, tacc13, tacc15, tacc17, tacc19]]])} />
         </Section>
 
       </main>

@@ -9,7 +9,7 @@
 import { ProjectHeader } from "../../components/work/ProjectSummary";
 import Kicker from "../../components/ui/Kicker";
 import CaseStudyGrid, { Ledger, Prose, Stacks } from "../../components/layout/CaseStudyGrid";
-import SlideDeck from "../../components/work/SlideDeck";
+import SlideDeck, { arrange } from "../../components/work/SlideDeck";
 import { workSectionProjects } from "../../data/workSectionProjects";
 
 const heroImage = workSectionProjects.find((p) => p.id === "defenseark")?.image;
@@ -76,7 +76,7 @@ const CREDITS = [
           ["Tools",       "Figma ▴ Figma Variables ▴ React/CSS Handoff"],];
 
 const DECK = [
-  ...(heroImage ? [{ src: heroImage, alt: "DefenseARK product work" }] : []),
+  ...(heroImage ? [{ object: true, src: heroImage, alt: "DefenseARK product work" }] : []),
   { content: <><h3 className="deck__title">Credits</h3><Ledger items={CREDITS} /></> },
 ];
 
@@ -214,7 +214,7 @@ export default function DefenseArk() {
       </Section>
 
       <Section id="deck" title="Stakeholder deck">
-        <SlideDeck label="DefenseARK stakeholder deck" slides={[...DECK.slice(0, 2), ...STORY, ...DECK.slice(2)]} />
+        <SlideDeck label="DefenseARK stakeholder deck" slides={arrange(DECK, STORY, [])} />
       </Section>
 
       <style>{`

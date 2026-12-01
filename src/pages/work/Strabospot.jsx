@@ -3,7 +3,7 @@ import PrimaryLink from "../../components/ui/PrimaryLink";
 import Sgx3Toggle from "../../components/work/Sgx3Toggle";
 import { ProjectHeader } from "../../components/work/ProjectSummary";
 import CaseStudyGrid, { Ledger, Prose, Stacks } from "../../components/layout/CaseStudyGrid";
-import SlideDeck from "../../components/work/SlideDeck";
+import SlideDeck, { arrange } from "../../components/work/SlideDeck";
 
 import str5 from "../../assets/str5.jpg";
 import str6 from "../../assets/str6.jpg";
@@ -148,7 +148,7 @@ function EvidenceLinks() {
 }
 
 const DECK = [
-  { src: straboCover, alt: "StraboSpot laptop mockup" },
+  { object: true, src: straboCover, alt: "StraboSpot laptop mockup" },
   { content: <><h3 className="deck__title">Credits</h3><Ledger items={CREDITS} /></> },
     { src: str5, alt: "StraboSpot client deck slide 5", caption: "Audit method: I scoped the heuristic review to find the single lever that would move adoption." },
     { src: str6, alt: "StraboSpot client deck slide 6", caption: "Map view audit, visual clutter and technical naming on a surface geologists actually use for visual orientation. The misalignment the project turned on." },
@@ -256,7 +256,7 @@ export default function StraboSpot() {
 
 
         <Section id="deck" title="Client deck">
-          <SlideDeck label="StraboSpot client deck" slides={[...DECK.slice(0, 2), ...STORY, ...DECK.slice(2)]} />
+          <SlideDeck label="StraboSpot client deck" slides={arrange(DECK, STORY, [["problem", [str5, str6, str7, str8]], ["tradeoff", [str11]], ["solution", [str13, str14, str15, str16, str17, str18, str19, str20]]])} />
         </Section>
       </main>
 

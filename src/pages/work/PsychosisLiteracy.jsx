@@ -5,6 +5,8 @@
 import CodeSnippet from "../../components/work/CodeSnippet";
 import { ProjectHeader } from "../../components/work/ProjectSummary";
 import SlideDeck from "../../components/work/SlideDeck";
+import { projectObjects } from "../../data/projectObjects";
+import { projectSummaries } from "../../data/projectSummaries";
 import CaseStudyGrid, { Ledger, Prose, Stacks } from "../../components/layout/CaseStudyGrid";
 import cap2  from "../../assets/cap2.jpg";
 import cap9  from "../../assets/cap9.jpg";
@@ -95,8 +97,9 @@ const CREDITS = [
             ["Tools", "Figma, Base44 (shipped prototype), medical case-study review protocol, Nielsen's ten heuristics, expert validation sessions"],];
 
 const DECK = [
-  { src: cap25, alt: "Percepta, the shipped educational experience. Cover artifact for clinical review at Purdue Psychological Sciences and CAPS." },
+  { src: projectObjects["psychosis-literacy"], alt: projectSummaries["psychosis-literacy"].headline, caption: projectSummaries["psychosis-literacy"].headline },
   { content: <><h3 className="deck__title">Credits</h3><Ledger items={CREDITS} /></> },
+  { src: cap25, alt: "Percepta, the shipped educational experience. Cover artifact for clinical review at Purdue Psychological Sciences and CAPS." },
   { src: cap2, caption: "The ground problem, 48% of U.S. public schools cannot effectively provide mental health services (Institute of Educational Sciences, May 2024). The gap the capstone was scoped to address." },
   { src: cap9, caption: "Customer journey map, Mr. KP's day from waking through night. Emotional hallucinations peak at work; night is most frightening. This is ethnographic input." },
   { src: cap22, caption: "Hallucination image architecture, ten visual categories validated against medical case studies: neutral, shadows, hands, fireworks, smoke, shaky/blurred, animals, slight distortions, colours, random patterns. The taxonomy underneath the product." },

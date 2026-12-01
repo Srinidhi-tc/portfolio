@@ -2,6 +2,8 @@ import React from "react";
 import Sgx3Toggle from "../../components/work/Sgx3Toggle";
 import { ProjectHeader } from "../../components/work/ProjectSummary";
 import SlideDeck from "../../components/work/SlideDeck";
+import { projectObjects } from "../../data/projectObjects";
+import { projectSummaries } from "../../data/projectSummaries";
 import CaseStudyGrid, { Ledger, Prose, Stacks } from "../../components/layout/CaseStudyGrid";
 
 import tacc3 from "../../assets/tacc3.jpg";
@@ -70,6 +72,7 @@ const CREDITS = [
 ];
 
 const DECK = [
+  { src: projectObjects["ai-coding"], alt: projectSummaries["ai-coding"].headline, caption: projectSummaries["ai-coding"].headline },
   { content: <><h3 className="deck__title">Credits</h3><Ledger items={CREDITS} /></> },
   { src: tacc8, alt: "TACC client deck slide 8", caption: "Current onboarding, a cold start into the tutor without context, prompts, or expectations. The model's institutional voice was undefined." },
   { src: tacc11, alt: "TACC client deck slide 11", caption: "Current conversation experience, turn-by-turn exchange with no structure, no scaffold, and no visible refusal path. The model's authority was implicit, which is where institutional risk lives." },

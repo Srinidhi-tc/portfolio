@@ -2085,3 +2085,16 @@ body::before {
 @media (prefers-reduced-motion: reduce) { .deck__arrow { transition: none; } }
 .deck__track { transition: height 300ms ease; }
 @media (prefers-reduced-motion: reduce) { .deck__track { transition: none; } }
+
+/* Slide deck, pass 3: one fixed height from the viewport, the same for
+   every slide; short slides keep the rest as negative space, long ones
+   scroll inside. Nothing shifts as the slides change. */
+.deck__track { height: min(78svh, 760px) !important; transition: none; align-items: stretch; }
+.deck__slide { overflow-y: auto; scrollbar-width: thin; }
+@media (max-width: 720px) { .deck__track { height: 72svh !important; } }
+/* Images fill the deck's width, but never push the caption out of the
+   fixed height: a tall image fits by height instead. */
+.deck__slide { display: flex; flex-direction: column; overflow: hidden; }
+.deck__img { flex: 1 1 auto; min-height: 0; width: 100%; object-fit: contain; object-position: center top; }
+.deck__slide:has(.deck__body) { overflow-y: auto; }
+.deck__caption { flex: 0 0 auto; }

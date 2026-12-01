@@ -33,19 +33,6 @@ export default function SlideDeck({ label, slides }) {
     return () => ro.disconnect();
   }, []);
 
-  // The deck is as tall as the slide on screen, not the tallest slide.
-  useEffect(() => {
-    const el = track.current;
-    const fit = () => {
-      const s = el.children[i];
-      if (s) el.style.height = `${s.scrollHeight}px`;
-    };
-    fit();
-    const ro = new ResizeObserver(fit);
-    if (el.children[i]) ro.observe(el.children[i]);
-    return () => ro.disconnect();
-  }, [i]);
-
   const moving = (d) => {
     setDir(d);
     clearTimeout(idle.current);

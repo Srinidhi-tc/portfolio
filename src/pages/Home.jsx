@@ -25,6 +25,9 @@ import PrimaryLink from "../components/ui/PrimaryLink";
 import { GalleryList } from "./Home.dormant";
 import PrimaryNav from "../components/layout/PrimaryNav";
 import InstaxStack from "../components/ui/InstaxStack";
+import logoPurdue from "../assets/logos/purdue.svg";
+import logoMicrosoft from "../assets/logos/ms.svg";
+import logoTacc from "../assets/logos/tacc.svg";
 
 
 // GitHub, LinkedIn and Email are square line icons (IconLinks).
@@ -36,9 +39,14 @@ const CONTACT = [
 
 // Paragraph 2: facts, the label in bold.
 const FACTS = [
-  { label: "Recently", text: "MS-UX, Purdue University." },
-  { label: "Shipped Across:", text: "Microsoft Azure, SGX3 (TACC), StraboSpot GIS, TAPD-into-STEM." },
-  { label: "Previously", text: "founding designer at Metasquare Inc." },
+  { label: "Recently", text: "MS-UX,", logos: [{ src: logoPurdue, alt: "Purdue University" }] },
+  { label: "Shipped Across:", logos: [
+    { src: logoMicrosoft, alt: "Microsoft Azure" },
+    { src: logoTacc, alt: "SGX3 (TACC)" },
+    { name: "StraboSpot" },
+    { name: "TAPD-into-STEM" },
+  ] },
+  { label: "Previously", text: "founding designer at", logos: [{ name: "Metasquare Inc." }] },
   { label: "Believes", text: "in data-literacy." },
   { label: "Loves", text: "cheese, hikes and long drives." },
 ];
@@ -145,19 +153,28 @@ export default function Home() {
         {view === "intro" && (
         <section className="home-v2__fold" aria-label="About">
 
+          <div className="home-v2__wide home-v2__instax">
+            <InstaxStack />
+          </div>
+
           <div className="home-bio stack home-v2__wide">
             <p className="home-bio__lead">
               I’m a Product Designer grounded in psychology, statistics, and code, working on human-in-the-loop interfaces for AI and data-dense tools. I make uncertainty legible and ownable.
             </p>
             <ul className="home-facts">
-              {FACTS.map(({ label, text }) => (
-                <li key={label}><strong>{label}</strong> {text}</li>
+              {FACTS.map(({ label, text, logos }) => (
+                <li key={label}>
+                  <strong>{label}</strong> {text}
+                  {logos && (
+                    <span className="home-logos">
+                      {logos.map((l) => l.src
+                        ? <img key={l.alt} className="home-logo" src={l.src} alt={l.alt} title={l.alt} />
+                        : <span key={l.name} className="home-logo home-logo--text">{l.name}</span>)}
+                    </span>
+                  )}
+                </li>
               ))}
             </ul>
-          </div>
-
-          <div className="home-v2__wide home-v2__instax">
-            <InstaxStack />
           </div>
 
         </section>

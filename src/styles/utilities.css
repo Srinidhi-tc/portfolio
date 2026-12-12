@@ -2116,3 +2116,22 @@ body::before {
 /* The project object on slide 1: small and centred, at its own size. */
 .deck__img--object { flex: 1 1 auto; width: 100%; max-width: none; object-fit: scale-down; object-position: center; padding: var(--space-l); box-sizing: border-box; }
 .deck__img--object { flex: 0 0 auto; align-self: center; width: auto; height: auto; max-width: min(50%, 320px); max-height: 60%; margin: auto; padding: 0; object-fit: contain; }
+
+/* Intro, pass 5: the card stack opens the page, centred and large; the
+   lead and facts follow on scroll. Past roles show as grey logos. */
+.home-v2__fold { min-height: 0; grid-template-rows: auto; }
+.home-v2 .home-v2__instax {
+  order: -1; justify-content: center; align-items: center;
+  min-height: calc(100svh - var(--header-space) - calc(var(--space-m) * 5));
+  padding: 0;
+}
+.home-v2__instax .instax { zoom: 1.25; }
+@media (min-height: 760px) { .home-v2__instax .instax { zoom: 1.4; } }
+@media (min-height: 900px) { .home-v2__instax .instax { zoom: 1.6; } }
+@media (max-width: 720px) { .home-v2__instax .instax { zoom: 1.2; } }
+.home-v2 .home-bio { padding-top: var(--space-l); }
+.home-facts li { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--space-s); min-height: var(--space-l); }
+.home-logos { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-s) var(--space-m); }
+.home-logo { height: 20px; width: auto; display: block; filter: brightness(0); opacity: 0.45; }
+:root[data-theme="dark"] .home-logo { filter: brightness(0) invert(1); opacity: 0.5; }
+.home-logo--text, :root[data-theme="dark"] .home-logo--text { height: auto; filter: none; font-weight: var(--weight-bold); color: var(--text-primary); opacity: 0.5; }

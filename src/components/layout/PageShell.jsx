@@ -79,7 +79,7 @@ function measureBaseline(size) {
 // object-fit), so text after an image stays on the baseline grid.
 function snapImages(root) {
   const line = 24;
-  root.querySelectorAll("img:not(.home-item__object)").forEach((img) => {
+  root.querySelectorAll("img:not(.home-item__object):not(.home-logo)").forEach((img) => {
     if (!img.naturalWidth || !img.clientWidth) return;
     const h = (img.clientWidth * img.naturalHeight) / img.naturalWidth;
     img.style.height = `${Math.max(line, Math.round(h / line) * line)}px`;

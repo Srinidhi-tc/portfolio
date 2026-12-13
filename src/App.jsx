@@ -5,6 +5,7 @@ import About from "./pages/About";
 import NotFound from "./pages/NotFound";
 import Microsoft from "./pages/work/Microsoft";
 import AiCoding from "./pages/work/AiCoding";
+import Space150CaseStudy from "./pages/work/Space150CaseStudy";
 import Strabospot from "./pages/work/Strabospot";
 import PsychosisLiteracy from "./pages/work/PsychosisLiteracy";
 import BeeFeeder from "./pages/work/Beefeeder";
@@ -21,6 +22,7 @@ export default function App() {
         <Route path="/gallery" element={<Home />} />
         <Route path="/work/microsoft" element={<Microsoft />} />
         <Route path="/work/ai-coding" element={<AiCoding />} />
+        <Route path="/work/space-150" element={<Space150CaseStudy />} />
         <Route path="/work/strabospot" element={<Strabospot />} />
         <Route path="/work/psychosis-literacy" element={<PsychosisLiteracy />} />
         <Route path="/work/bee-feeder" element={<BeeFeeder />} />

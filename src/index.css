@@ -1,6 +1,7 @@
 @import "./styles/tokens.css";
 @import "./styles/utilities.css";
-@import "tailwindcss";
+@import "tailwindcss" source(none);
+@source "./pages/work/Space150CaseStudy.tsx";
 
 * {
   box-sizing: border-box;

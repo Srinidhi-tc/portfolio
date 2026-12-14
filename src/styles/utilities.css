@@ -2135,3 +2135,44 @@ body::before {
 .home-logo { height: 20px; width: auto; display: block; filter: brightness(0); opacity: 0.45; }
 :root[data-theme="dark"] .home-logo { filter: brightness(0) invert(1); opacity: 0.5; }
 .home-logo--text, :root[data-theme="dark"] .home-logo--text { height: auto; filter: none; font-weight: var(--weight-bold); color: var(--text-primary); opacity: 0.5; }
+
+/* AI Coding (merged with Space 150): column 1 sticky project text,
+   columns 2 to 4 the image flow; the earlier story follows as an appendix. */
+.site-shell:has(.ai150) .shell-head__mark { visibility: hidden; }
+.ai150 { padding-top: 0; }
+.ai150__rail {
+  position: sticky; top: var(--padding-big);
+  max-height: calc(100svh - var(--padding-big) * 2); overflow-y: auto; scrollbar-width: none;
+  display: flex; flex-direction: column; gap: var(--padding-big);
+}
+.ai150__rail::-webkit-scrollbar { display: none; }
+.ai150__sri { display: flex; justify-content: flex-start; }
+.ai150__rail .project-header { display: flex; flex-direction: column; gap: var(--padding-small); }
+.ai150__about { display: flex; flex-direction: column; gap: var(--padding-small); }
+.ai150__about p { margin: 0; font-size: var(--type-base); line-height: var(--space-m); color: var(--text-secondary); }
+.ai150__pillars { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--padding-small); }
+.ai150__pillars li { display: grid; grid-template-columns: var(--space-m) minmax(0, 1fr); column-gap: var(--space-s); }
+.ai150__pillars strong { display: block; font-weight: var(--weight-bold); color: var(--text-primary); line-height: var(--space-m); }
+.ai150__pillars span:not(.ai150__num) { display: block; color: var(--text-secondary); line-height: var(--space-m); }
+.ai150__num { font-size: var(--type-caption); color: var(--text-secondary); line-height: var(--space-m); }
+.ai150__jump { display: flex; flex-direction: column; }
+.ai150__jump a { color: var(--text-primary); text-decoration: none; line-height: var(--space-m); }
+.ai150__jump a:hover { color: var(--link-blue); }
+.ai150__flow { grid-column: 2 / span 3; }
+.ai150-appendix { margin-top: calc(var(--padding-big) * 2); border-top: 1px solid var(--border); font-size: var(--type-caption); }
+.ai150-appendix__head { padding-bottom: 0; }
+.ai150-appendix__title { margin: 0; font-size: var(--type-base); font-weight: var(--weight-bold); color: var(--text-secondary); line-height: var(--space-m); }
+.ai150-appendix .cs-main { opacity: 0.85; }
+@media (max-width: 720px) {
+  .site-shell:has(.ai150) .shell-head__mark { visibility: visible; }
+  .ai150__sri { display: none; }
+  .ai150__rail { position: static; max-height: none; overflow: visible; }
+  .ai150__flow { grid-column: 1; }
+}
+/* Card 06 has no frame of its own; it keeps the paper it was designed on so
+   its dark text stays readable on the dark page. */
+.ai150__flow #ia { background: #FAF8F5; }
+/* Same as the old page: the appendix deck must not widen the page on phones. */
+@media (max-width: 640px) { body:has(.ai150) { overflow-x: hidden; } }
+/* Card 06's diagram needs about 580px; on phones it scrolls inside its own box. */
+@media (max-width: 720px) { .ai150__flow #ia { overflow-x: auto; } }

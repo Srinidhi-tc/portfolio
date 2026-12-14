@@ -5,6 +5,8 @@ import SlideDeck, { arrange } from "../../components/work/SlideDeck";
 import { projectObjects } from "../../data/projectObjects";
 import { projectSummaries } from "../../data/projectSummaries";
 import CaseStudyGrid, { Ledger, Prose, Stacks } from "../../components/layout/CaseStudyGrid";
+import { SriMark } from "../../components/layout/PageShell";
+import { Space150Flow, SECTIONS, PILLARS } from "./Space150CaseStudy";
 
 import tacc3 from "../../assets/tacc3.jpg";
 import tacc6 from "../../assets/tacc6.jpg";
@@ -205,43 +207,85 @@ const STORY = [
   </div> },
 ];
 
+// Column 1 of the merged page: the project text, sticky beside the image flow.
+function Rail() {
+  const jump = (id) => (e) => {
+    e.preventDefault();
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+  return (
+    <aside className="stacks-col stacks-col--1 ai150__rail">
+      <div className="ai150__sri"><SriMark /></div>
+      <ProjectHeader id="ai-coding">
+        Shipped conversation design patterns, trust-and-safety architecture, and progress-tracking inside a chat-based AI tutor for the Texas Advanced Computing Center
+      </ProjectHeader>
+      <div className="ai150__about">
+        <p>
+          The original Space 150 course bot opened on an intimidating blank dialogue box, answered “I don’t know” with walls of text, and graded student math and code inaccurately. Even with the textbook, labs and exams wired into its API, students drifted back to generic ChatGPT.
+        </p>
+        <p>
+          The redesign replaces stateless Q&amp;A with a calm, scaffolded learning system grounded strictly in the Space 150 curriculum, with progressive Easy to Hard mastery tracking.
+        </p>
+      </div>
+      <ol className="ai150__pillars">
+        {PILLARS.map((p, i) => (
+          <li key={p.t}>
+            <span className="ai150__num">0{i + 1}</span>
+            <div><strong>{p.t}</strong><span>{p.d}</span></div>
+          </li>
+        ))}
+      </ol>
+      <nav className="ai150__jump" aria-label="Sections">
+        {SECTIONS.map((x) => (
+          <a key={x.id} href={`#${x.id}`} onClick={jump(x.id)}>
+            <span className="ai150__num">{x.n}</span> {x.t}
+          </a>
+        ))}
+        <a href="#where-it-started" onClick={jump("where-it-started")}>
+          <span className="ai150__num">06</span> Where It Started
+        </a>
+      </nav>
+    </aside>
+  );
+}
+
 export default function TACC() {
   return (
-    <CaseStudyGrid chapters={CHAPTERS}>
+    <>
       <Sgx3Toggle active="ai-coding" />
-      <Hero />
-      
-      <main style={{ display: "flex", flexDirection: "column", gap: "var(--padding-big)" }}>
+      <div className="stacks-grid ai150">
+        <Rail />
+        <div className="ai150__flow">
+          <Space150Flow />
+        </div>
+      </div>
 
-        <Section id="context" title="Context">
-          <Prose>
-          <P>
-            I treated conversational AI at an institution as a relationship design problem. TACC's tutor needed to teach students who ranged from "has never written a line of code" to "writing scientific compute pipelines at the national supercomputing center", under institutional constraints most consumer AI products do not face. Legal, compliance, pedagogical ethics, and institutional reputation all converged on a single surface: the chat window.
-          </P>
-          <P>
-            The engineering team had built a working model layer. I didn't focus on what the model could do. I focused on how it should behave on behalf of the institution.
-          </P>
-          </Prose>
-        </Section>
-
-
-
-
-
-        <Section id="deck" title="Client deck">
-          <SlideDeck label="TACC client deck" slides={arrange(DECK, STORY, [["problem", [tacc8, tacc11, tacc14, tacc16, tacc18]], ["tradeoff", [tacc3, tacc6]], ["solution", [tacc9, tacc10, tacc12, tacc13, tacc15, tacc17, tacc19]]])} />
-        </Section>
-
-      </main>
-
-      <style>{`
-        @media (max-width: 760px) {
-          .tacc-role-grid { grid-template-columns: 1fr !important; }
-        }
-        @media (max-width: 640px) {
-          body { overflow-x: hidden; }
-        }
-      `}</style>
-    </CaseStudyGrid>
+      {/* The earlier story, kept as an appendix: first drafts and the
+          stakeholder deck, after card 28. */}
+      <section id="where-it-started" className="ai150-appendix" aria-labelledby="where-it-started-title">
+        <div className="stacks-grid ai150-appendix__head">
+          <h2 id="where-it-started-title" className="stacks-col stacks-col--x ai150-appendix__title">
+            Where It Started: Early Iterations and Stakeholder Touchpoints
+          </h2>
+        </div>
+        <CaseStudyGrid chapters={CHAPTERS}>
+          <main style={{ display: "flex", flexDirection: "column", gap: "var(--padding-big)" }}>
+            <Section id="context" title="Context">
+              <Prose>
+                <P>
+                  I treated conversational AI at an institution as a relationship design problem. TACC's tutor needed to teach students who ranged from "has never written a line of code" to "writing scientific compute pipelines at the national supercomputing center", under institutional constraints most consumer AI products do not face. Legal, compliance, pedagogical ethics, and institutional reputation all converged on a single surface: the chat window.
+                </P>
+                <P>
+                  The engineering team had built a working model layer. I didn't focus on what the model could do. I focused on how it should behave on behalf of the institution.
+                </P>
+              </Prose>
+            </Section>
+            <Section id="deck" title="Client deck">
+              <SlideDeck label="TACC client deck" slides={arrange(DECK, STORY, [["problem", [tacc8, tacc11, tacc14, tacc16, tacc18]], ["tradeoff", [tacc3, tacc6]], ["solution", [tacc9, tacc10, tacc12, tacc13, tacc15, tacc17, tacc19]]])} />
+            </Section>
+          </main>
+        </CaseStudyGrid>
+      </section>
+    </>
   );
 }

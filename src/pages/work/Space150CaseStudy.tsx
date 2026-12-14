@@ -1,7 +1,7 @@
 /**
  * Space150CaseStudy.tsx — "Designing Trust into an AI Tutor" (ASEN / Space 150)
  * Batch 1 (rev 2): sharp frames, no captions, cropped-interface staging, mixed widths.
- * Route: /work/space-150
+ * Rendered inside /work/ai-coding (src/pages/work/AiCoding.jsx) as the column 2–4 image flow.
  *
  * Every frame renders a fixed design canvas (full: 1440×900, half: 720×720) scaled to the
  * frame width, so each interface is cropped at exactly the same place at any screen size.
@@ -9,9 +9,12 @@
 import React, { useLayoutEffect, useRef, useState } from "react";
 import deskPhoto from "../../assets/space150-imac-desk.png";
 
-/* Frame backgrounds: src/assets/taccp1…taccp8 (jpg/png/webp) are picked up automatically; taccpN sits behind frame N. */
-const BG_FILES = import.meta.glob("../../assets/taccp*.{jpg,jpeg,png,webp}", { eager: true, import: "default" }) as Record<string, string>;
-const bgFor = (n: number) => Object.entries(BG_FILES).find(([k]) => new RegExp(`/taccp${n}\\.`, "i").test(k))?.[1];
+/* Frame backgrounds: src/assets/taccpicA…taccpicV, in page order (frame 1 = A, frame 2 = B …).
+   Shared files: "taccpicI,S" serves I and S, "taccpicN,O" serves N and O; P is saved as "taccpiccP". */
+const PIC_FILES = import.meta.glob("../../assets/taccpic*.{avif,jpg,jpeg,png,webp}", { eager: true, import: "default" }) as Record<string, string>;
+const picFor = (letter: string) =>
+  Object.entries(PIC_FILES).find(([k]) => new RegExp(`/taccpicc?([A-Z],)*${letter}(,[A-Z])*\\.`).test(k))?.[1];
+const pic = (frame: number) => (frame >= 1 && frame <= 22 ? picFor(String.fromCharCode(64 + frame)) : undefined);
 
 /* ───────────────────────── tokens ───────────────────────── */
 
@@ -115,7 +118,15 @@ function Frame({
     >
       <div className="absolute left-0 top-0" style={{ width: w, height: h, transform: `scale(${scale})`, transformOrigin: "0 0" }}>
         {image ? (
-          <img src={image} alt="" className="absolute inset-0 h-full w-full object-cover" />
+          <>
+            <img src={image} alt="" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+            {/* tone toward the sand / gold / teal palette without dulling the photo */}
+            <div className="pointer-events-none absolute inset-0" style={{ background: "linear-gradient(160deg, #F2EFE9 0%, #E4DDD0 55%, #CFB87C 100%)", mixBlendMode: "soft-light", opacity: 0.55 }} />
+            {/* even the brightness and drop contrast a touch so the interface leads */}
+            <div className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(120% 110% at 50% 45%, rgba(242,239,233,0.10) 0%, rgba(242,239,233,0.16) 100%)" }} />
+            {/* 2% grain dithers the gradients so they never band */}
+            <div className="pointer-events-none absolute inset-0" style={{ backgroundImage: GRAIN, opacity: 0.02 }} />
+          </>
         ) : (
           <>
             <div className="pointer-events-none absolute inset-0" style={{ backgroundImage: GRAIN, opacity: b.dark ? 0.05 : 0.03 }} />
@@ -1610,7 +1621,7 @@ function Card16() {
           </div>
         </div>
         <div className="flex gap-2 pl-10">
-          {["Δv₁ ≈ 2.47 km/s", "Why subtract, not add?", "Show it on the orbit diagram"].map((c, i) => (
+          {["Δv₁ ≈ 2.46 km/s", "Why subtract, not add?", "Show it on the orbit diagram"].map((c, i) => (
             <span key={c} className="px-3.5 py-2 text-[12.5px] font-medium" style={{ background: i ? "#F2EDE2" : C.obsidian, color: i ? "#27272A" : C.paper, border: `1px solid ${i ? "#DFD8C8" : C.obsidian}`, borderRadius: 4 }}>
               {c}
             </span>
@@ -2480,7 +2491,7 @@ function Placeholder({ n, kind }: { n: number; kind: Backdrop }) {
 
 /* ───────────────────────── page ───────────────────────── */
 
-const SECTIONS = [
+export const SECTIONS = [
   { id: "s01", n: "01", t: "Core Learning & RAG" },
   { id: "s02", n: "02", t: "Mastery & Telemetry" },
   { id: "s03", n: "03", t: "Brand & Color System" },
@@ -2488,171 +2499,109 @@ const SECTIONS = [
   { id: "s05", n: "05", t: "Onboarding Website" },
 ];
 
-const PILLARS = [
+export const PILLARS = [
   { t: "Pedagogical State & Scaffolding", d: "Replacing walls of text and dead-end “I don’t know” replies with chunked response blocks, starter prompt helpers, and non-destructive single-turn undo." },
   { t: "Curriculum-Grounded Verification", d: "Anchoring every response via textbook/syllabus RAG, multimodal diagram/LaTeX parsing, and end-of-session scoring rubrics." },
   { t: "Perceptual Color & Dual-Theme Craft", d: "Harmonizing CU Boulder Gold (#CFB87C) and Obsidian with warm coastal sand and OKLCH-normalized semantic tokens." },
 ];
 
-export default function Space150CaseStudy() {
-  const jump = (id: string) => (e: React.MouseEvent) => {
-    e.preventDefault();
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
-
+/* The image flow alone: every card, in order. The page around it (sticky text
+   column, dark background) lives in AiCoding.jsx and uses the site's tokens.
+   Inter / JetBrains Mono are kept for the card interfaces only. */
+export function Space150Flow() {
   return (
-    <div className="min-h-screen" style={{ background: C.paper, color: C.obsidian, fontFamily: SANS }}>
+    <div style={{ color: C.obsidian, fontFamily: SANS }}>
       <style>{`@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 @keyframes s150blink{0%,49%{opacity:1}50%,100%{opacity:0}}`}</style>
-
-      <div className="mx-auto grid max-w-[1480px] grid-cols-1 gap-10 px-6 py-12 md:px-12 lg:grid-cols-4 lg:gap-12">
-        {/* ── Column 1 ── */}
-        <aside className="space-y-8 self-start lg:sticky lg:top-10 lg:col-span-1">
-          <div className="text-[11px] tracking-widest" style={{ fontFamily: MONO, color: C.label }}>
-            CU BOULDER · ASEN 150 · AI PRODUCT DESIGN
-          </div>
-          <div className="space-y-3">
-            <h1 className="m-0 text-[28px] font-semibold leading-[1.15] tracking-[-0.02em]" style={{ color: C.obsidian }}>
-              Redesigning an AI tutor students actually choose over ChatGPT.
-            </h1>
-            <div className="flex items-center gap-3 text-[12px]" style={{ color: C.label }}>
-              <span>TACC · 2025</span>
-              <span style={{ color: C.dash }}>·</span>
-              <a href="#" className="font-medium underline decoration-[#CFB87C] underline-offset-4" style={{ color: C.ink }}>
-                Check live ↗
-              </a>
-            </div>
-          </div>
-          <div className="flex flex-col gap-4 text-[14.5px]" style={{ lineHeight: 1.65, color: C.body }}>
-            <p className="m-0">
-              The original Space 150 course bot opened on an intimidating blank dialogue box, answered “I don’t know” with overwhelming walls of text, and graded
-              student math and code inaccurately. Even with the textbook, labs and exams wired into its API, students drifted back to generic ChatGPT.
-            </p>
-            <p className="m-0">
-              The redesign replaces stateless Q&amp;A with a calm, scaffolded learning system grounded strictly in Space 150 curriculum — progressive Easy → Hard
-              mastery tracking, rendered in CU Boulder Gold &amp; Obsidian craft.
-            </p>
-          </div>
-          <ol className="m-0 list-none p-0" style={{ borderTop: DASH }}>
-            {PILLARS.map((p, i) => (
-              <li key={p.t} className="grid grid-cols-[24px_1fr] gap-2 py-4" style={{ borderBottom: DASH }}>
-                <span className="pt-[2px] text-[11px]" style={{ fontFamily: MONO, color: C.label }}>
-                  0{i + 1}
-                </span>
-                <div>
-                  <div className="text-[13.5px] font-semibold" style={{ color: C.ink }}>
-                    {p.t}
-                  </div>
-                  <div className="mt-1 text-[13px] leading-[1.6]" style={{ color: C.body }}>
-                    {p.d}
-                  </div>
-                </div>
-              </li>
-            ))}
-          </ol>
-          <nav className="flex flex-col gap-1.5">
-            {SECTIONS.map((s) => (
-              <a key={s.id} href={`#${s.id}`} onClick={jump(s.id)} className="group flex items-baseline gap-3 text-[13px] no-underline" style={{ color: C.muted }}>
-                <span className="text-[11px]" style={{ fontFamily: MONO, color: C.label }}>
-                  {s.n}
-                </span>
-                <span className="group-hover:text-[#141518]">{s.t}</span>
-              </a>
-            ))}
-          </nav>
-        </aside>
-
-        {/* ── Columns 2–4: 1 full · 2|3 · 4 full · 5|7 · 6 full ── */}
-        <main className="grid grid-cols-1 content-start gap-2 md:grid-cols-2 lg:col-span-3">
-          <Frame id="s01" size="full" kind="sand" image={bgFor(1)}>
+        <div className="grid grid-cols-1 content-start gap-2 md:grid-cols-2">
+          <Frame id="s01" size="full" kind="sand" image={pic(1)}>
             <Card01 />
           </Frame>
-          <Frame size="half" kind="sand" image={bgFor(2)}>
+          <Frame size="half" kind="sand" image={pic(2)}>
             <Card02 />
           </Frame>
-          <Frame size="half" kind="sand" image={bgFor(3)}>
+          <Frame size="half" kind="sand" image={pic(3)}>
             <Card03 />
           </Frame>
-          <Frame size="full" kind="sand" image={bgFor(4)}>
+          <Frame size="full" kind="sand" image={pic(4)}>
             <Card04 />
           </Frame>
-          <Frame id="s02" size="half" kind="amber-win" image={bgFor(5)}>
+          <Frame id="s02" size="half" kind="amber-win" image={pic(5)}>
             <Card05 />
           </Frame>
-          <Frame size="half" kind="amber-win" image={bgFor(7)}>
+          <Frame size="half" kind="amber-win" image={pic(6)}>
             <Card07 />
           </Frame>
           <Card06 />
-          <Frame size="full" kind="amber-win" image={bgFor(8)}>
+          <Frame size="full" kind="amber-win" image={pic(7)}>
             <Card08 />
           </Frame>
-          <Frame id="s03" size="half" kind="sand">
+          <Frame id="s03" size="half" kind="sand" image={pic(8)}>
             <Card09 />
           </Frame>
-          <Frame size="half" kind="sand">
+          <Frame size="half" kind="sand" image={pic(9)}>
             <Card10 />
           </Frame>
-          <Frame size="half" kind="sand" image={bgFor(11)}>
+          <Frame size="half" kind="sand" image={pic(10)}>
             <Card11 />
           </Frame>
-          <Frame size="half" kind="obsidian" image={bgFor(12)}>
+          <Frame size="half" kind="obsidian" image={pic(11)}>
             <Card12 />
           </Frame>
-          <Frame id="s04" size="full" kind="ocean-warn" image={bgFor(13)}>
+          <Frame id="s04" size="full" kind="ocean-warn" image={pic(12)}>
             <Card13 />
           </Frame>
-          <Frame size="half" kind="amber-win" image={bgFor(14)}>
+          <Frame size="half" kind="amber-win" image={pic(13)}>
             <Card14 />
           </Frame>
-          <Frame size="half" kind="sand" image={bgFor(15)}>
+          <Frame size="half" kind="sand" image={pic(14)}>
             <Card15 />
           </Frame>
-          <Frame size="full" kind="sand" image={bgFor(16)}>
+          <Frame size="full" kind="sand" image={pic(15)}>
             <Card16 />
           </Frame>
-          <Frame size="half" kind="sand" image={bgFor(17)}>
+          <Frame size="half" kind="sand" image={pic(16)}>
             <Card17 />
           </Frame>
-          <Frame size="half" kind="ocean-warn" image={bgFor(18)}>
+          <Frame size="half" kind="ocean-warn" image={pic(17)}>
             <Card18 />
           </Frame>
-          <Frame size="half" kind="sand" image={bgFor(19)}>
+          <Frame size="half" kind="sand" image={pic(18)}>
             <Card19 />
           </Frame>
-          <Frame size="half" kind="amber-win" image={bgFor(20)}>
+          <Frame size="half" kind="amber-win" image={pic(19)}>
             <Card20 />
           </Frame>
-          <Frame size="full" kind="sand" image={bgFor(21)}>
+          <Frame size="full" kind="sand" image={pic(20)}>
             <Card21 />
           </Frame>
-          <Frame size="half" kind="sand" image={bgFor(22)}>
+          <Frame size="half" kind="sand" image={pic(21)}>
             <CodeAnswer mode="light" />
           </Frame>
-          <Frame size="half" kind="sand" image={bgFor(23)}>
+          <Frame size="half" kind="sand" image={pic(22)}>
             <CardEdgeProfessor />
           </Frame>
-          <Frame size="half" kind="ocean-warn" image={bgFor(24)}>
+          <Frame size="half" kind="ocean-warn" image={pic(23)}>
             <CardEdgeNoSource />
           </Frame>
-          <Frame size="half" kind="obsidian" image={bgFor(25)}>
+          <Frame size="half" kind="obsidian" image={pic(24)}>
             <CodeAnswer mode="dark" />
           </Frame>
-          <Frame size="full" kind="obsidian" image={bgFor(26)}>
+          <Frame size="full" kind="obsidian" image={pic(25)}>
             <Card24 />
           </Frame>
-          <Frame id="s05" size="full" kind="sand" image={bgFor(27)}>
+          <Frame id="s05" size="full" kind="sand" image={pic(26)}>
             <Card25 />
           </Frame>
-          <Frame size="full" kind="sand">
+          <Frame size="full" kind="sand" image={pic(27)}>
             <Card26 />
           </Frame>
           {SLOTS.map((s) => (
-            <Frame key={s.n} id={s.id} size="full" kind={s.kind} image={bgFor(s.n)}>
+            <Frame key={s.n} id={s.id} size="full" kind={s.kind} image={pic(28)}>
               <Placeholder n={s.n} kind={s.kind} />
             </Frame>
           ))}
-        </main>
-      </div>
+        </div>
     </div>
   );
 }

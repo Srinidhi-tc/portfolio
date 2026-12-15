@@ -2130,7 +2130,7 @@ body::before {
 @media (min-height: 900px) { .home-v2__instax .instax { zoom: 1.6; } }
 @media (max-width: 720px) { .home-v2__instax .instax { zoom: 1.2; } }
 .home-v2 .home-bio { padding-top: var(--space-l); }
-.home-facts li { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--space-s); min-height: var(--space-l); }
+.home-facts li { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--space-s); min-height: var(--space-m); }
 .home-logos { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-s) var(--space-m); }
 .home-logo { height: 20px; width: auto; display: block; filter: brightness(0); opacity: 0.45; }
 :root[data-theme="dark"] .home-logo { filter: brightness(0) invert(1); opacity: 0.5; }
@@ -2176,3 +2176,14 @@ body::before {
 @media (max-width: 640px) { body:has(.ai150) { overflow-x: hidden; } }
 /* Card 06's diagram needs about 580px; on phones it scrolls inside its own box. */
 @media (max-width: 720px) { .ai150__flow #ia { overflow-x: auto; } }
+
+/* Intro logos: one height for every logo, on the 24px line. Phones keep
+   the system spacing: 8px between rows, 24px between logos. */
+.home-logo { height: var(--space-m); max-width: 100%; }
+.home-logos { gap: var(--space-s) var(--space-m); }
+@media (max-width: 720px) {
+  .home-facts { gap: var(--space-s); }
+  .home-facts li { column-gap: var(--space-s); row-gap: var(--space-s); }
+  .home-logos { width: 100%; gap: var(--space-s) var(--space-m); }
+}
+.home-facts { gap: var(--space-s); }

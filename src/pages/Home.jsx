@@ -42,14 +42,14 @@ const CONTACT = [
 
 // Paragraph 2: facts, the label in bold.
 const FACTS = [
-  { label: "Recently", text: "MS-UX,", logos: [{ src: logoPurdue, alt: "Purdue University" }] },
+  { label: "Recently", text: "MS-UX,", logos: [{ src: logoPurdue, alt: "Purdue University", h: 24 }] },
   { label: "Shipped Across", logos: [
-    { src: logoMicrosoft, alt: "Microsoft Azure" },
-    { src: logoTacc, alt: "SGX3 (TACC)" },
-    { src: logoStrabo, alt: "StraboSpot", h: 16 },
-    { src: logoTapd, alt: "TAPD-into-STEM", h: 40 },
+    { src: logoMicrosoft, alt: "Microsoft Azure", h: 24 },
+    { src: logoTacc, alt: "SGX3 (TACC)", h: 20 },
+    { src: logoStrabo, alt: "StraboSpot", h: 20 },
+    { src: logoTapd, alt: "TAPD-into-STEM", h: 36 },
   ] },
-  { label: "Previously", text: "founding designer at", logos: [{ src: logoDefenseark, alt: "DefenseARK", h: 40 }, { name: "Metasquare Inc." }] },
+  { label: "Previously", text: "founding designer at", logos: [{ src: logoDefenseark, alt: "DefenseARK", h: 32 }, { name: "Metasquare Inc." }] },
   { label: "Believes", text: "in data-literacy." },
   { label: "Loves", text: "cheese, hikes and long drives." },
 ];
@@ -162,7 +162,7 @@ export default function Home() {
 
           <div className="home-bio stack home-v2__wide">
             <p className="home-bio__lead">
-              I’m a Product Designer grounded in psychology, statistics, and code, working on human-in-the-loop interfaces for AI and data-dense tools. I make uncertainty legible and ownable.
+              A Product Designer grounded in psychology, statistics, and code.
             </p>
             <ul className="home-facts">
               {FACTS.map(({ label, text, logos }) => (
@@ -171,7 +171,7 @@ export default function Home() {
                   {logos && (
                     <span className="home-logos">
                       {logos.map((l) => l.src
-                        ? <img key={l.alt} className="home-logo" src={l.src} alt={l.alt} title={l.alt} style={l.h ? { height: l.h } : undefined} />
+                        ? <img key={l.alt} className="home-logo" src={l.src} alt={l.alt} title={l.alt} style={{ height: l.h }} />
                         : <span key={l.name} className="home-logo home-logo--text">{l.name}</span>)}
                     </span>
                   )}

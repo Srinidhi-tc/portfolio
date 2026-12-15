@@ -222,7 +222,7 @@ function Card01() {
         <div className="flex items-center gap-2.5">
           <Dot />
           <span className="text-[13px] font-medium" style={{ color: C.muted }}>
-            ASEN 150 · Orbital Mechanics
+            ASEN 150, Orbital Mechanics
           </span>
         </div>
         <div className="flex items-center gap-1.5">
@@ -314,9 +314,9 @@ const BotMark = () => (
 
 function Card02() {
   const sources = [
-    { name: "Space 150 Textbook", loc: "Ch. 4.2 · Two-Body Energy", score: "0.94", tone: "teal" as const },
-    { name: "Lecture 09 Slides", loc: "Orbital Transfers · p. 11–14", score: "0.91", tone: "blue" as const },
-    { name: "Lab 03 Grading Rubric", loc: "Δv budget · criteria 2a–2c", score: "0.87", tone: "gold" as const },
+    { name: "Space 150 Textbook", loc: "Ch. 4.2, Two-Body Energy", score: "0.94", tone: "teal" as const },
+    { name: "Lecture 09 Slides", loc: "Orbital Transfers, p. 11–14", score: "0.91", tone: "blue" as const },
+    { name: "Lab 03 Grading Rubric", loc: "Δv budget, criteria 2a–2c", score: "0.87", tone: "gold" as const },
   ];
   return (
     <Win style={{ left: -1, bottom: -1, width: 650 }}>
@@ -351,7 +351,7 @@ function Card02() {
         <div className="flex items-center justify-between">
           <Micro>Verified Course Sources</Micro>
           <span className="text-[11px]" style={{ fontFamily: MONO, color: C.label }}>
-            top-k 3 · relevance
+            top-k 3, relevance
           </span>
         </div>
         <div className="mt-3 flex flex-col">
@@ -525,7 +525,7 @@ function Card03() {
     },
   ];
   return (
-    <Win style={{ left: 60, right: 60, top: 96, bottom: -1 }}>
+    <Win style={{ left: 60, right: 60, top: 96, bottom: 70 }}>
       <div className="flex items-center gap-3 px-6 py-4">
         <span className="flex h-7 w-7 items-center justify-center text-[10px] font-semibold" style={{ background: "#F0ECE3", border: "1px solid #E2DDD2", color: C.muted, borderRadius: 3 }}>
           ST
@@ -535,7 +535,7 @@ function Card03() {
             Submitted Attachments
           </div>
           <div className="text-[12px]" style={{ color: C.faint }}>
-            Homework 4 · Hohmann Transfer
+            Homework 4, Hohmann Transfer
           </div>
         </div>
         <span className="ml-auto text-[11px]" style={{ fontFamily: MONO, color: C.label }}>
@@ -558,7 +558,7 @@ function Card03() {
               </div>
               <div className="flex gap-3 text-[11.5px]" style={{ fontFamily: MONO, color: C.muted }}>
                 <span>{r.dims}</span>
-                <span style={{ color: C.dash }}>·</span>
+                <span style={{ color: C.dash }}></span>
                 <span>{r.size}</span>
               </div>
               <div className="mt-1.5 flex flex-wrap gap-1.5">
@@ -584,7 +584,7 @@ function Card04() {
     { k: "Coding Tutor Practice", d: "Write & run Python for orbital problems", tone: "teal" as const, icon: "</>" },
     { k: "Concept Check", d: "3 quick questions on Vis-Viva", tone: "blue" as const, icon: "?" },
     { k: "Debug My Script", d: "Paste code — find unit & logic errors", tone: "gold" as const, icon: "⌁" },
-    { k: "Exam Prep", d: "Midterm 2 · Orbital Transfers", tone: "teal" as const, icon: "◎" },
+    { k: "Exam Prep", d: "Midterm 2, Orbital Transfers", tone: "teal" as const, icon: "◎" },
   ];
   return (
     <Win style={{ left: 260, width: 920, top: 150 }}>
@@ -597,7 +597,7 @@ function Card04() {
             Pick any
           </div>
         </div>
-        <Pill>Week 9 · Orbital Transfers</Pill>
+        <Pill>Week 9, Orbital Transfers</Pill>
       </div>
       <Rule />
       <div className="grid grid-cols-2 gap-2.5 px-6 py-5">
@@ -640,7 +640,7 @@ function Card04() {
           AFTER Q1
         </span>
         <span className="flex items-center gap-1.5 text-[12.5px]" style={{ color: C.muted }}>
-          <Check /> Q1 · Compute v_circ at 400 km — correct
+          <Check /> Q1, Compute v_circ at 400 km — correct
         </span>
         <span className="ml-auto px-3.5 py-[6px] text-[12.5px] font-medium" style={{ background: CHIP.gold.bg, color: CHIP.gold.fg, border: `1px solid ${CHIP.gold.bd}`, borderRadius: 3 }}>
           Next: Now write the Python loop to plot altitude vs. velocity →
@@ -659,7 +659,7 @@ const MONTH: [number, number, number][] = [
   [0, 0, 0], [10, 8, 0], [10, 24, 30], [8, 16, 15], [10, 26, 36], [8, 20, 27], [12, 10, 6], [8, 24, 34], [8, 18, 23], [8, 26, 40],
 ];
 const XPDAYS = new Set([5, 11, 14, 18, 22, 24, 27, 29]);
-const LEVEL_FILL = ["#E4D7BC", "#B59A5E", C.obsidian]; // easy · medium · hard
+const LEVEL_FILL = ["#E4D7BC", "#B59A5E", C.obsidian]; // easy, medium, hard
 
 function Card05() {
   const max = 85;
@@ -691,7 +691,8 @@ function Card05() {
 
         <div className="flex items-end justify-between px-5 pt-4">
           <div>
-            <Micro>Daily Study Sessions · November</Micro>
+            <div className="text-[14px] font-semibold" style={{ color: C.ink }}>Daily study sessions</div>
+            <div className="text-[11.5px]" style={{ color: C.muted }}>November</div>
             <div className="mt-1 flex items-baseline gap-2">
               <span className="text-[26px] font-semibold tracking-[-0.02em]" style={{ color: C.ink }}>
                 1,180 min
@@ -744,12 +745,12 @@ function Card05() {
           <span className="text-[12.5px] font-medium" style={{ color: C.gold }}>
             +1,240 Mastery XP
           </span>
-          <span style={{ color: "#4A4843" }}>·</span>
+          <span style={{ color: "#4A4843" }}></span>
           <span className="text-[12.5px]" style={{ color: "#E8E4DB" }}>
             6-Day Study Streak
           </span>
           <span className="ml-auto text-[10.5px]" style={{ fontFamily: MONO, color: "#8E8A80" }}>
-            Free CU Student Access · $0.00
+            Free CU Student Access, $0.00
           </span>
         </div>
       </Win>
@@ -786,10 +787,10 @@ function Card05() {
 
 const STAGES = ["Explore", "Iterate", "Evaluate", "Monitor"];
 const LANES: { lane: string; tone: "ink" | Tone | "hitl"; cells: string[] }[] = [
-  { lane: "Student flow", tone: "ink", cells: ["Prompt helpers · starter paths", "Easy → Hard guided Q&A & code", "End-of-session scoring rubric", "Weekly mastery & weakness log"] },
-  { lane: "API integrations", tone: "blue", cells: ["Curriculum RAG API · textbook, slides, labs", "LLM API + Python sandbox", "Rubric scoring API", "Telemetry & logging API"] },
-  { lane: "LLM dev process", tone: "teal", cells: ["Evaluation datasets · past exams, HW keys", "Iterate prompts, retrieval & model", "Deployments · staged to one section first", "Logs & analytics · latency, tokens, cost"] },
-  { lane: "AI evals", tone: "gold", cells: ["Groundedness eval · every answer cites a source", "Answer-accuracy & code-grading evals", "Evaluation rubric · grades students consistently", "Progress & drift monitors per topic"] },
+  { lane: "Student flow", tone: "ink", cells: ["Prompt helpers, starter paths", "Easy → Hard guided Q&A & code", "End-of-session scoring rubric", "Weekly mastery & weakness log"] },
+  { lane: "API integrations", tone: "blue", cells: ["Curriculum RAG API, textbook, slides, labs", "LLM API + Python sandbox", "Rubric scoring API", "Telemetry & logging API"] },
+  { lane: "LLM dev process", tone: "teal", cells: ["Evaluation datasets, past exams, HW keys", "Iterate prompts, retrieval & model", "Deployments, staged to one section first", "Logs & analytics, latency, tokens, cost"] },
+  { lane: "AI evals", tone: "gold", cells: ["Groundedness eval, every answer cites a source", "Answer-accuracy & code-grading evals", "Evaluation rubric, grades students consistently", "Progress & drift monitors per topic"] },
   { lane: "Human in the loop", tone: "hitl", cells: ["Professor approves sources outside the syllabus", "TA reviews answers the evals flag", "Professor calibrates the rubric on edge cases", "Professor sees weak-topic report, steps in"] },
 ];
 
@@ -798,8 +799,13 @@ function Card06() {
   return (
     <section id="ia" className="md:col-span-2 py-10" style={{ borderTop: DASH, borderBottom: DASH }}>
       <div className="mb-6 flex items-baseline justify-between">
-        <div className="text-[15px] font-semibold tracking-[-0.01em]" style={{ color: C.ink }}>
-          Information architecture · student loop, LLM ops and human oversight
+        <div>
+          <div className="text-[20px] font-semibold tracking-[-0.01em]" style={{ color: C.ink }}>
+            Information architecture
+          </div>
+          <div className="mt-1 text-[14px]" style={{ color: C.muted }}>
+            Student loop, LLM ops and human oversight
+          </div>
         </div>
         <div className="flex items-center gap-4 text-[11.5px]" style={{ color: C.muted }}>
           <span className="flex items-center gap-1.5">
@@ -899,7 +905,7 @@ function Card07() {
           <div className="flex items-center gap-2.5">
             <Dot color={C.gold} />
             <span className="text-[12px] font-medium" style={{ color: C.muted }}>
-              Session · Hohmann Transfers
+              Session, Hohmann Transfers
             </span>
             <span className="text-[11px]" style={{ fontFamily: MONO, color: C.label }}>
               topic locked until Hard is cleared
@@ -947,7 +953,7 @@ function Card07() {
       <Rule />
       <div className="flex flex-col gap-3 py-5 pl-[104px] pr-6" style={{ background: "#FFFDF9" }}>
         <div className="flex items-center gap-2">
-          <Tag tone="gold">MEDIUM · Q3</Tag>
+          <Tag tone="gold">MEDIUM, Q3</Tag>
           <span className="text-[11.5px]" style={{ color: C.label }}>
             builds on Easy Q2 (circular velocity)
           </span>
@@ -959,7 +965,7 @@ function Card07() {
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2 text-[11.5px]" style={{ color: C.muted }}>
             <span className="h-1.5 w-1.5 rounded-full" style={{ background: C.teal }} />
-            Next unlock: <span className="font-medium" style={{ color: C.ink }}>Hard · Bi-elliptic</span>
+            Next unlock: <span className="font-medium" style={{ color: C.ink }}>Hard, Bi-elliptic</span>
           </div>
           <div className="flex gap-2">
             <BtnSand>Show a nudge</BtnSand>
@@ -991,7 +997,7 @@ function Card08() {
             Weekly mastery report
           </span>
           <span className="text-[12px]" style={{ color: C.faint }}>
-            Week 9 · Nov 24 – Nov 30
+            Week 9, Nov 24 – Nov 30
           </span>
         </div>
         <div className="flex items-center gap-1.5">
@@ -1053,7 +1059,7 @@ function Card09() {
           <span key={c} className="h-4 w-4" style={{ background: c, border: "1px solid rgba(13,14,18,0.12)" }} />
         ))}
         <span className="text-[11px]" style={{ fontFamily: MONO, color: C.muted }}>
-          warm · human · tactile — not neon sci-fi
+          warm, human, tactile — not neon sci-fi
         </span>
       </div>
     </>
@@ -1160,8 +1166,11 @@ function Card10() {
             </g>
           );
         })}
-        <text x={x0} y={40} fontFamily={MONO} fontSize="10.5" letterSpacing="1" fill="#78736A">
-          TONAL SCALES · 50–950 · OKLCH-NORMALIZED
+        <text x={x0} y={34} fontFamily="Inter, sans-serif" fontSize="15" fontWeight="600" fill="#3A372F">
+          Tonal scales
+        </text>
+        <text x={x0} y={52} fontFamily="Inter, sans-serif" fontSize="11.5" fill="#78736A">
+          50–950, OKLCH-normalized
         </text>
       </svg>
     </>
@@ -1172,9 +1181,9 @@ function Card10() {
 
 function Card11() {
   const tiers = [
-    { n: "Tier 1", t: "Core Physics & Coding Basics", d: "Newton’s laws · vectors · Python loops & NumPy", deps: ["kinematics", "numpy"], tone: "blue" as Tone },
-    { n: "Tier 2", t: "Intermediate Orbital Mechanics", d: "Vis-Viva · Hohmann transfers · orbital energy", deps: ["needs Tier 1", "vis-viva"], tone: "teal" as Tone },
-    { n: "Tier 3", t: "Niche Aerospace Applications", d: "Spacecraft attitude control · quaternions · PID", deps: ["needs Tier 2", "attitude"], tone: "gold" as Tone },
+    { n: "Tier 1", t: "Core Physics & Coding Basics", d: "Newton’s laws, vectors, Python loops & NumPy", deps: ["kinematics", "numpy"], tone: "blue" as Tone },
+    { n: "Tier 2", t: "Intermediate Orbital Mechanics", d: "Vis-Viva, Hohmann transfers, orbital energy", deps: ["needs Tier 1", "vis-viva"], tone: "teal" as Tone },
+    { n: "Tier 3", t: "Niche Aerospace Applications", d: "Spacecraft attitude control, quaternions, PID", deps: ["needs Tier 2", "attitude"], tone: "gold" as Tone },
   ];
   return (
     <>
@@ -1182,7 +1191,7 @@ function Card11() {
         <div className="flex h-full items-center gap-3 px-6">
           <Dot />
           <span className="text-[12.5px] font-medium" style={{ color: C.muted }}>
-            ASEN 150 · Hohmann Transfers
+            ASEN 150, Hohmann Transfers
           </span>
           <span className="ml-auto flex items-center gap-2 bg-white px-3 py-2 text-[12.5px] font-medium" style={{ border: `1px solid ${C.obsidian}`, color: C.ink, borderRadius: 4 }}>
             <Tag tone="teal">Tier 2</Tag> Intermediate Orbital Mechanics
@@ -1278,7 +1287,7 @@ function Card12() {
     <>{K("assert")} {F("units_ok")}(delta_v, {N('"m/s"')})</>,
   ];
   return (
-    <Win style={{ left: 54, right: -1, top: 70, bottom: -1 }}>
+    <Win style={{ left: 54, right: -1, top: 70, bottom: 60 }}>
       <div className="flex items-center gap-0 text-[11.5px]" style={{ fontFamily: MONO }}>
         {["hw5_hohmann.py", "test_hw5.py", "hw5.m"].map((t, i) => (
           <span key={t} className="px-5 py-3" style={{ color: i === 0 ? C.ink : C.faint, borderRight: DASH, background: i === 0 ? "#fff" : "transparent", fontWeight: i === 0 ? 500 : 400 }}>
@@ -1302,8 +1311,8 @@ function Card12() {
       <div className="px-5 py-3 text-[11.5px]" style={{ fontFamily: MONO, color: C.muted, borderTop: DASH }}>
         <div className="flex items-center gap-2">
           <Check /> <span style={{ color: C.ink }}>2 assertions pre-seeded</span>
-          <span style={{ color: C.dash }}>·</span> inline scaffolding: 2 blanks
-          <span style={{ color: C.dash }}>·</span> python 3.11 · MATLAB R2024b
+          inline scaffolding: 2 blanks
+          python 3.11, MATLAB R2024b
         </div>
       </div>
     </Win>
@@ -1321,7 +1330,7 @@ function Card13() {
   ];
   const steps = [
     ["Fix units first", "r_earth arrived in metres. Converted 6,378,137 m → 6,378.137 km so every radius shares one unit."],
-    ["Radii", "r₁ = 6,378.137 + 400 = 6,778.1 km   ·   r₂ = 6,378.137 + 35,786 = 42,164.1 km"],
+    ["Radii", "r₁ = 6,378.137 + 400 = 6,778.1 km  ,   r₂ = 6,378.137 + 35,786 = 42,164.1 km"],
     ["Transfer orbit", "a = (r₁ + r₂) / 2 = 24,471.1 km"],
     ["Vis-Viva at perigee", "v_p = √(μ(2/r₁ − 1/a)) = 10.14 km/s   vs   v_circ = √(μ/r₁) = 7.67 km/s"],
     ["First burn", "Δv₁ = v_p − v_circ ≈ 2.46 km/s"],
@@ -1329,10 +1338,15 @@ function Card13() {
   return (
     <Win style={{ left: 90, right: -1, top: 90, bottom: -1 }}>
       <div className="flex items-center gap-3 px-7 py-4">
-        <span className="text-[14px] font-semibold" style={{ color: C.ink }}>
-          Debug my script · Hohmann Δv₁
-        </span>
-        <span className="text-[12px]" style={{ color: C.faint }}>
+        <div>
+          <div className="text-[15px] font-semibold" style={{ color: C.ink }}>
+            Debug my script
+          </div>
+          <div className="text-[12px]" style={{ color: C.muted }}>
+            Hohmann Δv₁
+          </div>
+        </div>
+        <span className="text-[12px]" style={{ fontFamily: MONO, color: C.faint }}>
           compute_burn.py
         </span>
         <span className="ml-auto flex gap-1.5">
@@ -1366,7 +1380,7 @@ function Card13() {
                 </div>
                 {!v.ok && (
                   <div className="px-3.5 py-2.5 text-[12px]" style={{ background: "#1E5670", color: "#F0F6F9", fontFamily: MONO }}>
-                    <span style={{ color: "#9CC3DA" }}>● pinned · line 3</span>
+                    <span style={{ color: "#9CC3DA" }}>● pinned, line 3</span>
                     <br />
                     ValueError: Expected km, received meters
                   </div>
@@ -1417,8 +1431,8 @@ function Card14() {
   const cases = [
     { t: "Lab 3: Orbital Rendezvous", m: "95% Rubric Match", s: "Completed", when: "2 days ago", tone: "teal" as Tone, open: true },
     { t: "Lab 4: Hohmann Transfer Δv Budget", m: "88% Rubric Match", s: "Completed", when: "Yesterday", tone: "teal" as Tone },
-    { t: "Exam 1 · Problem 3: Vis-Viva", m: "100% Rubric Match", s: "Verified", when: "Oct 14", tone: "gold" as Tone },
-    { t: "HW 5: Bi-elliptic vs. Hohmann", m: "72% · in progress", s: "Open", when: "now", tone: "blue" as Tone },
+    { t: "Exam 1, Problem 3: Vis-Viva", m: "100% Rubric Match", s: "Verified", when: "Oct 14", tone: "gold" as Tone },
+    { t: "HW 5: Bi-elliptic vs. Hohmann", m: "72%, in progress", s: "Open", when: "now", tone: "blue" as Tone },
   ];
   const criteria = [
     ["2a", "States relative-motion frame (Clohessy–Wiltshire)", "10/10", true],
@@ -1427,7 +1441,7 @@ function Card14() {
     ["2d", "Python sim matches analytic result", "10/10", true],
   ] as const;
   return (
-    <Win style={{ left: 40, right: -1, top: 60, bottom: -1 }}>
+    <Win style={{ left: 40, right: -1, top: 60, bottom: 60 }}>
       <div className="flex items-center gap-3 px-6 py-4">
         <div>
           <div className="text-[14px] font-semibold tracking-[-0.01em]" style={{ color: C.ink }}>
@@ -1454,7 +1468,7 @@ function Card14() {
               </div>
               <div className="mt-0.5 flex items-center gap-2 text-[11px]" style={{ fontFamily: MONO, color: C.label }}>
                 <span>{c.s}</span>
-                <span style={{ color: C.dash }}>·</span>
+                <span style={{ color: C.dash }}></span>
                 <span>{c.when}</span>
               </div>
             </div>
@@ -1475,7 +1489,7 @@ function Card14() {
                 ))}
               </div>
               <div className="mt-2 text-[11px]" style={{ fontFamily: MONO, color: C.label }}>
-                rubric-aligned benchmark · graded by TA, replayed as test case
+                rubric-aligned benchmark, graded by TA, replayed as test case
               </div>
             </div>
           )}
@@ -1492,25 +1506,25 @@ function Card15() {
   const total = 1284;
   const spans = [
     { d: 0, n: "check_student_answer", a: 0, b: 1284, tone: "ink" },
-    { d: 1, n: "1 · parse_equations_and_code", a: 0, b: 310, tone: "blue" },
+    { d: 1, n: "1, parse_equations_and_code", a: 0, b: 310, tone: "blue" },
     { d: 2, n: "latex_ocr", a: 0, b: 182, tone: "blue" },
     { d: 2, n: "python_ast_parse", a: 182, b: 310, tone: "blue" },
-    { d: 1, n: "2 · validate_physical_units", a: 310, b: 418, tone: "teal", g: "guardrail" },
-    { d: 1, n: "3 · compare_against_rubric", a: 418, b: 978, tone: "gold" },
+    { d: 1, n: "2, validate_physical_units", a: 310, b: 418, tone: "teal", g: "guardrail" },
+    { d: 1, n: "3, compare_against_rubric", a: 418, b: 978, tone: "gold" },
     { d: 2, n: "symbolic_equivalence", a: 426, b: 702, tone: "gold" },
     { d: 2, n: "rubric_step_match", a: 702, b: 972, tone: "gold" },
-    { d: 1, n: "4 · generate_next_hint", a: 978, b: 1284, tone: "teal", g: "llm" },
+    { d: 1, n: "4, generate_next_hint", a: 978, b: 1284, tone: "teal", g: "llm" },
   ];
   const W = 220;
   return (
-    <Win style={{ left: 36, width: 660, top: 80, bottom: -1 }}>
+    <Win style={{ left: 36, width: 660, top: 80, bottom: 60 }}>
       <div className="flex items-center justify-between px-5 py-3.5">
         <div className="flex items-center gap-2.5">
           <span className="text-[13.5px] font-semibold" style={{ color: C.ink }}>
             Trace
           </span>
           <span className="text-[11.5px]" style={{ fontFamily: MONO, color: C.label }}>
-            tr_8f21 · Lab 4 · Q3
+            tr_8f21, Lab 4, Q3
           </span>
         </div>
         <span className="text-[11.5px]" style={{ fontFamily: MONO, color: C.ink }}>
@@ -1558,7 +1572,7 @@ function Card15() {
         <Tag tone="teal">
           <Check color={CHIP.teal.fg} /> units OK
         </Tag>
-        <Tag tone="gold">symbolically equivalent · 3/4 steps</Tag>
+        <Tag tone="gold">symbolically equivalent, 3/4 steps</Tag>
       </div>
     </Win>
   );
@@ -1568,14 +1582,14 @@ function Card15() {
 
 function Card16() {
   return (
-    <Win style={{ left: 110, right: 110, top: 170, bottom: -1 }}>
+    <Win style={{ left: 110, right: 110, top: 120, bottom: 90 }}>
       {/* progress */}
       <div className="px-8 pt-5">
         <div className="flex items-center justify-between text-[12px]">
           <span className="font-semibold" style={{ color: C.ink }}>
             Hohmann Transfers
           </span>
-          <span style={{ fontFamily: MONO, color: C.label }}>Medium · 6 / 11</span>
+          <span style={{ fontFamily: MONO, color: C.label }}>Medium, 6 / 11</span>
         </div>
         <div className="mt-2.5 flex h-[6px] gap-[3px]">
           {Array.from({ length: 11 }).map((_, i) => (
@@ -1644,7 +1658,7 @@ function Card17() {
   );
   return (
     <>
-      <Win style={{ left: -1, right: -1, top: 400, bottom: -1 }}>
+      <Win style={{ left: 60, right: 60, top: 420 }}>
         <div className="px-10 pt-8 text-[16px] leading-[1.6]" style={{ color: C.body }}>
           …so the transfer orbit’s perigee speed is 10.14 km/s, and the first burn adds the difference to your circular speed.
         </div>
@@ -1654,7 +1668,7 @@ function Card17() {
           {icon("M15 6.5A6 6 0 1 0 16 12M15 3v3.5h-3.5", true)}
           {icon("M4 10h.01M10 10h.01M16 10h.01")}
           <span className="ml-auto text-[12px]" style={{ fontFamily: MONO, color: C.label }}>
-            progress 6 / 11 · streak 6 days
+            progress 6 / 11, streak 6 days
           </span>
         </div>
         <Rule />
@@ -1734,7 +1748,7 @@ function Card18() {
           <Rule />
           <div className="flex items-center justify-between px-5 py-3.5">
             <span className="text-[11px]" style={{ fontFamily: MONO, color: C.label }}>
-              anti-overwhelm guardrail · 1 question, 0 walls of text
+              anti-overwhelm guardrail, 1 question, 0 walls of text
             </span>
             <BtnPrimary>Try Step 1 With Hint →</BtnPrimary>
           </div>
@@ -1748,19 +1762,12 @@ function Card18() {
 
 function Card19() {
   const attempts = [
-    { n: "Attempt 1", t: "Missing unit conversion", s: 60, when: "Nov 26 · 9:14 pm", tone: "blue" as Tone },
-    { n: "Attempt 2", t: "Correct logic", s: 85, when: "Nov 26 · 9:31 pm", tone: "teal" as Tone },
-    { n: "Attempt 3", t: "Full rubric mastery", s: 100, when: "Nov 27 · 4:02 pm", tone: "gold" as Tone },
+    { n: "Attempt 1", t: "Missing unit conversion", s: 60, when: "Nov 26, 9:14 pm", tone: "blue" as Tone },
+    { n: "Attempt 2", t: "Correct logic", s: 85, when: "Nov 26, 9:31 pm", tone: "teal" as Tone },
+    { n: "Attempt 3", t: "Full rubric mastery", s: 100, when: "Nov 27, 4:02 pm", tone: "gold" as Tone },
   ];
   return (
     <>
-      {/* page behind the drawer */}
-      <Win style={{ left: -1, top: 80, width: 420, bottom: -1 }} shadow={false}>
-        <div className="px-6 py-5 text-[13px]" style={{ color: C.muted }}>
-          Lab 4 · Q3 — compute the Δv budget for LEO → GEO.
-        </div>
-      </Win>
-      <div className="absolute inset-0" style={{ background: "rgba(20,21,24,0.18)" }} />
       <Win style={{ right: -1, top: -1, bottom: -1, width: 430 }}>
         <div className="flex items-center justify-between px-6 pb-4 pt-8">
           <div>
@@ -1768,7 +1775,7 @@ function Card19() {
               Attempt history
             </div>
             <div className="text-[12px]" style={{ color: C.faint }}>
-              Lab 4 · Q3 · criterion-referenced
+              Lab 4, Q3, criterion-referenced
             </div>
           </div>
           <span className="text-[16px]" style={{ color: C.muted }}>
@@ -1821,12 +1828,17 @@ function Card20() {
   const y = (v: number) => 130 - ((v - 50) / 50) * 120;
   const path = pts.map(([x, v], i) => `${i ? "L" : "M"} ${x} ${y(v)}`).join(" ");
   return (
-    <Win style={{ left: 40, right: 40, bottom: -1 }}>
+    <Win style={{ left: 40, right: 40, top: 60, bottom: 60 }}>
       <div className="flex items-center justify-between px-6 py-4">
-        <div className="text-[14px] font-semibold" style={{ color: C.ink }}>
-          Session summary · Scoring rubric
+        <div>
+          <div className="text-[15px] font-semibold" style={{ color: C.ink }}>
+            Session summary
+          </div>
+          <div className="text-[12px]" style={{ color: C.muted }}>
+            Scoring rubric
+          </div>
         </div>
-        <Pill>52 min · 11 questions</Pill>
+        <Pill>52 min, 11 questions</Pill>
       </div>
       <Rule />
       <div className="flex items-end justify-between px-6 pt-5">
@@ -1878,7 +1890,7 @@ function Card20() {
         <div className="px-6 py-4">
           <Micro>Review one thing</Micro>
           <div className="mt-2 text-[12.5px] font-medium" style={{ color: CHIP.gold.fg }}>
-            Criterion 2c · Δv budget tolerance
+            Criterion 2c, Δv budget tolerance
           </div>
           <div className="mt-1 text-[11.5px]" style={{ color: C.muted }}>
             Off by 3.1% on the Hard tier.
@@ -1905,8 +1917,8 @@ function Card21() {
     </span>
   );
   const ctl = [
-    { l: "Challenge level", el: <Seg items={["Easy", "Medium", "Hard"]} on={1} />, m: "temperature 0.3 · problem tier 2" },
-    { l: "Guidance style", el: <Seg items={["Socratic hints", "Step-by-step"]} on={0} />, m: "max_hint_depth 1 · reveal_answer false" },
+    { l: "Challenge level", el: <Seg items={["Easy", "Medium", "Hard"]} on={1} />, m: "temperature 0.3, problem tier 2" },
+    { l: "Guidance style", el: <Seg items={["Socratic hints", "Step-by-step"]} on={0} />, m: "max_hint_depth 1, reveal_answer false" },
     {
       l: "Format",
       el: (
@@ -1920,7 +1932,7 @@ function Card21() {
     },
   ];
   return (
-    <Win style={{ left: -1, right: -1, top: 380, bottom: -1 }}>
+    <Win style={{ left: 90, right: 90, top: 330 }}>
       <div className="grid grid-cols-3">
         {ctl.map((c, i) => (
           <div key={c.l} className="px-12 py-7" style={{ borderLeft: i ? DASH : "none" }}>
@@ -1944,7 +1956,7 @@ function Card21() {
           </span>
         </div>
         <div className="mt-3 text-[11.5px]" style={{ fontFamily: MONO, color: C.label }}>
-          pedagogical parameter abstraction · raw LLM settings stay out of the student’s way
+          pedagogical parameter abstraction, raw LLM settings stay out of the student’s way
         </div>
       </div>
     </Win>
@@ -2022,11 +2034,16 @@ function CardEdgeProfessor() {
     <Win style={{ left: 40, right: -1, top: 56, bottom: -1 }}>
       <div className="flex items-center gap-2.5 px-6 py-3.5">
         <span className="h-2 w-2" style={{ background: C.hitl }} />
-        <span className="text-[12px] font-semibold" style={{ color: C.hitl }}>
-          Edge case · human in the loop
-        </span>
+        <div>
+          <div className="text-[13px] font-semibold" style={{ color: C.hitl }}>
+            Edge case
+          </div>
+          <div className="text-[11.5px]" style={{ color: C.muted }}>
+            Human in the loop
+          </div>
+        </div>
         <span className="ml-auto text-[11px]" style={{ fontFamily: MONO, color: C.label }}>
-          confidence 0.31 · below 0.6
+          confidence 0.31, below 0.6
         </span>
       </div>
       <Rule />
@@ -2046,12 +2063,12 @@ function CardEdgeProfessor() {
         <div className="ml-10 bg-white" style={{ border: `1px solid ${C.hitl}` }}>
           <div className="flex items-center gap-2 px-4 py-2.5" style={{ background: "#FBEDE5" }}>
             <span className="text-[11px] font-semibold uppercase" style={{ letterSpacing: "0.06em", color: C.hitl }}>
-              Draft · not sent
+              Draft, not sent
             </span>
           </div>
           <div className="text-[12px]" style={{ fontFamily: MONO }}>
             {[
-              ["To", "Professor · ASEN 150"],
+              ["To", "Professor, ASEN 150"],
               ["Subject", "Lab 4 — J2 correction allowed?"],
             ].map(([k, v]) => (
               <div key={k} className="flex gap-3 px-4 py-2" style={{ borderTop: DASH }}>
@@ -2081,7 +2098,7 @@ function CardEdgeProfessor() {
           </div>
         </div>
         <div className="ml-10 text-[11px]" style={{ fontFamily: MONO, color: C.label }}>
-          only sent with your permission · reply appears in this chat
+          only sent with your permission, reply appears in this chat
         </div>
       </div>
     </Win>
@@ -2096,9 +2113,14 @@ function CardEdgeNoSource() {
     <Win style={{ left: -1, right: 40, top: 56, bottom: -1 }}>
       <div className="flex items-center gap-2.5 px-6 py-3.5">
         <span className="h-2 w-2 rounded-full" style={{ background: "#1E5670" }} />
-        <span className="text-[12px] font-semibold" style={{ color: "#1E5670" }}>
-          Edge case · outside the syllabus
-        </span>
+        <div>
+          <div className="text-[13px] font-semibold" style={{ color: "#1E5670" }}>
+            Edge case
+          </div>
+          <div className="text-[11.5px]" style={{ color: C.muted }}>
+            Outside the syllabus
+          </div>
+        </div>
         <span className="ml-auto text-[11px]" style={{ fontFamily: MONO, color: C.label }}>
           0 / 1,284 chunks matched
         </span>
@@ -2132,13 +2154,13 @@ function CardEdgeNoSource() {
           ))}
           <div className="flex items-center gap-3 px-4 py-2.5 text-[12.5px]" style={{ borderTop: DASH, background: "#FFFDF9" }}>
             <Check />
-            <span style={{ color: C.ink }}>Closest topic: Ch. 4.2 · Orbital energy</span>
+            <span style={{ color: C.ink }}>Closest topic: Ch. 4.2, Orbital energy</span>
           </div>
         </div>
         <div className="ml-10 flex flex-col gap-2">
           {[
             ["Learn the closest course topic", true],
-            ["Answer from general knowledge · marked unverified, not graded", false],
+            ["Answer from general knowledge, marked unverified, not graded", false],
             ["Ask my professor", false],
           ].map(([t, primary]) => (
             <span
@@ -2167,25 +2189,38 @@ function Card24() {
   ];
   return (
     <div className="absolute flex flex-col" style={{ left: 100, right: -1, top: 80, bottom: -1, background: "#17181C", border: "1px solid #2A2C32" }}>
-      <div className="flex items-center justify-between px-8 py-4" style={{ borderBottom: "1px dashed #2A2C32" }}>
-        <span className="text-[14px] font-semibold" style={{ color: "#EDEAE3" }}>
-          Accent scale · normalized perceived lightness
-        </span>
-        <span className="text-[11px]" style={{ fontFamily: MONO, color: "#8E8A80" }}>
-          OKLCH · L = 0.72 · C = 0.09
-        </span>
+      <div className="flex items-start justify-between px-8 py-5" style={{ borderBottom: "1px dashed #2A2C32" }}>
+        <div>
+          <div className="text-[22px] font-semibold leading-tight" style={{ color: "#EDEAE3" }}>
+            Accent scale
+          </div>
+          <div className="mt-1 text-[14px]" style={{ color: "#8E8A80" }}>
+            Normalized perceived lightness
+          </div>
+        </div>
+        <div className="flex flex-col items-end gap-0.5 text-[11px]" style={{ fontFamily: MONO, color: "#8E8A80" }}>
+          <span style={{ color: "#EDEAE3" }}>OKLCH</span>
+          <span>L = 0.72</span>
+          <span>C = 0.09</span>
+        </div>
       </div>
       <div className="px-8 pt-6">
-        <div className="text-[10.5px] uppercase" style={{ fontFamily: MONO, letterSpacing: "0.06em", color: "#6E6A62" }}>
-          Raw hex · same saturation, uneven brightness
+        <div className="text-[15px] font-semibold" style={{ color: "#EDEAE3" }}>
+          Raw hex
+        </div>
+        <div className="mt-0.5 text-[12.5px]" style={{ color: "#8E8A80" }}>
+          Same saturation, uneven brightness
         </div>
         <div className="mt-2 grid grid-cols-10 gap-[3px]">
           {raw.map((h) => (
             <span key={h} className="h-[34px]" style={{ background: h }} />
           ))}
         </div>
-        <div className="mt-6 text-[10.5px] uppercase" style={{ fontFamily: MONO, letterSpacing: "0.06em", color: "#6E6A62" }}>
-          Normalized · every accent carries equal visual weight
+        <div className="mt-6 text-[15px] font-semibold" style={{ color: "#EDEAE3" }}>
+          Normalized
+        </div>
+        <div className="mt-0.5 text-[12.5px]" style={{ color: "#8E8A80" }}>
+          Every accent carries equal visual weight
         </div>
         <div className="mt-2 grid grid-cols-10 gap-[3px]">
           {hues.map((h, i) => (
@@ -2274,10 +2309,10 @@ function HeroArt() {
 
 function Card25() {
   const modules = [
-    ["01", "Orbital Mechanics", "Vis-Viva · Hohmann · phasing"],
-    ["02", "Python for Aerospace", "NumPy · plotting · sims"],
-    ["03", "Labs & Rubrics", "Lab 1–6 · graded criteria"],
-    ["04", "Exam Prep", "Midterm 2 · past problems"],
+    ["01", "Orbital Mechanics", "Vis-Viva, Hohmann, phasing"],
+    ["02", "Python for Aerospace", "NumPy, plotting, sims"],
+    ["03", "Labs & Rubrics", "Lab 1–6, graded criteria"],
+    ["04", "Exam Prep", "Midterm 2, past problems"],
   ];
   return (
     <div className="absolute flex flex-col" style={{ left: 70, right: 70, top: 46, bottom: -1, background: C.paper, border: "1px solid rgba(13,14,18,0.10)", boxShadow: "0 32px 64px -16px rgba(13,14,18,0.16)" }}>
@@ -2313,7 +2348,7 @@ function Card25() {
       <div className="grid grid-cols-[1fr_520px]">
         <div className="flex flex-col justify-center px-10 py-10">
           <div className="text-[11px] tracking-widest" style={{ fontFamily: MONO, color: CHIP.gold.fg }}>
-            CU BOULDER · ASEN 150 · FREE FOR STUDENTS
+            CU BOULDER, ASEN 150, FREE FOR STUDENTS
           </div>
           <div className="mt-4 text-[38px] font-semibold leading-[1.1] tracking-[-0.03em]" style={{ color: C.obsidian }}>
             Your Space 150 AI Tutor—grounded in your textbook, labs, and grading rubrics.
@@ -2331,7 +2366,7 @@ function Card25() {
           {/* modular answer preview */}
           <div className="absolute bottom-6 left-6 right-10 bg-[#FAF8F5] p-4" style={{ border: "1px solid rgba(13,14,18,0.12)", boxShadow: "0 18px 36px -12px rgba(0,0,0,0.4)" }}>
             <div className="flex items-center gap-2 text-[11px]" style={{ color: C.muted }}>
-              <Dot /> ASEN 150 · Orbital Mechanics
+              <Dot /> ASEN 150, Orbital Mechanics
               <span className="ml-auto">
                 <Pill>Ch. 4: Vis-Viva</Pill>
               </span>
@@ -2445,7 +2480,7 @@ function LandingPage() {
           Download the tutor →
         </span>
         <div className="mt-4 text-[10.5px] tracking-widest" style={{ fontFamily: MONO, color: C.label }}>
-          TRUSTED BY CU BOULDER ASEN · SPONSORED BY TACC
+          TRUSTED BY CU BOULDER ASEN, SPONSORED BY TACC
         </div>
       </div>
     </div>
@@ -2542,13 +2577,16 @@ export function Space150Flow() {
           <Frame size="half" kind="sand" image={pic(9)}>
             <Card10 />
           </Frame>
+          <Frame size="full" kind="obsidian" image={undefined}>
+            <Card24 />
+          </Frame>
           <Frame size="half" kind="sand" image={pic(10)}>
             <Card11 />
           </Frame>
           <Frame size="half" kind="obsidian" image={pic(11)}>
             <Card12 />
           </Frame>
-          <Frame id="s04" size="full" kind="ocean-warn" image={pic(12)}>
+          <Frame id="s04" size="full" kind="ocean-warn" image={picFor("A")}>
             <Card13 />
           </Frame>
           <Frame size="half" kind="amber-win" image={pic(13)}>
@@ -2586,9 +2624,6 @@ export function Space150Flow() {
           </Frame>
           <Frame size="half" kind="obsidian" image={pic(24)}>
             <CodeAnswer mode="dark" />
-          </Frame>
-          <Frame size="full" kind="obsidian" image={pic(25)}>
-            <Card24 />
           </Frame>
           <Frame id="s05" size="full" kind="sand" image={pic(26)}>
             <Card25 />

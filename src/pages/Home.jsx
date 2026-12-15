@@ -42,14 +42,14 @@ const CONTACT = [
 
 // Paragraph 2: facts, the label in bold.
 const FACTS = [
-  { label: "Recently", text: "MS-UX,", logos: [{ src: logoPurdue, alt: "Purdue University", h: 24 }] },
+  { label: "Recently", text: "MS-UX,", logos: [{ src: logoPurdue, alt: "Purdue University" }] },
   { label: "Shipped Across", logos: [
-    { src: logoMicrosoft, alt: "Microsoft Azure", h: 24 },
-    { src: logoTacc, alt: "SGX3 (TACC)", h: 20 },
-    { src: logoStrabo, alt: "StraboSpot", h: 20 },
-    { src: logoTapd, alt: "TAPD-into-STEM", h: 36 },
+    { src: logoMicrosoft, alt: "Microsoft Azure" },
+    { src: logoTacc, alt: "SGX3 (TACC)" },
+    { src: logoStrabo, alt: "StraboSpot" },
+    { src: logoTapd, alt: "TAPD-into-STEM" },
   ] },
-  { label: "Previously", text: "founding designer at", logos: [{ src: logoDefenseark, alt: "DefenseARK", h: 32 }, { name: "Metasquare Inc." }] },
+  { label: "Previously", text: "founding designer at", logos: [{ src: logoDefenseark, alt: "DefenseARK" }, { name: "Metasquare Inc." }] },
   { label: "Believes", text: "in data-literacy." },
   { label: "Loves", text: "cheese, hikes and long drives." },
 ];
@@ -171,7 +171,7 @@ export default function Home() {
                   {logos && (
                     <span className="home-logos">
                       {logos.map((l) => l.src
-                        ? <img key={l.alt} className="home-logo" src={l.src} alt={l.alt} title={l.alt} style={{ height: l.h }} />
+                        ? <img key={l.alt} className="home-logo" src={l.src} alt={l.alt} title={l.alt} />
                         : <span key={l.name} className="home-logo home-logo--text">{l.name}</span>)}
                     </span>
                   )}

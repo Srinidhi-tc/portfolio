@@ -46,11 +46,8 @@ const slideBase = {
 };
 
 const CHAPTERS = [
-  { id: "context",  label: "Context" },
   { id: "problem",  label: "Problem" },
   { id: "tradeoff", label: "Tradeoff" },
-  { id: "solution", label: "Solution" },
-  { id: "impact",   label: "Impact" },
   { id: "deck",     label: "Client deck" },
 ];
 
@@ -160,51 +157,6 @@ const STORY = [
           </P>
           </Prose>
   </div> },
-  { id: "solution", content: <div className="deck__text">
-    <h3 className="deck__title">Solution</h3>
-    <Prose>
-          <P>Three shipped patterns inside the existing chat frame:</P>
-          </Prose>
-    <Bullets items={[
-      ["Trust-and-safety routing layer", "the model classifies incoming prompts into answer, scaffold, or refuse at the system level, with institutional disclosure patterns for each class. One review packet; one source of truth for legal."],
-      ["Session summarisation", "the model generates a session recap on demand, persisted to the student's progress view. What the student keeps is the learning."],
-    ]} />
-  </div> },
-  { content: <div className="deck__text">
-    <h3 className="deck__title">Solution</h3>
-    <Bullets items={[
-      ["Progress tracker", "a thin header bar legible without expanding the chat, carried across sessions. The tutor remembers; the student does not have to."],
-    ]} />
-  </div> },
-  { content: <div className="deck__text">
-    <h3 className="deck__title">Solution</h3>
-    <div style={{ marginTop: "var(--padding-small)" }}>
-            <a href="https://www.figma.com/design/JwsjQAq1Q5UnJpDNrTqkks/AI-Coder-final-recommendation?node-id=0-1"
-               target="_blank" rel="noopener noreferrer"
-               style={{ fontSize:"var(--type-base)", fontWeight:"var(--weight-regular)", color:"var(--text-primary)", textDecoration:"none" }}>
-              View full Figma recommendation ↗
-            </a>
-          </div>
-  </div> },
-  { id: "impact", content: <div className="deck__text">
-    <h3 className="deck__title">Impact</h3>
-    <Bullets items={[
-      [null, <>All <strong>eight trust-and-safety recommendations</strong> accepted by TACC legal and institutional review on first submission</>],
-      [null, "Session summarisation and progress-tracking shipped to the TACC software engineering team as Figma handoffs"],
-    ]} />
-  </div> },
-  { content: <div className="deck__text">
-    <h3 className="deck__title">Impact</h3>
-    <Bullets items={[
-      [null, <><strong>Pattern reusable across adjacent AI tutoring tools</strong> in the SGX3 portfolio, the trust-and-safety routing layer is portable to any educational conversational AI with similar institutional constraints</>],
-      [null, "Students returned for a second session at a measurable rate against the no-summarisation baseline, because the first session left a durable artifact"],
-    ]} />
-    <Prose>
-          <P>
-            Educational AI is a trust problem before it is a product problem. The brief was institutional voice, measured in sessions a student returned for because they trusted what the tutor said it was going to do.
-          </P>
-          </Prose>
-  </div> },
 ];
 
 // Column 1 of the merged page: the project text, sticky beside the image flow.
@@ -270,18 +222,8 @@ export default function TACC() {
         </div>
         <CaseStudyGrid chapters={CHAPTERS}>
           <main style={{ display: "flex", flexDirection: "column", gap: "var(--padding-big)" }}>
-            <Section id="context" title="Context">
-              <Prose>
-                <P>
-                  I treated conversational AI at an institution as a relationship design problem. TACC's tutor needed to teach students who ranged from "has never written a line of code" to "writing scientific compute pipelines at the national supercomputing center", under institutional constraints most consumer AI products do not face. Legal, compliance, pedagogical ethics, and institutional reputation all converged on a single surface: the chat window.
-                </P>
-                <P>
-                  The engineering team had built a working model layer. I didn't focus on what the model could do. I focused on how it should behave on behalf of the institution.
-                </P>
-              </Prose>
-            </Section>
             <Section id="deck" title="Client deck">
-              <SlideDeck label="TACC client deck" slides={arrange(DECK, STORY, [["problem", [tacc8, tacc11, tacc14, tacc16, tacc18]], ["tradeoff", [tacc3, tacc6]], ["solution", [tacc9, tacc10, tacc12, tacc13, tacc15, tacc17, tacc19]]])} />
+              <SlideDeck label="TACC client deck" slides={arrange(DECK, STORY, [["problem", [tacc8, tacc11, tacc14, tacc16, tacc18]], ["tradeoff", [tacc3, tacc6, tacc9, tacc10, tacc12, tacc13, tacc15, tacc17, tacc19]]])} />
             </Section>
           </main>
         </CaseStudyGrid>

@@ -119,7 +119,7 @@ function Frame({
       <div className="absolute left-0 top-0" style={{ width: w, height: h, transform: `scale(${scale})`, transformOrigin: "0 0" }}>
         {image ? (
           <>
-            <img src={image} alt="" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+            <img src={image} alt="" decoding="async" className="no-snap absolute inset-0 h-full w-full object-cover" style={{ width: "100%", height: "100%", maxWidth: "none", objectFit: "cover" }} />
             {/* tone toward the sand / gold / teal palette without dulling the photo */}
             <div className="pointer-events-none absolute inset-0" style={{ background: "linear-gradient(160deg, #F2EFE9 0%, #E4DDD0 55%, #CFB87C 100%)", mixBlendMode: "soft-light", opacity: 0.55 }} />
             {/* even the brightness and drop contrast a touch so the interface leads */}
@@ -1053,7 +1053,7 @@ function Card09() {
     );
   return (
     <>
-      <img src={ME} alt="Art direction: warm, human, tactile" className="absolute inset-0 h-full w-full object-cover" />
+      <img src={ME} alt="Art direction: warm, human, tactile" className="no-snap absolute inset-0 h-full w-full object-cover" style={{ width: "100%", height: "100%", maxWidth: "none", objectFit: "cover" }} />
       <div className="absolute bottom-0 left-0 flex items-center gap-3 px-5 py-3" style={{ background: "rgba(250,248,245,0.92)", borderTop: DASH, borderRight: DASH }}>
         {["#F2EFE9", "#E4DDD0", C.gold, C.teal, C.obsidian].map((c) => (
           <span key={c} className="h-4 w-4" style={{ background: c, border: "1px solid rgba(13,14,18,0.12)" }} />

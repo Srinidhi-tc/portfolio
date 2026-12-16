@@ -220,7 +220,7 @@ export default function Home() {
           </div>
           <div className="home-bio stack home-v2__wide">
             <p>
-              I started in psychology, with a BS and then a counselling PG diploma, and found my way to design through research. I did my MS in UX at Purdue, TA'd graduate project management along the way, and now design human-in-the-loop interfaces for AI and data-dense tools.
+              I started in psychology, with a BS, and found my way to design through research. I gained product knowledge at a NY-based startup. Then I did my MS in UX at Purdue, interned in several product design and management roles along the way, and now design human-in-the-loop interfaces for AI and data-dense tools.
             </p>
             <ul className="home-facts">
               {FACTS.map(({ label, text }) => (

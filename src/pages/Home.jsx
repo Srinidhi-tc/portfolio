@@ -179,8 +179,9 @@ export default function Home() {
         </section>
         )}
 
-        {view === "work" && (
+        {(view === "intro" || view === "work") && (
         <section className="home-v2__work" aria-label="Work">
+          {view === "intro" && <h2 className="home-v2__right home-v2__label">Work</h2>}
           {list.map(({ id, title, meta, tucked }) => (
             <Item key={id} id={id} title={title} meta={meta} tucked={tucked} />
           ))}
@@ -200,15 +201,20 @@ export default function Home() {
         </section>
         )}
 
-        {view === "side-quests" && (
+        {(view === "intro" || view === "side-quests") && (
         <section className="home-v2__work" aria-label="Side Quests">
-          <p className="home-v2__wide home-quests__line">I like jumping out of the 2D plane and building tactile experiences.</p>
+          {view === "intro" && <h2 className="home-v2__right home-v2__label">Side Quests</h2>}
+          <div className="home-v2__wide home-quests__line">
+            <p>I love to build things and watch them go from nothing to self-sustaining systems. Alongside multiple product design projects, I served as president of PGSO, a student-run HCI conference planning group at Purdue University.</p>
+            <p>Since 2017, after my undergrad in psychology, I've volunteered with several mental health organizations, working with healthcare professionals and students. It has helped me understand, at a grassroots level, how people perceive and use tech products.</p>
+          </div>
           <GalleryList />
         </section>
         )}
 
-        {view === "about" && (
+        {(view === "intro" || view === "about") && (
         <section className="home-v2__fold home-about-v3" aria-label="About">
+          {view === "intro" && <h2 className="home-v2__right home-v2__label">About</h2>}
           <div className="home-v2__wide home-v2__instax">
             <InstaxStack />
           </div>

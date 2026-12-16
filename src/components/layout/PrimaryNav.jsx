@@ -124,6 +124,7 @@ export default function PrimaryNav() {
   const path = ALIAS[raw] || raw;
   const [target, setTarget] = useState(path);
   const [pill, setPill] = useState(null);
+  const [moving, setMoving] = useState(false);
   const refs = useRef({});
 
   useEffect(() => { setTarget(path); }, [path]);
@@ -145,6 +146,8 @@ export default function PrimaryNav() {
     if (to === path) return;
     setTarget(to);
     if (reduced()) return navigate(to);
+    setMoving(true);
+    window.setTimeout(() => setMoving(false), SLIDE_MS * 1.6);
     window.setTimeout(() => navigate(to), SLIDE_MS);
   };
 
@@ -154,6 +157,7 @@ export default function PrimaryNav() {
         <span
           className="topnav__pill"
           aria-hidden="true"
+          data-moving={moving}
           style={{ transform: `translate(${pill.x}px, ${pill.y}px)`, width: pill.w, height: pill.h, "--slide-ms": `${SLIDE_MS}ms` }}
         />
       )}

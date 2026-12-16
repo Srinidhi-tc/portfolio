@@ -101,8 +101,6 @@ function Heat({ live }) {
 }
 
 function NavLink({ to, label, current, onGo, setRef }) {
-  const live = useRef(true);
-  live.current = !current;
   return (
     <a
       ref={setRef}
@@ -111,7 +109,6 @@ function NavLink({ to, label, current, onGo, setRef }) {
       aria-current={current ? "page" : undefined}
       className="topnav__link"
     >
-      <Heat live={live} />
       <span className="topnav__label">{label}</span>
     </a>
   );
@@ -126,6 +123,7 @@ export default function PrimaryNav() {
   const [pill, setPill] = useState(null);
   const [moving, setMoving] = useState(false);
   const refs = useRef({});
+  const navLive = useRef(true);
 
   useEffect(() => { setTarget(path); }, [path]);
 
@@ -153,6 +151,7 @@ export default function PrimaryNav() {
 
   return (
     <nav aria-label="Primary" className="topnav">
+      <Heat live={navLive} />
       {pill && (
         <span
           className="topnav__pill"

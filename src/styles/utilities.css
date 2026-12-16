@@ -2366,3 +2366,14 @@ body::before {
 @media (max-width: 720px) {
   .topnav__link, .topnav__link:first-child { height: 40px; padding: 0; margin: 0; font-size: var(--type-base); }
 }
+
+/* v6: nav and the Work / Side Quests / About scroll all left aligned; the
+   thermal hover covers the whole bar. */
+.topnav { justify-content: flex-start; gap: var(--space-l); }
+.topnav > .primary-nav__heat { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.home-v2__work .home-v2__right,
+.home-about-v3 .home-v2__right { grid-column: 1; justify-self: start; text-align: left; }
+.home-v2__work .stack--right { align-items: flex-start; text-align: left; }
+.home-v2__work .home-item__link { align-items: flex-start; text-align: left; }
+.home-v2__work .home-item__objrow { justify-content: flex-start; }
+.home-quests__line { justify-self: start; text-align: left; }

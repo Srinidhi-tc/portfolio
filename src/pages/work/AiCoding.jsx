@@ -6,7 +6,7 @@ import { projectObjects } from "../../data/projectObjects";
 import { projectSummaries } from "../../data/projectSummaries";
 import CaseStudyGrid, { Ledger, Prose, Stacks } from "../../components/layout/CaseStudyGrid";
 import { SriMark } from "../../components/layout/PageShell";
-import { Space150Flow, SECTIONS, PILLARS } from "./Space150CaseStudy";
+import { Space150Flow, SECTIONS } from "./Space150CaseStudy";
 
 import tacc3 from "../../assets/tacc3.jpg";
 import tacc6 from "../../assets/tacc6.jpg";
@@ -168,25 +168,15 @@ function Rail() {
   return (
     <aside className="stacks-col stacks-col--1 ai150__rail">
       <div className="ai150__sri"><SriMark /></div>
-      <ProjectHeader id="ai-coding">
-        Shipped conversation design patterns, trust-and-safety architecture, and progress-tracking inside a chat-based AI tutor for the Texas Advanced Computing Center
-      </ProjectHeader>
+      <ProjectHeader id="ai-coding" impact={false} />
       <div className="ai150__about">
         <p>
-          The original Space 150 course bot opened on an intimidating blank dialogue box, answered “I don’t know” with walls of text, and graded student math and code inaccurately. Even with the textbook, labs and exams wired into its API, students drifted back to generic ChatGPT.
+          TACC (Texas Advanced Computing Centre) builds a platform for AI coding interviews for students in aerospace and other engineering domains. It has writing, evaluating, and deploying prompts for large language models. I worked to radically overhaul the tutor from an MVP to a polished product over a span of 5 months, informed by extensive research including real user testing sessions with prompt engineers and AI developers.
         </p>
         <p>
-          The redesign replaces stateless Q&amp;A with a calm, scaffolded learning system grounded strictly in the Space 150 curriculum, with progressive Easy to Hard mastery tracking.
+          Now one of the biggest AI coding tutors in Texas campuses, it boasts a comprehensive design system that includes brand, web, product visual language, and a radically novel APIs boundaries, testing rubric and progress tracking experience purpose-built for highly scientific engineering consistent learning.
         </p>
       </div>
-      <ol className="ai150__pillars">
-        {PILLARS.map((p, i) => (
-          <li key={p.t}>
-            <span className="ai150__num">0{i + 1}</span>
-            <div><strong>{p.t}</strong><span>{p.d}</span></div>
-          </li>
-        ))}
-      </ol>
       <nav className="ai150__jump" aria-label="Sections">
         {SECTIONS.map((x) => (
           <a key={x.id} href={`#${x.id}`} onClick={jump(x.id)}>

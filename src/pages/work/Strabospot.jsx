@@ -4,6 +4,8 @@ import Sgx3Toggle from "../../components/work/Sgx3Toggle";
 import { ProjectHeader } from "../../components/work/ProjectSummary";
 import CaseStudyGrid, { Ledger, Prose, Stacks } from "../../components/layout/CaseStudyGrid";
 import SlideDeck, { arrange } from "../../components/work/SlideDeck";
+import { SriMark } from "../../components/layout/PageShell";
+import { StraboSpotFlow, STRABO_SECTIONS, STRABO_PILLARS } from "./StraboSpotCaseStudy";
 
 import str5 from "../../assets/str5.jpg";
 import str6 from "../../assets/str6.jpg";
@@ -71,11 +73,8 @@ const CREDITS = [
 ];
 
 const CHAPTERS = [
-  { id: "context",  label: "Context" },
   { id: "problem",  label: "Problem" },
   { id: "tradeoff", label: "Tradeoff" },
-  { id: "solution", label: "Solution" },
-  { id: "impact",   label: "Impact" },
   { id: "deck",     label: "Client deck" },
 ];
 
@@ -193,86 +192,75 @@ const STORY = [
       ["Virality versus restriction", "field trip documents are inherently shareable, but field data has restricted scientific value. I made sharing permissioned by default."],
     ]} />
   </div> },
-  { id: "solution", content: <div className="deck__text">
-    <h3 className="deck__title">Solution</h3>
-    <Prose>
-          <P>Three shipped shifts carried the strategy:</P>
-          </Prose>
-    <Bullets items={[
-      ["Map-first landing", "the search surface opens on the map, with image previews, so the first impression is the visual payload geologists come back for."],
-      ["Image-based filters and unified search", "one search layer, lighter in code, with filters that match how geologists actually look for things (image type, rock color, field site, date range)."],
-    ]} />
-  </div> },
-  { content: <div className="deck__text">
-    <h3 className="deck__title">Solution</h3>
-    <Bullets items={[
-      ["Gallery-to-document pipeline", "the image gallery sits adjacent to the field-trip document generator; a user can scroll a trip, select images, and produce the shareable artifact in the same flow. The artifact routes to classes, peers, and LinkedIn directly."],
-      ["Shipped once, consumed everywhere", "one unified search engine, extensible to any new data type without reinventing the layer per feature. The gallery-to-document pipeline uses the same pattern for classroom sharing, peer review, and LinkedIn posts."],
-    ]} />
-  </div> },
-  { id: "impact", content: <div className="deck__text">
-    <h3 className="deck__title">Impact</h3>
-    <Bullets items={[
-      [null, <>All <strong>eight recommendations adopted</strong> by the StraboSpot stakeholder and engineering clients</>],
-      [null, "Prioritized by the StraboSpot team into their roadmap for the following quarter"],
-      [null, <><strong>Unified search layer</strong> reduces per-feature search engineering to one shared pipeline, the groundwork for scaling to new data types without rebuilding</>],
-    ]} />
-  </div> },
-  { content: <div className="deck__text">
-    <h3 className="deck__title">Impact</h3>
-    <Bullets items={[
-      [null, <><strong>Shareable document pipeline</strong> opens a viral loop, geologists sharing field trips to classes, peers, and LinkedIn, pulling new users in through the documents they share</>],
-      [null, <>Framework <strong>reusable across adjacent science-gateway tools</strong> in the SGX3 portfolio</>],
-    ]} />
-    <Prose>
-          <P>
-            I didn't add new features to drive growth. What I did was surface what users already loved doing and make it easy to share. The brief was adoption, measured in new users retained and documents shared outward.
-          </P>
-          </Prose>
-  </div> },
 ];
+
+// Column 1: the project text, sticky beside the image flow (same layout as AI Coding).
+function Rail() {
+  const jump = (id) => (e) => {
+    e.preventDefault();
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+  return (
+    <aside className="stacks-col stacks-col--1 ai150__rail">
+      <div className="ai150__sri"><SriMark /></div>
+      <ProjectHeader id="strabospot" live="https://strabospot.org" />
+      <div className="ai150__about">
+        <p>
+          Field geologists love dense, colour-coded structural maps, and they scout outcrop photos before they head out. StraboSpot hid unit colours behind deep menus, took 12 or more clicks and a back-button loop to browse a location's photos, and buried field trip export 12 steps inside a project.
+        </p>
+        <p>
+          The redesign shows geologic unit colours on first load, brings photo browsing from 12 clicks to 1, and puts each geologist's name on shared photos, so the field trips people already share with classes and colleagues bring new users in.
+        </p>
+      </div>
+      <ol className="ai150__pillars">
+        {STRABO_PILLARS.map((p, i) => (
+          <li key={p.t}>
+            <span className="ai150__num">0{i + 1}</span>
+            <div><strong>{p.t}</strong><span>{p.d}</span></div>
+          </li>
+        ))}
+      </ol>
+      <nav className="ai150__jump" aria-label="Sections">
+        {STRABO_SECTIONS.map((x) => (
+          <a key={x.id} href={`#${x.id}`} onClick={jump(x.id)}>
+            <span className="ai150__num">{x.n}</span> {x.t}
+          </a>
+        ))}
+        <a href="#where-it-started" onClick={jump("where-it-started")}>
+          <span className="ai150__num">06</span> Where It Started
+        </a>
+      </nav>
+    </aside>
+  );
+}
 
 export default function StraboSpot() {
   return (
-    <CaseStudyGrid chapters={CHAPTERS}>
+    <>
       <Sgx3Toggle active="strabospot" />
-      <Hero />
-      <EvidenceLinks />
+      <div className="stacks-grid ai150">
+        <Rail />
+        <div className="ai150__flow">
+          <StraboSpotFlow />
+        </div>
+      </div>
 
-      <main style={{ display: "flex", flexDirection: "column", gap: "var(--padding-big)" }}>
-        <Section id="context" title="Context">
-          <Prose>
-          <P>
-            StraboSpot is a geospatial data platform used by over 12,000 geologists to document and interpret field observations. Over a decade of expert use, it had accumulated analytical depth that most new users never discovered. The platform served its loyal base; its growth curve was flat.
-          </P>
-          <P>
-            The engagement was discovery and validation research. The ask: find the lever that would scale adoption and retention beyond the existing expert cohort.
-          </P>
-          </Prose>
-        </Section>
-
-
-
-
-
-        <Section id="deck" title="Client deck">
-          <SlideDeck label="StraboSpot client deck" slides={arrange(DECK, STORY, [["problem", [str5, str6, str7, str8]], ["tradeoff", [str11]], ["solution", [str13, str14, str15, str16, str17, str18, str19, str20]]])} />
-        </Section>
-      </main>
-
-      <style>{`
-        @media (max-width: 760px) {
-          .str-role-grid {
-            grid-template-columns: 1fr !important;
-          }
-        }
-
-        @media (max-width: 640px) {
-          body {
-            overflow-x: hidden;
-          }
-        }
-      `}</style>
-    </CaseStudyGrid>
+      {/* The earlier story, kept as an appendix: problem, tradeoff and the client deck. */}
+      <section id="where-it-started" className="ai150-appendix" aria-labelledby="where-it-started-title">
+        <div className="stacks-grid ai150-appendix__head">
+          <h2 id="where-it-started-title" className="stacks-col stacks-col--x ai150-appendix__title">
+            Where It Started: Early Iterations and Stakeholder Touchpoints
+          </h2>
+        </div>
+        <CaseStudyGrid chapters={CHAPTERS}>
+          <main style={{ display: "flex", flexDirection: "column", gap: "var(--padding-big)" }}>
+            <Section id="deck" title="Client deck">
+              <EvidenceLinks />
+              <SlideDeck label="StraboSpot client deck" slides={arrange(DECK, STORY, [["problem", [str5, str6, str7, str8]], ["tradeoff", [str11, str13, str14, str15, str16, str17, str18, str19, str20]]])} />
+            </Section>
+          </main>
+        </CaseStudyGrid>
+      </section>
+    </>
   );
 }

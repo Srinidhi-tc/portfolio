@@ -2,6 +2,7 @@
 @import "./styles/utilities.css";
 @import "tailwindcss" source(none);
 @source "./pages/work/Space150CaseStudy.tsx";
+@source "./pages/work/StraboSpotCaseStudy.tsx";
 
 * {
   box-sizing: border-box;

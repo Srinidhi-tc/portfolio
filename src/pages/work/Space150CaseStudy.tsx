@@ -34,9 +34,9 @@ const C = {
   hitl: "#B4532A", // human-in-the-loop accent (terracotta)
 };
 
-const MONO = "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace";
-const SANS = "'Inter', ui-sans-serif, system-ui, sans-serif";
-const DASH = `1px dashed ${C.dash}`;
+const MONO = "'SF Mono', ui-monospace, SFMono-Regular, Menlo, monospace";
+const SANS = "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Inter', sans-serif";
+const DASH = "1px solid rgba(0,0,0,0.08)"; // macOS hairline
 
 const CHIP = {
   gold: { bg: "#F6EFE0", fg: "#7A5C1E", bd: "#E5D4AC" },
@@ -142,19 +142,38 @@ function Frame({
 /* ───────────────────────── primitives ───────────────────────── */
 
 /** A window of the larger product UI. Sharp corners; cropped by the frame where positioned off-canvas. */
-const Win = ({ style, children, shadow = true }: { style: React.CSSProperties; children: React.ReactNode; shadow?: boolean }) => (
-  <div
-    className="absolute flex flex-col"
-    style={{
-      background: C.paper,
-      border: "1px solid rgba(13,14,18,0.10)",
-      boxShadow: shadow ? "0 2px 6px -2px rgba(13,14,18,0.06), 0 32px 64px -16px rgba(13,14,18,0.14)" : "none",
-      ...style,
-    }}
-  >
-    {children}
-  </div>
+const Lights = () => (
+  <span className="flex items-center gap-2" aria-hidden>
+    {["#FF5F56", "#FFBD2E", "#27C93F"].map((c) => (
+      <span key={c} className="h-3 w-3 rounded-full" style={{ background: c, boxShadow: "inset 0 0 0 0.5px rgba(0,0,0,0.15)" }} />
+    ))}
+  </span>
 );
+
+/** A macOS window of the larger product UI: traffic-light titlebar, 10px corners, hairline edge; cropped by the frame where positioned off-canvas. */
+const Win = ({ style, children, shadow = true, chrome }: { style: React.CSSProperties; children: React.ReactNode; shadow?: boolean; chrome?: boolean }) => {
+  const bar = chrome ?? (shadow && style.top !== -1);
+  return (
+    <div
+      className="absolute flex flex-col overflow-hidden"
+      style={{
+        background: C.paper,
+        fontFamily: SANS,
+        borderRadius: 10,
+        border: "0.5px solid rgba(0,0,0,0.18)",
+        boxShadow: shadow ? "0 0 0 0.5px rgba(0,0,0,0.06), 0 22px 70px rgba(0,0,0,0.22)" : "none",
+        ...style,
+      }}
+    >
+      {bar ? (
+        <div className="flex h-[38px] shrink-0 items-center px-4" style={{ background: "rgba(246,246,246,0.8)", backdropFilter: "blur(20px)", borderBottom: DASH }}>
+          <Lights />
+        </div>
+      ) : null}
+      {children}
+    </div>
+  );
+};
 
 const Micro = ({ children, color = C.label }: { children: React.ReactNode; color?: string }) => (
   <div className="text-[11px] font-medium uppercase" style={{ letterSpacing: "0.06em", color }}>
@@ -163,7 +182,7 @@ const Micro = ({ children, color = C.label }: { children: React.ReactNode; color
 );
 
 const Pill = ({ children }: { children: React.ReactNode }) => (
-  <span className="inline-flex items-center whitespace-nowrap px-2.5 py-[3px] text-[11px]" style={{ fontFamily: MONO, background: "#F0ECE3", border: "1px solid #E2DDD2", color: C.muted, borderRadius: 3 }}>
+  <span className="inline-flex items-center whitespace-nowrap px-2.5 py-[3px] text-[11px]" style={{ fontFamily: MONO, background: "#F0ECE3", border: "1px solid #E2DDD2", color: C.muted, borderRadius: 5 }}>
     {children}
   </span>
 );
@@ -182,19 +201,19 @@ const VarChip = ({ name, tone }: { name: string; tone: Tone }) => (
 );
 
 const Tag = ({ tone, children }: { tone: Tone; children: React.ReactNode }) => (
-  <span className="inline-flex items-center gap-1.5 whitespace-nowrap px-2 py-[3px] text-[11px] font-medium" style={{ background: CHIP[tone].bg, color: CHIP[tone].fg, border: `1px solid ${CHIP[tone].bd}`, borderRadius: 3 }}>
+  <span className="inline-flex items-center gap-1.5 whitespace-nowrap px-2 py-[3px] text-[11px] font-medium" style={{ background: CHIP[tone].bg, color: CHIP[tone].fg, border: `1px solid ${CHIP[tone].bd}`, borderRadius: 5 }}>
     {children}
   </span>
 );
 
 const BtnPrimary = ({ children }: { children: React.ReactNode }) => (
-  <button type="button" className="whitespace-nowrap text-[12.5px] font-medium" style={{ background: C.obsidian, color: C.paper, padding: "8px 14px", borderRadius: 4, border: `1px solid ${C.obsidian}` }}>
+  <button type="button" className="whitespace-nowrap text-[12.5px] font-medium" style={{ background: C.obsidian, color: C.paper, padding: "5px 12px", borderRadius: 6, border: `1px solid ${C.obsidian}` }}>
     {children}
   </button>
 );
 
 const BtnSand = ({ children }: { children: React.ReactNode }) => (
-  <button type="button" className="whitespace-nowrap text-[12.5px] font-medium" style={{ background: "#F2EDE2", color: "#27272A", padding: "8px 14px", borderRadius: 4, border: "1px solid #DFD8C8" }}>
+  <button type="button" className="whitespace-nowrap text-[12.5px] font-medium" style={{ background: "#F2EDE2", color: "#27272A", padding: "5px 12px", borderRadius: 6, border: "0.5px solid rgba(0,0,0,0.2)", boxShadow: "0 1px 1px rgba(0,0,0,0.06)" }}>
     {children}
   </button>
 );
@@ -305,7 +324,7 @@ function Card01() {
 }
 
 const BotMark = () => (
-  <span className="flex h-7 w-7 shrink-0 items-center justify-center text-[10px] font-semibold" style={{ background: C.obsidian, color: C.gold, fontFamily: MONO, borderRadius: 3 }}>
+  <span className="flex h-7 w-7 shrink-0 items-center justify-center text-[10px] font-semibold" style={{ background: C.obsidian, color: C.gold, fontFamily: MONO, borderRadius: 5 }}>
     150
   </span>
 );
@@ -330,7 +349,7 @@ function Card02() {
             <Dot /> 200 OK
           </span>
           <span>148 ms</span>
-          <span className="ml-2 flex h-6 w-6 items-center justify-center text-[15px]" style={{ color: C.muted, border: `1px solid ${C.hair}`, borderRadius: 3 }} aria-label="Close">
+          <span className="ml-2 flex h-6 w-6 items-center justify-center text-[15px]" style={{ color: C.muted, border: `1px solid ${C.hair}`, borderRadius: 5 }} aria-label="Close">
             ×
           </span>
         </div>
@@ -357,7 +376,7 @@ function Card02() {
         <div className="mt-3 flex flex-col">
           {sources.map((s, i) => (
             <div key={s.name} className="flex items-center gap-3 bg-white px-3 py-2.5" style={{ border: `1px solid ${C.hair}`, borderTop: i ? "none" : `1px solid ${C.hair}` }}>
-              <span className="flex h-7 w-7 items-center justify-center" style={{ background: CHIP[s.tone].bg, border: `1px solid ${CHIP[s.tone].bd}`, borderRadius: 3 }}>
+              <span className="flex h-7 w-7 items-center justify-center" style={{ background: CHIP[s.tone].bg, border: `1px solid ${CHIP[s.tone].bd}`, borderRadius: 5 }}>
                 <svg width="13" height="13" viewBox="0 0 14 14" aria-hidden>
                   <path d="M3 2h6l2 2v8H3z" fill="none" stroke={CHIP[s.tone].fg} strokeWidth="1.1" />
                   <path d="M5 6.5h4M5 8.5h4M5 10.5h2.5" stroke={CHIP[s.tone].fg} strokeWidth="1.1" />
@@ -527,7 +546,7 @@ function Card03() {
   return (
     <Win style={{ left: 60, right: 60, top: 96, bottom: 70 }}>
       <div className="flex items-center gap-3 px-6 py-4">
-        <span className="flex h-7 w-7 items-center justify-center text-[10px] font-semibold" style={{ background: "#F0ECE3", border: "1px solid #E2DDD2", color: C.muted, borderRadius: 3 }}>
+        <span className="flex h-7 w-7 items-center justify-center text-[10px] font-semibold" style={{ background: "#F0ECE3", border: "1px solid #E2DDD2", color: C.muted, borderRadius: 5 }}>
           ST
         </span>
         <div>
@@ -607,7 +626,7 @@ function Card04() {
             className="flex items-start gap-3 p-4"
             style={{ background: i === 0 ? "#FFFFFF" : C.sand, border: `1px solid ${i === 0 ? C.obsidian : C.hair}`, boxShadow: i === 0 ? "0 0 0 3px rgba(20,21,24,0.06)" : "none" }}
           >
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center text-[12px]" style={{ fontFamily: MONO, background: CHIP[p.tone].bg, color: CHIP[p.tone].fg, border: `1px solid ${CHIP[p.tone].bd}`, borderRadius: 3 }}>
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center text-[12px]" style={{ fontFamily: MONO, background: CHIP[p.tone].bg, color: CHIP[p.tone].fg, border: `1px solid ${CHIP[p.tone].bd}`, borderRadius: 5 }}>
               {p.icon}
             </span>
             <div className="min-w-0">
@@ -629,7 +648,7 @@ function Card04() {
           <span className="text-[13.5px]" style={{ color: C.faint }}>
             Ask about orbits, or choose a path above…
           </span>
-          <span className="ml-auto flex h-7 w-7 items-center justify-center text-[12px]" style={{ background: C.obsidian, color: C.paper, borderRadius: 3 }}>
+          <span className="ml-auto flex h-7 w-7 items-center justify-center text-[12px]" style={{ background: C.obsidian, color: C.paper, borderRadius: 5 }}>
             ↑
           </span>
         </div>
@@ -642,7 +661,7 @@ function Card04() {
         <span className="flex items-center gap-1.5 text-[12.5px]" style={{ color: C.muted }}>
           <Check /> Q1, Compute v_circ at 400 km — correct
         </span>
-        <span className="ml-auto px-3.5 py-[6px] text-[12.5px] font-medium" style={{ background: CHIP.gold.bg, color: CHIP.gold.fg, border: `1px solid ${CHIP.gold.bd}`, borderRadius: 3 }}>
+        <span className="ml-auto px-3.5 py-[6px] text-[12.5px] font-medium" style={{ background: CHIP.gold.bg, color: CHIP.gold.fg, border: `1px solid ${CHIP.gold.bd}`, borderRadius: 5 }}>
           Next: Now write the Python loop to plot altitude vs. velocity →
         </span>
       </div>
@@ -676,7 +695,7 @@ function Card05() {
             ["Hint", "≤ 1 Nudge"],
             ["Status", "Mastered"],
           ].map(([k, v]) => (
-            <span key={k} className="flex items-center gap-1.5 bg-white px-2 py-[5px] text-[11.5px]" style={{ border: `1px solid ${C.hair}`, borderRadius: 3 }}>
+            <span key={k} className="flex items-center gap-1.5 bg-white px-2 py-[5px] text-[11.5px]" style={{ border: `1px solid ${C.hair}`, borderRadius: 5 }}>
               <span style={{ color: C.label }}>{k}:</span>
               <span className="font-medium" style={{ color: C.ink }}>
                 {v}
@@ -2004,7 +2023,7 @@ function CodeAnswer({ mode }: { mode: "light" | "dark" }) {
         </span>
         <span className="ml-auto flex gap-2">
           {["Copy", "▶ Run"].map((b) => (
-            <span key={b} className="px-3 py-1.5 text-[11.5px]" style={{ background: t.btn, color: t.text, border: `1px solid ${t.border}`, borderRadius: 3 }}>
+            <span key={b} className="px-3 py-1.5 text-[11.5px]" style={{ background: t.btn, color: t.text, border: `1px solid ${t.border}`, borderRadius: 5 }}>
               {b}
             </span>
           ))}
@@ -2462,7 +2481,7 @@ function LandingPage() {
         </span>
         <span className="ml-auto flex items-center gap-4 text-[12px]">
           <span style={{ color: C.ink }}>Log in</span>
-          <span className="px-3 py-1.5 font-medium" style={{ border: `1px solid ${C.obsidian}`, color: C.ink, borderRadius: 3 }}>
+          <span className="px-3 py-1.5 font-medium" style={{ border: `1px solid ${C.obsidian}`, color: C.ink, borderRadius: 5 }}>
             Sign up
           </span>
         </span>
@@ -2640,3 +2659,7 @@ export function Space150Flow() {
     </div>
   );
 }
+
+/* Shared with the StraboSpot case study. */
+export { C, MONO, SANS, DASH, CHIP, Frame, Win, Micro, Pill, Dot, Tag, BtnPrimary, BtnSand, Check, Rule };
+export type { Tone };

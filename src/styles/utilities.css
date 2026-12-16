@@ -2377,3 +2377,15 @@ body::before {
 .home-v2__work .home-item__link { align-items: flex-start; text-align: left; }
 .home-v2__work .home-item__objrow { justify-content: flex-start; }
 .home-quests__line { justify-self: start; text-align: left; }
+
+/* v7: the heat spills past the bar and fades out softly on every side, so it
+   never reads as a rectangle; the rail leaves room for the Sri mark. */
+.topnav > .primary-nav__heat {
+  inset: calc(var(--space-m) * -1) calc(var(--space-l) * -1);
+  width: calc(100% + var(--space-l) * 2); height: calc(100% + var(--space-m) * 2);
+  --fade-x: linear-gradient(to right, transparent, #000 var(--space-l), #000 calc(100% - var(--space-l)), transparent);
+  --fade-y: linear-gradient(to bottom, transparent, #000 var(--space-m), #000 calc(100% - var(--space-m)), transparent);
+  -webkit-mask-image: var(--fade-x), var(--fade-y); -webkit-mask-composite: source-in;
+          mask-image: var(--fade-x), var(--fade-y); mask-composite: intersect;
+}
+.ai150__rail { padding-top: var(--space-m); margin-top: calc(var(--space-m) * -1); }

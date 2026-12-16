@@ -81,10 +81,10 @@ function Heat({ live }) {
       if (reduced() || !live.current) return;
       const r = cv.getBoundingClientRect();
       const cx = e.clientX - r.left, cy = e.clientY - r.top;
-      const R = 22;                                   // a small blob, not the whole button
+      const R = 30;                                   // a soft round blob
       for (let y = Math.max(0, (cy - R) | 0); y < Math.min(s.h, cy + R); y++) {
         for (let x = Math.max(0, (cx - R) | 0); x < Math.min(s.w, cx + R); x++) {
-          const d = ((x - cx) / R) ** 2 + ((y - cy) / (R * 0.8)) ** 2;
+          const d = ((x - cx) / R) ** 2 + ((y - cy) / R) ** 2;
           if (d < 1) {
             const i = y * s.w + x;
             s.heat[i] = Math.min(1, s.heat[i] + 0.09 * (1 - d) ** 2);

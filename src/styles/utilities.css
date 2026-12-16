@@ -2340,3 +2340,29 @@ body::before {
   .topnav__link:first-child { margin-left: 0; }
 }
 .home-v2__links .icon-links { position: relative; top: 3px; }
+
+/* ==========================================================================
+   Top nav, v5: documentation-style. Body-size words, grey at rest, the
+   current page in ink with a 1px rule under it that slides to the word
+   clicked. A hairline under the whole bar. No pill, no fill.
+   ========================================================================== */
+.topnav { border-bottom: 1px solid var(--border); padding-bottom: 0; }
+.topnav__link,
+.topnav__link:first-child {
+  height: var(--space-l); padding: 0; margin: 0; border-radius: 0; overflow: visible;
+  font-size: var(--type-base); font-weight: var(--weight-medium, 500); line-height: var(--space-m);
+  letter-spacing: 0;
+}
+.topnav__label, .topnav__link[aria-current="page"] .topnav__label { color: var(--text-secondary); }
+.topnav__link:hover .topnav__label, .topnav__link:focus-visible .topnav__label,
+.topnav__link[aria-current="page"] .topnav__label { color: var(--text-primary); }
+.topnav__pill {
+  background: var(--text-primary) !important; box-shadow: none !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+  border-radius: 0; height: 1px !important; margin-top: -1px;
+  transition: transform var(--slide-ms) cubic-bezier(.2,.7,.2,1), width var(--slide-ms) cubic-bezier(.2,.7,.2,1);
+}
+.topnav__pill::after { content: none; }
+@media (max-width: 720px) {
+  .topnav__link, .topnav__link:first-child { height: 40px; padding: 0; margin: 0; font-size: var(--type-base); }
+}

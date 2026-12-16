@@ -134,7 +134,7 @@ export default function PrimaryNav() {
     const place = () => {
       const el = refs.current[target];
       if (!el) return setPill(null);
-      setPill({ x: el.offsetLeft, w: el.offsetWidth, h: el.offsetHeight, y: el.offsetTop });
+      setPill({ x: el.offsetLeft, w: el.offsetWidth, h: 1, y: el.offsetTop + el.offsetHeight });
     };
     place();
     window.addEventListener("resize", place);

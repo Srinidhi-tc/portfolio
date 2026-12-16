@@ -41,8 +41,8 @@ const CONTACT = [
 
 // Paragraph 2: facts, the label in bold.
 const FACTS = [
-  { label: "Believes", text: "in data-literacy." },
-  { label: "Loves", text: "cheese, hikes and long drives." },
+  { label: "", text: "I believe in data literacy." },
+  { label: "", text: "Outside design, I love cheese, hikes and long drives." },
 ];
 
 // Logo trail on the intro: one height, scrolling sideways, faded at both ends.
@@ -69,16 +69,16 @@ function LogoTrail() {
   );
 }
 
-// Work: in this order. StraboSpot shows by default, after Tutor.
+// Work: in this order.
 const WORK = [
   { id: "strabospot",         title: "StraboSpot" },
   { id: "microsoft",          title: "Azure" },
-  { id: "defenseark",         title: "DefenseARK" },
+  { id: "ai-coding",          title: "Tutor" },
 ];
 
 // Behind "More": shown once it is clicked.
 const MORE = [
-  { id: "ai-coding",          title: "Tutor" },
+  { id: "defenseark",         title: "DefenseARK" },
   { id: "psychosis-literacy", title: "Psychosis" },
 ];
 
@@ -220,11 +220,11 @@ export default function Home() {
           </div>
           <div className="home-bio stack home-v2__wide">
             <p>
-              I started in psychology, with a BS, and found my way to design through research. I gained product knowledge at a NY-based startup. Then I did my MS in UX at Purdue, interned in several product design and management roles along the way, and now design human-in-the-loop interfaces for AI and data-dense tools.
+              I started in psychology, with a BS, and found my way to design through research. I gained product knowledge at a NY-based startup. Then I did my MS in UX at Purdue, interned in several product design and management roles along the way. I believe life changes when we reach out to more people, and listen with no judgements. Feel free to reach out on LinkedIn or email.
             </p>
             <ul className="home-facts">
               {FACTS.map(({ label, text }) => (
-                <li key={label}><strong>{label}</strong> {text}</li>
+                <li key={text}>{label && <strong>{label}</strong>} {text}</li>
               ))}
             </ul>
           </div>

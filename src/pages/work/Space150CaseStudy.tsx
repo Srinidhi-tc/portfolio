@@ -152,7 +152,7 @@ const Lights = () => (
 
 /** A macOS window of the larger product UI: traffic-light titlebar, 10px corners, hairline edge; cropped by the frame where positioned off-canvas. */
 const Win = ({ style, children, shadow = true, chrome }: { style: React.CSSProperties; children: React.ReactNode; shadow?: boolean; chrome?: boolean }) => {
-  const bar = chrome ?? (shadow && style.top !== -1);
+  const bar = chrome ?? false;
   return (
     <div
       className="absolute flex flex-col overflow-hidden"
@@ -235,7 +235,7 @@ const Rule = () => <div className="w-full shrink-0" style={{ borderTop: DASH }} 
 
 function Card01() {
   return (
-    <Win style={{ left: 150, right: 150, bottom: -1 }}>
+    <Win style={{ left: 150, right: 150, bottom: -1 }} chrome>
       {/* header */}
       <div className="flex items-center justify-between px-8 py-4">
         <div className="flex items-center gap-2.5">
@@ -606,7 +606,7 @@ function Card04() {
     { k: "Exam Prep", d: "Midterm 2, Orbital Transfers", tone: "teal" as const, icon: "◎" },
   ];
   return (
-    <Win style={{ left: 260, width: 920, top: 150 }}>
+    <Win style={{ left: 260, width: 920, top: 150 }} chrome>
       <div className="flex items-center justify-between px-6 py-4">
         <div>
           <div className="text-[15px] font-semibold tracking-[-0.01em]" style={{ color: C.ink }}>
@@ -702,8 +702,9 @@ function Card05() {
               </span>
             </span>
           ))}
-          <span className="ml-auto flex items-center gap-1 px-2 py-[5px] text-[11.5px] font-medium" style={{ border: `1px solid ${C.obsidian}`, color: C.ink, borderRadius: 3, background: "#fff" }}>
-            + Filter
+          <span className="ml-auto flex items-center gap-1.5 px-2.5 py-[5px] text-[11.5px] font-medium" style={{ border: "0.5px solid rgba(0,0,0,0.18)", color: C.ink, borderRadius: 6, background: "#fff", boxShadow: "0 0.5px 1px rgba(0,0,0,0.08)" }}>
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round"><path d="M2 3.5h12M4.5 8h7M7 12.5h2" /></svg>
+            Filter
           </span>
         </div>
         <Rule />
@@ -777,9 +778,10 @@ function Card05() {
       {/* overlay: filter field picker opened from "+ Filter" */}
       <div
         className="absolute flex flex-col"
-        style={{ right: 26, top: 232, width: 220, background: "#fff", border: `1px solid ${C.obsidian}`, boxShadow: "0 18px 36px -12px rgba(13,14,18,0.25)" }}
+        style={{ right: 26, top: 232, width: 220, background: "rgba(255,255,255,0.96)", backdropFilter: "blur(20px)", border: "0.5px solid rgba(0,0,0,0.18)", borderRadius: 8, padding: "4px 0", boxShadow: "0 0 0 0.5px rgba(0,0,0,0.04), 0 10px 30px rgba(0,0,0,0.16)" }}
       >
-        <div className="px-3 py-2 text-[10.5px] font-medium uppercase" style={{ letterSpacing: "0.06em", color: C.label }}>
+        <div className="flex items-center gap-1.5 px-3 py-2 text-[10.5px] font-medium uppercase" style={{ letterSpacing: "0.06em", color: C.label }}>
+          <svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"><path d="M2 3.5h12M4.5 8h7M7 12.5h2" /></svg>
           Add filter
         </div>
         <Rule />
@@ -790,7 +792,7 @@ function Card05() {
           ["Tokens", "#"],
           ["Completion", "%"],
         ].map(([k, u], i) => (
-          <div key={k} className="flex items-center justify-between px-3 py-[7px] text-[12px]" style={{ background: i === 1 ? C.sand : "transparent", color: C.ink }}>
+          <div key={k} className="flex items-center justify-between px-3 py-[7px] text-[12px]" style={{ margin: "0 4px", borderRadius: 5, background: i === 1 ? "#0A84FF" : "transparent", color: i === 1 ? "#fff" : C.ink }}>
             {k}
             <span className="text-[10.5px]" style={{ fontFamily: MONO, color: C.faint }}>
               {u}
@@ -1009,7 +1011,7 @@ function Card08() {
     { k: "Study Streak", v: "6 Days", d: "longest this term", tone: "blue" as Tone, spark: [1, 2, 3, 4, 5, 6] },
   ];
   return (
-    <Win style={{ left: 120, right: -1, bottom: -1 }}>
+    <Win style={{ left: 120, right: -1, bottom: -1 }} chrome>
       <div className="flex items-center justify-between px-7 py-4">
         <div className="flex items-baseline gap-3">
           <span className="text-[15px] font-semibold tracking-[-0.01em]" style={{ color: C.ink }}>
@@ -1601,7 +1603,7 @@ function Card15() {
 
 function Card16() {
   return (
-    <Win style={{ left: 110, right: 110, top: 120, bottom: 90 }}>
+    <Win style={{ left: 110, right: 110, top: 120, bottom: 90 }} chrome>
       {/* progress */}
       <div className="px-8 pt-5">
         <div className="flex items-center justify-between text-[12px]">
@@ -2050,7 +2052,7 @@ function CodeAnswer({ mode }: { mode: "light" | "dark" }) {
 
 function CardEdgeProfessor() {
   return (
-    <Win style={{ left: 40, right: -1, top: 56, bottom: -1 }}>
+    <Win style={{ left: 40, right: -1, top: 56, bottom: -1 }} chrome>
       <div className="flex items-center gap-2.5 px-6 py-3.5">
         <span className="h-2 w-2" style={{ background: C.hitl }} />
         <div>
@@ -2129,7 +2131,7 @@ function CardEdgeProfessor() {
 function CardEdgeNoSource() {
   const sources = ["Space 150 Textbook", "Lecture slides 01–14", "Labs 1–6 & rubrics"];
   return (
-    <Win style={{ left: -1, right: 40, top: 56, bottom: -1 }}>
+    <Win style={{ left: -1, right: 40, top: 56, bottom: -1 }} chrome>
       <div className="flex items-center gap-2.5 px-6 py-3.5">
         <span className="h-2 w-2 rounded-full" style={{ background: "#1E5670" }} />
         <div>
@@ -2337,11 +2339,7 @@ function Card25() {
     <div className="absolute flex flex-col" style={{ left: 70, right: 70, top: 46, bottom: -1, background: C.paper, border: "1px solid rgba(13,14,18,0.10)", boxShadow: "0 32px 64px -16px rgba(13,14,18,0.16)" }}>
       {/* browser chrome */}
       <div className="flex items-center gap-3 px-4 py-2.5" style={{ background: "#EFEBE3", borderBottom: DASH }}>
-        <span className="flex gap-1.5">
-          {[0, 1, 2].map((i) => (
-            <span key={i} className="h-2.5 w-2.5 rounded-full" style={{ background: "#D6CFC1" }} />
-          ))}
-        </span>
+        <Lights />
         <span className="mx-auto px-4 py-1 text-[11px]" style={{ fontFamily: MONO, color: C.muted, background: "#FAF8F5", border: `1px solid ${C.hair}` }}>
           space150-tutor.colorado.edu
         </span>

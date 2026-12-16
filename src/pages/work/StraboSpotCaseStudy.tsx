@@ -1,7 +1,10 @@
 /* StraboSpot case study: 20 cards in the same frame system as the Space 150 page.
    Metrics in [brackets] are placeholders until real numbers replace them. */
 import React, { useEffect, useId, useState } from "react";
-import { C, MONO, SANS, DASH, CHIP, Frame, Win, Micro, Pill, Tag, BtnPrimary, BtnSand, Check, Rule } from "./Space150CaseStudy";
+import { C, MONO, SANS, DASH, CHIP, Frame, Win as BaseWin, Micro, Pill, Tag, BtnPrimary, BtnSand, Check, Rule } from "./Space150CaseStudy";
+
+/* StraboSpot keeps traffic lights on every floating window. */
+const Win = (p: React.ComponentProps<typeof BaseWin>) => <BaseWin {...p} chrome={p.chrome ?? ((p.shadow ?? true) && p.style.top !== -1)} />;
 
 /* ───────────────────────── geology tokens ───────────────────────── */
 

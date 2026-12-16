@@ -1,6 +1,6 @@
-// Hearts of Insomnia: the header and brief, then every picture with one
-// friendly line under it, narrating the build in order.
-import GalleryGrid from "../../components/layout/GalleryGrid";
+// Hearts of Insomnia: side-quest template. The story in column 1, every
+// picture in columns 2 to 4 at a width its pixels can carry.
+import RailPage from "../../components/work/RailPage";
 import heart1 from "../../assets/heart1.png";
 import heart3 from "../../assets/heart3.png";
 import heart4 from "../../assets/heart4.png";
@@ -14,67 +14,27 @@ import heart11 from "../../assets/heart11.png";
 import heart12 from "../../assets/heart12.png";
 
 const STORY = [
-  { src: heart1, line: "This began on sleepless nights, with racing thoughts and a heartbeat you can feel." },
-  { src: heart3, line: "Early sketches had sensors, light and sound; we kept only what the heart really needed." },
-  { src: heart4, line: "Most of the time it should just be a bedside lamp, not another health dashboard." },
-  { src: heart5, line: "Then the prototype got messy: wires, LEDs, audio and jumpy sensor readings." },
-  { src: heart6, line: "We tuned it so every little flicker in the signal wouldn't feel like an alarm." },
-  { src: heart7, line: "Fitting the electronics inside while keeping a real heart shape took many rounds." },
-  { src: heart8, line: "Printing showed a seam we hadn't seen on screen, so we kept printing and adjusting." },
-  { src: heart9, line: "The pedestal grew from a plain support into part of the piece, hiding every wire." },
-  { src: heart10, line: "Light became the language: five soft phases, from ordinary lamp to something you notice." },
-  { src: heart11, line: "Sound moved into its own interactive layer, so we could actually tune it." },
-  { src: heart12, line: "We also tried a tiny heart keychain, just to see it leave the nightstand." },
+  { src: heart1, alt: "This began on sleepless nights, with racing thoughts and a heartbeat you can feel." },
+  { src: heart3, alt: "Early sketches had sensors, light and sound; we kept only what the heart really needed." },
+  { src: heart4, alt: "Most of the time it should just be a bedside lamp, not another health dashboard." },
+  { src: heart5, alt: "Then the prototype got messy: wires, LEDs, audio and jumpy sensor readings." },
+  { src: heart6, alt: "We tuned it so every little flicker in the signal wouldn't feel like an alarm." },
+  { src: heart7, alt: "Fitting the electronics inside while keeping a real heart shape took many rounds." },
+  { src: heart8, alt: "Printing showed a seam we hadn't seen on screen, so we kept printing and adjusting." },
+  { src: heart9, alt: "The pedestal grew from a plain support into part of the piece, hiding every wire." },
+  { src: heart10, alt: "Light became the language: five soft phases, from ordinary lamp to something you notice." },
+  { src: heart11, alt: "Sound moved into its own interactive layer, so we could actually tune it." },
+  { src: heart12, alt: "We also tried a tiny heart keychain, just to see it leave the nightstand." },
 ];
-
-const brief = {
-  fontSize: "var(--type-base)",
-  color: "var(--text-secondary)",
-  marginBottom: "var(--padding-small)",
-  maxWidth: 640,
-  lineHeight: "var(--leading-body)",
-};
 
 export default function HeartsOfInsomnia() {
   return (
-    <GalleryGrid>
-      <div style={{ color: "var(--text-primary)", margin: "0 auto" }}>
-        <header style={{ marginBottom: "var(--padding-big)" }}>
-          <p className="fine-print fine-print--eyebrow" style={{ marginBottom: "var(--padding-small)" }}>
-            Physical Computing ▴ Emotional Design
-          </p>
-          <h1
-            style={{
-              fontSize: "var(--type-base)",
-              fontWeight: "var(--weight-bold)",
-              lineHeight: "var(--leading-heading)",
-              marginBottom: "var(--padding-small)",
-            }}
-          >
-            Hearts of Insomnia
-          </h1>
-          <p style={brief}>CHI 2026 ▴ Interactive Demo</p>
-          <p style={{ ...brief, marginBottom: 0 }}>
-            What if a bedside lamp could notice when the body starts to change,
-            without turning the moment into another notification?
-          </p>
-        </header>
-
-        <main style={{ display: "flex", flexDirection: "column", gap: "var(--padding-big)" }}>
-          {STORY.map(({ src, line }) => (
-            <figure key={src} style={{ margin: 0 }}>
-              <img
-                src={src}
-                alt={line}
-                style={{ width: "100%", borderRadius: "var(--radius)", display: "block", marginBottom: "var(--padding-small)" }}
-              />
-              <figcaption style={{ fontSize: "var(--type-base)", lineHeight: "var(--leading-body)", color: "var(--text-secondary)", maxWidth: 640 }}>
-                {line}
-              </figcaption>
-            </figure>
-          ))}
-        </main>
-      </div>
-    </GalleryGrid>
+    <RailPage title="Hearts of Insomnia" org="CHI 2026 ▴ Interactive Demo" photos={STORY}>
+      <p>I built it from scratch. It began as a robotics project, but I wanted to build a night lamp with a better purpose: something people would use to understand their own heart.</p>
+      <p>It could help people with insomnia or heart rate issues like tachycardia, and help caretakers in the ICU monitor their patients. It started as an upstream marketing idea for a heart medicine.</p>
+      <p>I built it with Arduino and Python, worked with engineering teams to increase the accuracy of the readings, and tested it at the Purdue Build Expo.</p>
+      <p>People don't like to display their heart rate in public: 1 in 5 people we met asked for a curtain to be drawn around it. So I also prototyped a keychain and a mobile app for more privacy.</p>
+      <p>I documented it in a paper and submitted it to CHI 2026 as an interactive demo. My teammate Bri synced the multimodal sensor data and helped with the lamp's visual and audio outputs.</p>
+    </RailPage>
   );
 }

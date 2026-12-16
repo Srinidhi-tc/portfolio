@@ -90,7 +90,7 @@ function snapImages(root) {
 export default function PageShell() {
   const { pathname } = useLocation();
   const [slot, setSlot] = useState(null);
-  const isHome = ["/", "/work", "/work/", "/gallery", "/gallery/"].includes(pathname);
+  const isHome = ["/", "/work", "/work/", "/gallery", "/gallery/", "/side-quests", "/side-quests/", "/about", "/about/"].includes(pathname);
 
   useEffect(() => {
     window.scrollTo(0, 0);

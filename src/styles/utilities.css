@@ -2187,3 +2187,95 @@ body::before {
   .home-logos { width: 100%; gap: var(--space-s) var(--space-m); }
 }
 .home-facts { gap: var(--space-s); }
+
+/* Side quests (RailPage): the AI Coding layout with photos. Six tracks in
+   columns 2 to 4; each photo spans 2, 3 or 6 by its own pixel width and is
+   never drawn wider than it is. Thin gap, sharp corners, no captions. */
+.rail-flow { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-s); align-items: start; }
+.rail-photo { margin: 0; display: flex; justify-content: center; }
+.rail-photo img { display: block; width: 100%; height: auto; border-radius: 0; }
+.ai150__about strong { color: var(--text-primary); }
+@media (max-width: 720px) { .rail-flow { grid-template-columns: minmax(0, 1fr); } .rail-photo { grid-column: 1 !important; } }
+
+/* ==========================================================================
+   Top nav, v3: Sri, Work, Side Quests, About. Big bold words at rest; the
+   thermal hover stays; the current page sits on one small pill that slides
+   to the word clicked.
+   ========================================================================== */
+.home-v2__col { grid-column: 2 / span 2; }
+.topnav {
+  position: relative; display: flex; flex-wrap: wrap; align-items: center;
+  gap: var(--space-s) var(--space-m);
+}
+.topnav__link {
+  position: relative; display: inline-flex; align-items: center;
+  padding: 0 var(--space-s); margin: 0 calc(var(--space-s) * -1);
+  height: var(--space-l); border-radius: 999px;
+  font-size: var(--type-display); font-weight: var(--weight-bold); line-height: var(--space-m);
+  color: var(--text-primary); text-decoration: none; overflow: hidden; z-index: 1;
+}
+.topnav__link:focus-visible { outline: 1px solid var(--link-blue); outline-offset: 2px; }
+.topnav__label { position: relative; z-index: 2; transition: color 200ms ease; }
+.topnav__link[aria-current="page"] .topnav__label { color: #fff; }
+.topnav__pill {
+  position: absolute; left: 0; top: 0; z-index: 0; border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.18), rgba(255,255,255,0) 60%), #1A4A9E;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), inset 0 0 0 1px rgba(255,255,255,0.12), 0 4px 12px rgba(26,74,158,0.35);
+  transition: transform var(--slide-ms) cubic-bezier(.3,1.4,.5,1), width var(--slide-ms) cubic-bezier(.3,1.4,.5,1);
+}
+:root[data-theme="dark"] .topnav__pill { background: linear-gradient(180deg, rgba(255,255,255,0.22), rgba(255,255,255,0) 60%), #2563EB; }
+@media (prefers-reduced-motion: reduce) { .topnav__pill, .topnav__label { transition: none; } }
+
+/* Sri (intro): name, positioning, logo trail; columns 2 and 3. */
+.home-hero { display: flex; flex-direction: column; gap: var(--space-m); padding-top: calc(var(--space-l) * 2); min-height: 0; }
+.home-hero__name {
+  margin: 0; font-size: clamp(48px, 7vw, 96px); line-height: 1; letter-spacing: -0.03em;
+  font-weight: var(--weight-bold); color: var(--text-primary);
+}
+.home-hero__line { margin: 0; font-size: var(--type-display); line-height: var(--space-l); color: var(--text-secondary); max-width: 32ch; }
+.home-hero__line strong { color: var(--text-primary); font-weight: var(--weight-bold); }
+.home-hero__trail { display: flex; flex-direction: column; gap: var(--space-s); padding-top: var(--space-l); }
+.home-hero__label { margin: 0; }
+.logo-trail {
+  overflow: hidden;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+          mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.logo-trail__track { display: flex; width: max-content; animation: logo-trail 28s linear infinite; }
+.logo-trail:hover .logo-trail__track { animation-play-state: paused; }
+.logo-trail__row { list-style: none; margin: 0; padding: 0 var(--space-l) 0 0; display: flex; align-items: center; gap: var(--space-l); }
+.logo-trail .home-logo { height: var(--space-m); }
+@keyframes logo-trail { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .logo-trail__track { animation: none; } }
+
+/* Side Quests: one line above the objects. */
+.home-quests__line { margin: 0; color: var(--text-secondary); }
+
+/* About: the cards, then the informal write-up. */
+.home-about-v3 { min-height: 0; }
+.home-about-v3 .home-bio p { margin: 0; color: var(--text-secondary); }
+.home-about-v3 .home-v2__instax { min-height: 0; padding: var(--space-l) 0; }
+
+/* Footer: the links column keeps the rhythm of the sun-moon and "Thanks for
+   stopping by": one 24px line between each item. */
+.home-v2__links { gap: 0 !important; }
+.home-v2__links > li { margin: 0; }
+.home-v2__links .icon-links { top: 0; }
+.home-v2__links .primary-link { margin: 0; }
+/* v3: the home column is one vertical stack, nav first; nothing may push
+   it wider than columns 2 and 3. */
+.home-v2 .home-v2__col { display: flex; flex-direction: column; min-width: 0; }
+.home-v2 .home-v2__col > * { grid-row: auto; min-width: 0; max-width: 100%; }
+.home-hero__name { font-size: clamp(40px, 4.4vw, 64px); }
+.home-v2__links { min-width: 0; }
+.home-v2__links > li { min-height: var(--space-m); display: flex; justify-content: flex-end; align-items: center; }
+.home-v2__links > li:first-child { height: var(--space-m); margin-bottom: var(--space-m); }
+.home-v2__links .primary-link { flex-direction: row; align-items: center; gap: var(--space-s); line-height: var(--space-m); height: var(--space-m); padding: 0; }
+.home-v2__links .github-stack { gap: 0; }
+.home-v2__links > li:not(:last-child) { height: var(--space-m); min-height: 0; }
+@media (max-width: 720px) {
+  .topnav { flex-wrap: nowrap; gap: var(--space-m); }
+  .topnav__link { font-size: 20px; height: 40px; }
+}
+.topnav__link { white-space: nowrap; }
+@media (max-width: 720px) { .topnav { gap: var(--space-s); justify-content: space-between; } }

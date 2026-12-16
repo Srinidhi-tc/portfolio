@@ -1,21 +1,20 @@
-// PrimaryNav: Work fills column 2, Gallery fills column 3. Each is a grey,
-// square-cornered button that sits between the same guide lines as the
-// S/R/I stack, white label right aligned on its second guide line.
-// Hover: wherever the pointer goes, a small eye-tracking heatmap blooms
-// (green, yellow, orange, red) and slowly cools.
-// Click: the blue drains out of the current button and flows into the one
-// clicked, then that page opens. From the intro (nothing blue yet) the blue
-// floods in from the point that was clicked.
-// Reduced motion: no heat, no flow; the click just navigates.
-import { useEffect, useRef, useState } from "react";
+// PrimaryNav: Sri, Work, Side Quests, About as big bold words in one row.
+// Hover: the thermal eye-tracking heatmap blooms under the pointer and cools.
+// Current page: one small pill sits behind its word; on click the pill
+// slides and stretches to the word clicked, then that page opens.
+// Reduced motion: no heat, no slide; the click just navigates.
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
-const LINKS = [
+export const NAV_LINKS = [
+  { to: "/", label: "Sri" },
   { to: "/work", label: "Work" },
-  { to: "/gallery", label: "Gallery" },
+  { to: "/side-quests", label: "Side Quests" },
+  { to: "/about", label: "About" },
 ];
+const ALIAS = { "/gallery": "/side-quests" };
 
-const FLOW_MS = 640;
+const SLIDE_MS = 420;
 const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // 256-step palette: transparent, then green, yellow, orange, red.
@@ -101,42 +100,19 @@ function Heat({ live }) {
   return <canvas ref={ref} className="primary-nav__heat" aria-hidden="true" />;
 }
 
-// flow: null, or { mode: "drain" | "fill" | "flood", dir: "right" | "left", x, y, r }
-function NavButton({ to, label, current, flow, onGo }) {
+function NavLink({ to, label, current, onGo, setRef }) {
   const live = useRef(true);
-  live.current = !current && !flow;
-
-  let blue = null;
-  if (flow?.mode === "flood") {
-    blue = (
-      <span
-        className="primary-nav__flood"
-        aria-hidden="true"
-        style={{ "--fx": `${flow.x}px`, "--fy": `${flow.y}px`, "--fr": `${flow.r}px`, "--flow-ms": `${FLOW_MS}ms` }}
-      />
-    );
-  } else if (flow) {
-    blue = (
-      <span
-        className={`primary-nav__blue primary-nav__blue--${flow.mode}-${flow.dir}`}
-        aria-hidden="true"
-        style={{ "--flow-ms": `${FLOW_MS}ms` }}
-      />
-    );
-  } else if (current) {
-    blue = <span className="primary-nav__blue" aria-hidden="true" />;
-  }
-
+  live.current = !current;
   return (
     <a
+      ref={setRef}
       href={`${import.meta.env.BASE_URL.replace(/\/$/, "")}${to}`}
-      onClick={(e) => { e.preventDefault(); onGo(to, e); }}
+      onClick={(e) => { e.preventDefault(); onGo(to); }}
       aria-current={current ? "page" : undefined}
-      className="primary-nav__link"
+      className="topnav__link"
     >
       <Heat live={live} />
-      {blue}
-      <span className="primary-nav__label">{label}</span>
+      <span className="topnav__label">{label}</span>
     </a>
   );
 }
@@ -144,35 +120,45 @@ function NavButton({ to, label, current, flow, onGo }) {
 export default function PrimaryNav() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
-  const path = pathname.replace(/\/+$/, "") || "/";
-  const [flows, setFlows] = useState(null);   // { [to]: flow }
+  const raw = pathname.replace(/\/+$/, "") || "/";
+  const path = ALIAS[raw] || raw;
+  const [target, setTarget] = useState(path);
+  const [pill, setPill] = useState(null);
+  const refs = useRef({});
 
-  useEffect(() => { setFlows(null); }, [path]);
+  useEffect(() => { setTarget(path); }, [path]);
 
-  const go = (to, e) => {
-    if (to === path || flows) return;
+  // Measure the pill from the target word.
+  useLayoutEffect(() => {
+    const place = () => {
+      const el = refs.current[target];
+      if (!el) return setPill(null);
+      setPill({ x: el.offsetLeft, w: el.offsetWidth, h: el.offsetHeight, y: el.offsetTop });
+    };
+    place();
+    window.addEventListener("resize", place);
+    document.fonts?.ready.then(place);
+    return () => window.removeEventListener("resize", place);
+  }, [target]);
+
+  const go = (to) => {
+    if (to === path) return;
+    setTarget(to);
     if (reduced()) return navigate(to);
-    const from = LINKS.find((l) => l.to === path);
-    const iFrom = LINKS.findIndex((l) => l.to === path);
-    const iTo = LINKS.findIndex((l) => l.to === to);
-    if (from) {
-      // Drain out of the current button toward the one clicked; fill in from the near side.
-      const dir = iTo > iFrom ? "right" : "left";
-      setFlows({ [from.to]: { mode: "drain", dir }, [to]: { mode: "fill", dir } });
-    } else {
-      const r = e.currentTarget.getBoundingClientRect();
-      const x = e.clientX ? e.clientX - r.left : r.width;
-      const y = e.clientY ? e.clientY - r.top : r.height;
-      const far = Math.hypot(Math.max(x, r.width - x), Math.max(y, r.height - y));
-      setFlows({ [to]: { mode: "flood", x, y, r: far } });
-    }
-    window.setTimeout(() => navigate(to), FLOW_MS);
+    window.setTimeout(() => navigate(to), SLIDE_MS);
   };
 
   return (
-    <nav aria-label="Primary" className="primary-nav">
-      {LINKS.map(({ to, label }) => (
-        <NavButton key={to} to={to} label={label} current={path === to} flow={flows?.[to] ?? null} onGo={go} />
+    <nav aria-label="Primary" className="topnav">
+      {pill && (
+        <span
+          className="topnav__pill"
+          aria-hidden="true"
+          style={{ transform: `translate(${pill.x}px, ${pill.y}px)`, width: pill.w, height: pill.h, "--slide-ms": `${SLIDE_MS}ms` }}
+        />
+      )}
+      {NAV_LINKS.map(({ to, label }) => (
+        <NavLink key={to} to={to} label={label} current={target === to} onGo={go} setRef={(el) => { refs.current[to] = el; }} />
       ))}
     </nav>
   );

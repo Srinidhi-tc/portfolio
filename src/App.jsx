@@ -1,7 +1,6 @@
 import { Routes, Route } from "react-router-dom";
 import PageShell from "./components/layout/PageShell";
 import Home from "./pages/Home";
-import About from "./pages/About";
 import NotFound from "./pages/NotFound";
 import Microsoft from "./pages/work/Microsoft";
 import AiCoding from "./pages/work/AiCoding";
@@ -19,6 +18,7 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="/work" element={<Home />} />
         <Route path="/gallery" element={<Home />} />
+        <Route path="/side-quests" element={<Home />} />
         <Route path="/work/microsoft" element={<Microsoft />} />
         <Route path="/work/ai-coding" element={<AiCoding />} />
         <Route path="/work/strabospot" element={<Strabospot />} />
@@ -28,7 +28,7 @@ export default function App() {
         <Route path="/work/defenseark" element={<DefenseArk />} />
         {/* Dormant: reachable by URL only, not linked from the home grid. */}
         <Route path="/design-system" element={<DesignSystem />} />
-        <Route path="/about" element={<About />} />
+        <Route path="/about" element={<Home />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

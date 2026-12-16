@@ -1,6 +1,6 @@
-// Bloom (butterfly feeder): the header and brief, then every picture with one
-// friendly line under it, narrating the build in order.
-import GalleryGrid from "../../components/layout/GalleryGrid";
+// Bloom (butterfly feeder): side-quest template. The story in column 1,
+// every picture in columns 2 to 4 at a width its pixels can carry.
+import RailPage from "../../components/work/RailPage";
 import img1 from "../../assets/flowerfinal1.png";
 import img2 from "../../assets/flowercone2.png";
 import img3 from "../../assets/flowerUV3.png";
@@ -16,70 +16,28 @@ import img8 from "../../assets/flowerfinal8.png";
 import img9 from "../../assets/flowertimeline9.png";
 
 const STORY = [
-  { src: img1, line: "It started small: I really like butterflies and bees, so I wanted to 3D-print them a flower for the garden." },
-  { src: img2, line: "My first yellow flower went into the garden, and the ants showed up instead of the butterflies." },
-  { src: img4a, line: "So I made the flower parametric: petal count, length, angle and size could all change without starting over." },
-  { src: img4b, line: "I tuned the stem down to the millimeter to make the climb harder for ants." },
-  { src: img5a, line: "Inside, a small bowl and a sponge hold the sugar water, so nothing pools or spills." },
-  { src: img5b, line: "Wider petals gave the butterflies an easier place to land." },
-  { src: img9, line: "Then I mapped the whole visit from the butterfly's side: searching, approaching, landing, feeding." },
-  { src: img3, line: "That is where I learned butterflies see ultraviolet, and my yellow flower was missing that signal." },
-  { src: img4c, line: "A dotted coat of UV paint on the same print added the cue I couldn't see, but they could." },
-  { src: img6, line: "Twelve variations later, the petal spacing, length and bowl depth felt right." },
-  { src: img7a, line: "Before printing, I checked wall thickness, overhangs and tolerances on the STL." },
-  { src: img7b, line: "The real print showed the petals flex under weight, something the screen never told me." },
-  { src: img8, line: "The finished flower: it reads as a flower to us, and carries an extra UV signal for them." },
+  { src: img1, alt: "It started small: I really like butterflies and bees, so I wanted to 3D-print them a flower for the garden." },
+  { src: img2, alt: "My first yellow flower went into the garden, and the ants showed up instead of the butterflies." },
+  { src: img4a, alt: "So I made the flower parametric: petal count, length, angle and size could all change without starting over." },
+  { src: img4b, alt: "I tuned the stem down to the millimeter to make the climb harder for ants." },
+  { src: img5a, alt: "Inside, a small bowl and a sponge hold the sugar water, so nothing pools or spills." },
+  { src: img5b, alt: "Wider petals gave the butterflies an easier place to land." },
+  { src: img9, alt: "Then I mapped the whole visit from the butterfly's side: searching, approaching, landing, feeding." },
+  { src: img3, alt: "That is where I learned butterflies see ultraviolet, and my yellow flower was missing that signal." },
+  { src: img4c, alt: "A dotted coat of UV paint on the same print added the cue I couldn't see, but they could." },
+  { src: img6, alt: "Twelve variations later, the petal spacing, length and bowl depth felt right." },
+  { src: img7a, alt: "Before printing, I checked wall thickness, overhangs and tolerances on the STL." },
+  { src: img7b, alt: "The real print showed the petals flex under weight, something the screen never told me." },
+  { src: img8, alt: "The finished flower: it reads as a flower to us, and carries an extra UV signal for them." },
 ];
-
-const brief = {
-  fontSize: "var(--type-base)",
-  color: "var(--text-secondary)",
-  marginBottom: "var(--padding-small)",
-  maxWidth: 640,
-  lineHeight: "var(--leading-body)",
-};
 
 export default function BeeFeeder() {
   return (
-    <GalleryGrid>
-      <div style={{ color: "var(--text-primary)", margin: "0 auto" }}>
-        <header style={{ marginBottom: "var(--padding-big)" }}>
-          <p className="fine-print fine-print--eyebrow" style={{ marginBottom: "var(--padding-small)" }}>
-            Parametric product design ▴ animal-centered design
-          </p>
-          <h1
-            style={{
-              fontSize: "var(--type-base)",
-              fontWeight: "var(--weight-bold)",
-              lineHeight: "var(--leading-heading)",
-              marginBottom: "var(--padding-small)",
-            }}
-          >
-            Butterfly Feeder
-          </h1>
-          <p style={brief}>A 3D-printed flower built for butterflies.</p>
-          <p style={{ ...brief, marginBottom: 0 }}>
-            What started as a garden accessory became a much more specific design
-            problem: how does a flower become findable to a butterfly? The answer
-            came from studying the animal rather than refining the object.
-          </p>
-        </header>
-
-        <main style={{ display: "flex", flexDirection: "column", gap: "var(--padding-big)" }}>
-          {STORY.map(({ src, line }) => (
-            <figure key={src} style={{ margin: 0 }}>
-              <img
-                src={src}
-                alt={line}
-                style={{ width: "100%", borderRadius: "var(--radius)", display: "block", marginBottom: "var(--padding-small)" }}
-              />
-              <figcaption style={{ fontSize: "var(--type-base)", lineHeight: "var(--leading-body)", color: "var(--text-secondary)", maxWidth: 640 }}>
-                {line}
-              </figcaption>
-            </figure>
-          ))}
-        </main>
-      </div>
-    </GalleryGrid>
+    <RailPage title="Bloom" org="Using a customer journey to uncover insights" photos={STORY}>
+      <p>I wanted to 3D-print a flower that butterflies would actually use, so I mapped a day in the life of a butterfly as a customer journey: searching, approaching, landing, feeding.</p>
+      <p><strong>A.</strong> I printed a yellow flower and put it in the garden. No butterflies visited.</p>
+      <p><strong>B.</strong> I made it parametric, shaping the petals to suit their feet and their landing. Still no butterflies.</p>
+      <p><strong>C.</strong> The journey showed that butterflies find flowers with UV vision, so I painted a UV-visible pattern on top. Every butterfly visited, without missing the flower.</p>
+    </RailPage>
   );
 }

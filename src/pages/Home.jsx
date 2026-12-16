@@ -25,7 +25,6 @@ import PrimaryLink from "../components/ui/PrimaryLink";
 import { GalleryList } from "./Home.dormant";
 import PrimaryNav from "../components/layout/PrimaryNav";
 import InstaxStack from "../components/ui/InstaxStack";
-import logoPurdue from "../assets/logos/purdue.svg";
 import logoMicrosoft from "../assets/logos/ms.svg";
 import logoTacc from "../assets/logos/tacc.svg";
 import logoStrabo from "../assets/logos/strabospot.png";
@@ -42,17 +41,33 @@ const CONTACT = [
 
 // Paragraph 2: facts, the label in bold.
 const FACTS = [
-  { label: "Recently", text: "MS-UX,", logos: [{ src: logoPurdue, alt: "Purdue University" }] },
-  { label: "Shipped Across", logos: [
-    { src: logoMicrosoft, alt: "Microsoft Azure" },
-    { src: logoTacc, alt: "SGX3 (TACC)" },
-    { src: logoStrabo, alt: "StraboSpot" },
-    { src: logoTapd, alt: "TAPD-into-STEM" },
-  ] },
-  { label: "Previously", text: "founding designer at", logos: [{ src: logoDefenseark, alt: "DefenseARK" }, { name: "Metasquare Inc." }] },
   { label: "Believes", text: "in data-literacy." },
   { label: "Loves", text: "cheese, hikes and long drives." },
 ];
+
+// Logo trail on the intro: one height, scrolling sideways, faded at both ends.
+const TRAIL = [
+  { src: logoMicrosoft, alt: "Microsoft Azure" },
+  { src: logoTacc, alt: "SGX3 (TACC)" },
+  { src: logoStrabo, alt: "StraboSpot" },
+  { src: logoTapd, alt: "TAPD-into-STEM" },
+  { src: logoDefenseark, alt: "DefenseARK" },
+];
+
+function LogoTrail() {
+  const row = (hidden) => (
+    <ul className="logo-trail__row" aria-hidden={hidden || undefined}>
+      {TRAIL.map((l) => (
+        <li key={l.alt}><img className="home-logo" src={l.src} alt={hidden ? "" : l.alt} /></li>
+      ))}
+    </ul>
+  );
+  return (
+    <div className="logo-trail">
+      <div className="logo-trail__track">{row(false)}{row(true)}</div>
+    </div>
+  );
+}
 
 // Work: in this order. StraboSpot shows by default, after Tutor.
 const WORK = [
@@ -141,52 +156,31 @@ export default function Home() {
   const footRef = useRef(null);
   useGridSnap(footRef, [pathname, more]);
   const path = pathname.replace(/\/+$/, "") || "/";
-  const view = path === "/work" ? "work" : path === "/gallery" ? "gallery" : "intro";
+  const view = path === "/work" ? "work" : (path === "/gallery" || path === "/side-quests") ? "side-quests" : path === "/about" ? "about" : "intro";
   const list = WORK.map((w) => ({ ...w, meta: projectSummaries[w.id].headline, tucked: TUCKED[w.id] }));
 
   return (
     <div className="stacks-grid home-v2">
       {/* S/R/Iː: column 1, right aligned. */}
-      <div className="home-v2__sri">
-        <SriMark isHome />
-      </div>
 
       <div className="home-v2__col">
         <PrimaryNav />
+        {/* Sri: name, positioning, logo trail. */}
         {view === "intro" && (
-        <section className="home-v2__fold" aria-label="About">
-
-          <div className="home-v2__wide home-v2__instax">
-            <InstaxStack />
+        <section className="home-v2__fold home-hero" aria-label="Intro">
+          <h1 className="home-hero__name">Srinidhi Chakravarthy</h1>
+          <p className="home-hero__line">
+            A <strong>Product Designer</strong> grounded in psychology, statistics, and code.
+          </p>
+          <div className="home-hero__trail">
+            <p className="home-v2__label home-hero__label">Shipped Across</p>
+            <LogoTrail />
           </div>
-
-          <div className="home-bio stack home-v2__wide">
-            <p className="home-bio__lead">
-              A Product Designer grounded in psychology, statistics, and code.
-            </p>
-            <ul className="home-facts">
-              {FACTS.map(({ label, text, logos }) => (
-                <li key={label}>
-                  <strong>{label}</strong> {text}
-                  {logos && (
-                    <span className="home-logos">
-                      {logos.map((l) => l.src
-                        ? <img key={l.alt} className="home-logo" src={l.src} alt={l.alt} title={l.alt} />
-                        : <span key={l.name} className="home-logo home-logo--text">{l.name}</span>)}
-                    </span>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </div>
-
         </section>
         )}
 
-        {/* The intro scrolls on into Work, then Gallery, then the footer. */}
-        {(view === "intro" || view === "work") && (
+        {view === "work" && (
         <section className="home-v2__work" aria-label="Work">
-          {view === "intro" && <h2 className="home-v2__right home-v2__label">Work</h2>}
           {list.map(({ id, title, meta, tucked }) => (
             <Item key={id} id={id} title={title} meta={meta} tucked={tucked} />
           ))}
@@ -206,10 +200,28 @@ export default function Home() {
         </section>
         )}
 
-        {(view === "intro" || view === "gallery") && (
-        <section className="home-v2__work" aria-label="Gallery">
-          {view === "intro" && <h2 className="home-v2__right home-v2__label">Gallery</h2>}
+        {view === "side-quests" && (
+        <section className="home-v2__work" aria-label="Side Quests">
+          <p className="home-v2__wide home-quests__line">I like jumping out of the 2D plane and building tactile experiences.</p>
           <GalleryList />
+        </section>
+        )}
+
+        {view === "about" && (
+        <section className="home-v2__fold home-about-v3" aria-label="About">
+          <div className="home-v2__wide home-v2__instax">
+            <InstaxStack />
+          </div>
+          <div className="home-bio stack home-v2__wide">
+            <p>
+              I started in psychology, with a BS and then a counselling PG diploma, and found my way to design through research. I did my MS in UX at Purdue, TA'd graduate project management along the way, and now design human-in-the-loop interfaces for AI and data-dense tools.
+            </p>
+            <ul className="home-facts">
+              {FACTS.map(({ label, text }) => (
+                <li key={label}><strong>{label}</strong> {text}</li>
+              ))}
+            </ul>
+          </div>
         </section>
         )}
 

@@ -150,6 +150,20 @@ export default function PrimaryNav() {
     window.setTimeout(() => navigate(to), SLIDE_MS);
   };
 
+  // Keys 1 to 4 open the page with that number, same as clicking it.
+  const goRef = useRef(go);
+  useEffect(() => { goRef.current = go; });
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+      if (e.target.closest?.("input, textarea, select, [contenteditable]")) return;
+      const link = /^[1-9]$/.test(e.key) && NAV_LINKS[Number(e.key) - 1];
+      if (link) goRef.current(link.to);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
   return (
     <nav aria-label="Primary" className="topnav">
       <Heat live={navLive} />

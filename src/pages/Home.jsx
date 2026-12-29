@@ -24,6 +24,7 @@ import SFClock from "../components/ui/SFClock";
 import PrimaryLink from "../components/ui/PrimaryLink";
 import { GalleryList } from "./Home.dormant";
 import PrimaryNav from "../components/layout/PrimaryNav";
+import InteractiveBioPreview, { PreviewStage, PreviewTrigger } from "../components/preview-cards";
 import InstaxStack from "../components/ui/InstaxStack";
 import logoMicrosoft from "../assets/logos/ms.svg";
 import logoTacc from "../assets/logos/tacc.svg";
@@ -47,18 +48,22 @@ const FACTS = [
 
 // Logo trail on the intro: one height, scrolling sideways, faded at both ends.
 const TRAIL = [
-  { src: logoMicrosoft, alt: "Microsoft Azure" },
-  { src: logoTacc, alt: "SGX3 (TACC)" },
-  { src: logoStrabo, alt: "StraboSpot" },
-  { src: logoTapd, alt: "TAPD-into-STEM" },
-  { src: logoDefenseark, alt: "DefenseARK" },
+  { id: "microsoft", src: logoMicrosoft, alt: "Microsoft Azure" },
+  { id: "tacc", src: logoTacc, alt: "SGX3 (TACC)" },
+  { id: "strabospot", src: logoStrabo, alt: "StraboSpot" },
+  { id: "tapinto", src: logoTapd, alt: "TAPD-into-STEM" },
+  { id: "defenseark", src: logoDefenseark, alt: "DefenseARK" },
 ];
 
 function LogoTrail() {
   const row = (hidden) => (
     <ul className="logo-trail__row" aria-hidden={hidden || undefined}>
       {TRAIL.map((l) => (
-        <li key={l.alt}><img className="home-logo" src={l.src} alt={hidden ? "" : l.alt} /></li>
+        <li key={l.alt}>
+          <PreviewTrigger id={l.id} decorative={hidden} className="preview-trigger--logo">
+            <img className="home-logo" src={l.src} alt={hidden ? "" : l.alt} />
+          </PreviewTrigger>
+        </li>
       ))}
     </ul>
   );
@@ -168,14 +173,22 @@ export default function Home() {
         {/* Sri: name, positioning, logo trail. */}
         {view === "intro" && (
         <section className="home-v2__fold home-hero" aria-label="Intro">
-          <h1 className="home-hero__name">Srinidhi Chakravarthy</h1>
-          <p className="home-hero__line">
-            A <strong>Product Designer</strong> grounded in psychology, statistics, and code.
-          </p>
-          <div className="home-hero__trail">
-            <p className="home-v2__label home-hero__label">Shipped Across</p>
-            <LogoTrail />
-          </div>
+          <InteractiveBioPreview>
+            <h1 className="home-hero__name"><PreviewTrigger id="srinidhi">Srinidhi Chakravarthy</PreviewTrigger></h1>
+            <div className="home-hero__body">
+              <p className="home-hero__line">
+                A <strong>Product Designer</strong> grounded in{" "}
+                <PreviewTrigger id="psychology" className="preview-trigger--word">psychology</PreviewTrigger>,{" "}
+                <PreviewTrigger id="statistics" className="preview-trigger--word">statistics</PreviewTrigger>, and{" "}
+                <PreviewTrigger id="code" className="preview-trigger--word">code</PreviewTrigger>.
+              </p>
+              <div className="home-hero__trail">
+                <p className="home-v2__label home-hero__label">Shipped Across</p>
+                <LogoTrail />
+              </div>
+              <PreviewStage className="home-hero__stage" />
+            </div>
+          </InteractiveBioPreview>
         </section>
         )}
 

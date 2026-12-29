@@ -2389,3 +2389,54 @@ body::before {
           mask-image: var(--fade-x), var(--fade-y); mask-composite: intersect;
 }
 .ai150__rail { padding-top: var(--space-m); margin-top: calc(var(--space-m) * -1); }
+
+/* v8: small numbers beside the nav words; the bar, its hairline and the heat
+   run the full width of the site. */
+.topnav { border-bottom: 0; }
+.topnav::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: -100vw; right: -100vw;
+  border-bottom: 1px solid var(--border); z-index: 0;
+}
+.home-v2 { overflow-x: clip; }
+.topnav > .primary-nav__heat {
+  left: 50%; right: auto; width: 100vw; margin-left: -50vw;
+  -webkit-mask-image: var(--fade-y); mask-image: var(--fade-y);
+}
+.topnav__num {
+  position: relative; z-index: 2; margin-left: 4px; align-self: flex-start; padding-top: 6px;
+  font-size: 11px; line-height: var(--space-m); font-weight: var(--weight-regular);
+  font-variant-numeric: tabular-nums; color: var(--text-secondary);
+}
+
+/* Hover previews on the intro. */
+.preview-trigger {
+  appearance: none; background: none; border: 0; padding: 0; margin: 0;
+  font: inherit; letter-spacing: inherit; color: inherit; text-align: inherit;
+  transition: color 150ms ease;
+}
+.preview-trigger:hover, .preview-trigger[data-active] { color: var(--text-primary); }
+.preview-trigger:focus-visible { outline: 1px solid var(--link-blue); outline-offset: 4px; }
+.preview-trigger--word {
+  text-decoration: underline dotted 1px; text-underline-offset: 6px;
+}
+.preview-trigger--logo { display: block; }
+.preview-trigger--logo[data-active] .home-logo { opacity: 1; }
+.logo-trail { overflow: clip; }
+.logo-trail:has(:focus-visible) .logo-trail__track { animation: none; }
+
+.home-hero__body { position: relative; display: flex; flex-direction: column; gap: var(--space-m); }
+.home-hero__stage { margin-top: var(--space-m); }
+@media (min-width: 1200px) {
+  /* Docked at the right margin (the end of column 4), level with the line. */
+  .home-hero__body { --stage-x: calc(150% + var(--space-m) / 2 - 360px); min-height: 240px; }
+  .home-hero__stage { position: absolute; top: 0; left: var(--stage-x); max-width: none; margin-top: 0; }
+  .home-hero__line, .home-hero__trail { max-width: min(100%, calc(150% + var(--space-m) / 2 - 360px - var(--space-m))); }
+}
+/* Phones: all four words fit, and the heat starts at the screen edge. */
+@media (max-width: 720px) {
+  .topnav { gap: 0; justify-content: space-between; }
+  .topnav__num { margin-left: 2px; padding-top: 3px; }
+  .topnav > .primary-nav__heat { left: calc(var(--space-l) * -1); margin-left: 0; }
+}
+/* The sliding rule stays on top of the full-width hairline. */
+.topnav__pill { z-index: 1; }

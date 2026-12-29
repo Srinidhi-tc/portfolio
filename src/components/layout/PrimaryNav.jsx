@@ -100,7 +100,7 @@ function Heat({ live }) {
   return <canvas ref={ref} className="primary-nav__heat" aria-hidden="true" />;
 }
 
-function NavLink({ to, label, current, onGo, setRef }) {
+function NavLink({ to, label, n, current, onGo, setRef }) {
   return (
     <a
       ref={setRef}
@@ -110,6 +110,7 @@ function NavLink({ to, label, current, onGo, setRef }) {
       className="topnav__link"
     >
       <span className="topnav__label">{label}</span>
+      <span className="topnav__num" aria-hidden="true">{n}</span>
     </a>
   );
 }
@@ -160,8 +161,8 @@ export default function PrimaryNav() {
           style={{ transform: `translate(${pill.x}px, ${pill.y}px)`, width: pill.w, height: pill.h, "--slide-ms": `${SLIDE_MS}ms` }}
         />
       )}
-      {NAV_LINKS.map(({ to, label }) => (
-        <NavLink key={to} to={to} label={label} current={target === to} onGo={go} setRef={(el) => { refs.current[to] = el; }} />
+      {NAV_LINKS.map(({ to, label }, i) => (
+        <NavLink key={to} to={to} label={label} n={i + 1} current={target === to} onGo={go} setRef={(el) => { refs.current[to] = el; }} />
       ))}
     </nav>
   );

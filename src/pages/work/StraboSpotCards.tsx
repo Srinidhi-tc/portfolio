@@ -23,6 +23,8 @@ import pPartners from "../../assets/strabo-flow/partners.webp";
 import pNotes from "../../assets/strabo-flow/notes.webp";
 
 const IpadScreen = lazy(() => import("./StraboSpotIpad").then((m) => ({ default: m.IpadScreen })));
+const loadFlow = () => import("./StraboSpotFlowView");
+const FlowView = lazy(loadFlow);
 const W = 1366, H = 1024;
 
 /** On phones a wide card keeps a readable size and scrolls sideways inside itself. */
@@ -66,6 +68,21 @@ function Ipad({ start, poster, label }: { start: View; poster: string; label: st
   );
 }
 
+/** Card 01. Double-click, or the button, opens the flat full-screen flow. */
+function Flow() {
+  const [open, setOpen] = useState(false);
+  const btn = useRef<HTMLButtonElement>(null);
+  return (
+    <div onPointerEnter={loadFlow} onFocus={loadFlow} style={{ background: "#0D0F12" }}>
+      <div onDoubleClick={() => setOpen(true)} title="Double-click for full view" style={{ cursor: "zoom-in", userSelect: "none", WebkitUserSelect: "none", touchAction: "manipulation" }}>
+        <Still src={c01} w={2880} h={1620} wide alt="Every screen on one circuit board: capture a spot, switch the map, see the photos, share field notes" />
+      </div>
+      <button ref={btn} type="button" className="strabo-play" style={{ marginTop: 16 }} onClick={() => setOpen(true)}>Full view</button>
+      {open ? <Suspense fallback={null}><FlowView onClose={() => { setOpen(false); setTimeout(() => btn.current?.focus({ preventScroll: true }), 50); }} /></Suspense> : null}
+    </div>
+  );
+}
+
 export default function StraboSpotCards() {
   return (
     <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 8 }}>
@@ -77,7 +94,7 @@ export default function StraboSpotCards() {
         @media (max-width: 720px) { .strabo-wide { overflow-x: auto; overscroll-behavior-x: contain; background: #0D0F12 } .strabo-wide > div { width: 780px } }
       `}</style>
       <section id="ss06" className="strabo-set" aria-label="The iPad App">
-        <Still src={c01} w={2880} h={1620} wide alt="Every screen on one circuit board: capture a spot, switch the map, see the photos, share field notes" />
+        <Flow />
         <Ipad start="map" poster={pMap} label="Switching between topographic, fault and rock type maps of San Francisco" />
         <Ipad start="compare" poster={pCompare} label="The old search map beside the new grouped map" />
         <Ipad start="gallery" poster={pGallery} label="Photo gallery for Hunters Point" />

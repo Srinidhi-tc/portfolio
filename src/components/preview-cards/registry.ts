@@ -17,7 +17,7 @@ export type CardId =
 export type CardDef = { fig: string; tags: string[]; Card: ComponentType };
 
 export const CARDS: Record<CardId, CardDef> = {
-  srinidhi:   { fig: "01", tags: ["DESIGN ENGINEER", "0→1 LAUNCH"], Card: SrinidhiCard },
+  srinidhi:   { fig: "01", tags: ["DESIGN ENGINEER"], Card: SrinidhiCard },
   psychology: { fig: "02", tags: ["PSYCHOLOGY", "COGNITIVE LOAD"], Card: PsychologyCard },
   statistics: { fig: "03", tags: ["STATS", "R / SPSS", "COHORT"], Card: StatisticsCard },
   code:       { fig: "04", tags: ["CODE", "REACT / TS / R3F"], Card: CodeCard },

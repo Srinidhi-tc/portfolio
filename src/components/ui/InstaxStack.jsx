@@ -12,7 +12,7 @@ import muse from "../../assets/muse.jpeg";
 import wind from "../../assets/wind.jpeg";
 import grad from "../../assets/grad.jpeg";
 
-const CARDS = [
+export const CARDS = [
   { rank: "K", img: muse, alt: "Museum photo", bottom: "COMMITTED TO", side: "THE CRAFT" },
   { rank: "Q", img: wind, alt: "Photo through a car window", bottom: "STRONG OPINIONS", side: "LET LOOSE" },
   { rank: "J", img: grad, alt: "University graduation photo", bottom: "FIRST-GEN", side: "GRAD" },
@@ -26,6 +26,21 @@ const FAN = [{ x: -14, y: 4, r: -6 }, { x: 10, y: -16, r: 1.5 }, { x: 34, y: -12
 const K = 200, D = 27;
 const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const canHover = () => window.matchMedia("(hover: hover)").matches;
+
+// The printed face of one card. Also used by the name's hover preview (J).
+export function InstaxFace({ card, imgKey, develop }) {
+  return (
+    <>
+      <span className="instax__index"><span>{card.rank}</span><span>♥</span></span>
+      <span className="instax__photo">
+        <img key={imgKey} src={card.img} alt={card.alt} draggable="false" className={develop ? "instax__img--develop" : undefined} />
+      </span>
+      <span className="instax__bottom">{card.bottom}</span>
+      <span className="instax__side">{card.side}</span>
+      <span className="instax__index instax__index--br"><span>{card.rank}</span><span>♥</span></span>
+    </>
+  );
+}
 
 export default function InstaxStack() {
   const [order, setOrder] = useState([0, 1, 2]);   // order[slot] = card
@@ -176,13 +191,7 @@ export default function InstaxStack() {
             onPointerUp={onUp}
             onPointerCancel={onUp}
           >
-            <span className="instax__index"><span>{c.rank}</span><span>♥</span></span>
-            <span className="instax__photo">
-              <img key={dev[i]} src={c.img} alt={c.alt} draggable="false" className={isTop ? "instax__img--develop" : undefined} />
-            </span>
-            <span className="instax__bottom">{c.bottom}</span>
-            <span className="instax__side">{c.side}</span>
-            <span className="instax__index instax__index--br"><span>{c.rank}</span><span>♥</span></span>
+            <InstaxFace card={c} imgKey={dev[i]} develop={isTop} />
             {isTop && <span className={"instax__spec" + (spec ? " instax__spec--on" : "")} aria-hidden="true">
               <i /><i /><i /><i />
               <b>{els.current[i]?.offsetWidth || ""} × {els.current[i]?.offsetHeight || ""}</b>

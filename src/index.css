@@ -3,6 +3,7 @@
 @import "tailwindcss" source(none);
 @source "./pages/work/Space150CaseStudy.tsx";
 @source "./pages/work/StraboSpotCaseStudy.tsx";
+@source "./components/maps";
 @source "./components/preview-cards";
 
 * {

@@ -5,7 +5,8 @@ import { ProjectHeader } from "../../components/work/ProjectSummary";
 import CaseStudyGrid, { Ledger, Prose, Stacks } from "../../components/layout/CaseStudyGrid";
 import SlideDeck, { arrange } from "../../components/work/SlideDeck";
 import { SriMark } from "../../components/layout/PageShell";
-import { StraboSpotFlow, STRABO_SECTIONS, STRABO_PILLARS } from "./StraboSpotCaseStudy";
+import { STRABO_SECTIONS, STRABO_PILLARS } from "./StraboSpotCaseStudy";
+import StraboSpotCards from "./StraboSpotCards";
 
 import str5 from "../../assets/str5.jpg";
 import str6 from "../../assets/str6.jpg";
@@ -227,7 +228,7 @@ function Rail() {
           </a>
         ))}
         <a href="#where-it-started" onClick={jump("where-it-started")}>
-          <span className="ai150__num">06</span> Where It Started
+          <span className="ai150__num">04</span> Where It Started
         </a>
       </nav>
     </aside>
@@ -241,7 +242,7 @@ export default function StraboSpot() {
       <div className="stacks-grid ai150">
         <Rail />
         <div className="ai150__flow">
-          <StraboSpotFlow />
+          <StraboSpotCards />
         </div>
       </div>
 

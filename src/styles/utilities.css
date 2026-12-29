@@ -2440,14 +2440,3 @@ body::before {
 }
 /* The sliding rule stays on top of the full-width hairline. */
 .topnav__pill { z-index: 1; }
-
-/* The J card on the name's hover preview: the About card at full size,
-   scaled to the stage, in its dark glass since the stage is always dark. */
-.instax.instax--preview {
-  --iw: 208px; --ih: 384px; --pw: 144px; --chin: 112px;
-  --ink: rgba(255, 255, 255, 0.78); --coral: #F08A80;
-  --glass: linear-gradient(145deg, rgba(255,255,255,0.14), rgba(40,42,46,0.55) 50%, rgba(10,10,12,0.7)), #17181B;
-  --rim: rgba(255, 255, 255, 0.15); --grid: rgba(255, 255, 255, 0.05);
-  width: var(--iw); height: var(--ih); zoom: 0.58;
-}
-.instax--preview .instax__card { cursor: default; touch-action: auto; }

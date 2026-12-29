@@ -12,7 +12,7 @@ import muse from "../../assets/muse.jpeg";
 import wind from "../../assets/wind.jpeg";
 import grad from "../../assets/grad.jpeg";
 
-export const CARDS = [
+const CARDS = [
   { rank: "K", img: muse, alt: "Museum photo", bottom: "COMMITTED TO", side: "THE CRAFT" },
   { rank: "Q", img: wind, alt: "Photo through a car window", bottom: "STRONG OPINIONS", side: "LET LOOSE" },
   { rank: "J", img: grad, alt: "University graduation photo", bottom: "FIRST-GEN", side: "GRAD" },
@@ -27,8 +27,8 @@ const K = 200, D = 27;
 const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const canHover = () => window.matchMedia("(hover: hover)").matches;
 
-// The printed face of one card. Also used by the name's hover preview (J).
-export function InstaxFace({ card, imgKey, develop }) {
+// The printed face of one card.
+function InstaxFace({ card, imgKey, develop }) {
   return (
     <>
       <span className="instax__index"><span>{card.rank}</span><span>♥</span></span>

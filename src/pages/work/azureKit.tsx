@@ -237,10 +237,16 @@ export function Stage({ id, n, title, label, dur, rate = 1, poster, shots, shots
     setW(el.clientWidth);
     const size = new ResizeObserver(([e]) => setW(e.contentRect.width));
     const load = new IntersectionObserver(([e]) => setNear(e.isIntersecting), { rootMargin: "400px 0px" });
-    const run = new IntersectionObserver(([e]) => setSeen(e.intersectionRatio >= 0.4), { threshold: [0, 0.4, 0.7] });
+    // Play from 40% visible. Once the card has all but left, rewind it, so every visit starts at the first frame.
+    // The gap between the two levels stops a small scroll from restarting a card that is being watched.
+    const run = new IntersectionObserver((list) => {
+      const r = list[list.length - 1].intersectionRatio;
+      if (r >= 0.4) setSeen(true);
+      else if (r <= 0.15) { setSeen(false); if (!calm) { setT(0); setPlay(true); } }
+    }, { threshold: [0, 0.15, 0.4] });
     size.observe(el); load.observe(el); run.observe(el);
     return () => { size.disconnect(); load.disconnect(); run.disconnect(); };
-  }, []);
+  }, [calm]);
 
   useEffect(() => {
     if (!play || !seen) return;

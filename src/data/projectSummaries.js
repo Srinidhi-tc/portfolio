@@ -3,9 +3,9 @@
 export const projectSummaries = {
   microsoft: {
     need: "I saw that the business needed a dense enterprise tool that SRE engineers could read quickly, with every change clearing compliance review.",
-    headline: "Reducing Decision Time against Compliance Clock",
+    headline: "Designing Incident Decisions Under Enterprise Compliance",
     org: "Microsoft Azure Health Monitor",
-    homeLine: "Reducing Decision Time against Compliance Clock, Microsoft Azure Health Monitor",
+    homeLine: "Designing Incident Decisions Under Enterprise Compliance, Microsoft Azure Health Monitor",
     name: "Microsoft Azure Health Monitor",
     outcome: "Reduced SRE decision time 50% on prompt-driven flows; 8 of 8 design changes accepted by compliance on first submission.",
   },

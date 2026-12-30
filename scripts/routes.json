@@ -47,7 +47,7 @@
     },
     {
       "path": "/work/microsoft",
-      "title": "Reducing Decision Time against Compliance Clock ▴ Microsoft Azure Health Monitor",
+      "title": "Designing Incident Decisions Under Enterprise Compliance ▴ Microsoft Azure Health Monitor",
       "description": "Improving system health status by reducing the time it takes to make decisions. Cut detection time ~25% for SRE incident response.",
       "og": "microsoft",
       "eyebrow": "MICROSOFT AZURE",

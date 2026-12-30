@@ -133,7 +133,7 @@ function Rail() {
           Because the launch scope was massive, our design and engineering team practiced strict modular ownership across parallel streams while navigating leadership shifts and 4–12 week compliance reviews over five months. I acted as the connective tissue across roadmap alignments and priority-matrix exercises with engineering, so we shipped high-volume iterations on schedule without dropping design quality.
         </p>
         <p>
-          Within that shared team launch, I owned the end-to-end entity creation and editing flow, anchoring it in monetization and signal-expansion funnels. To other workflows I contributed reusable tokens, SRE contextual inquiry, radial health indicators, the SLA phone-alert flow, and the Add New Signal interaction. This helped the team inherit Azure Monitor primitives and turn dense telemetry into sub-second incident decisions.
+          Within that shared team launch, I owned the end-to-end entity creation and editing flow, anchoring it in monetization and signal-expansion funnels. To other workflows I contributed reusable tokens, SRE contextual inquiry, radial health indicators, the SLA phone-alert flow, and the Add New Signal interaction. This helped the team inherit Azure Monitor primitives and turn dense telemetry into faster incident decisions.
         </p>
         <p>
           (On request, happy to share links to my teammates’ work across the adjacent problems in observability streams.)
